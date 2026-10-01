@@ -1,0 +1,14 @@
+# raw captures and renders are large and reproducible
+footage/*/frames/
+footage/*/shot.mp4
+footage/*/pointer.json
+out/
+remotion/node_modules/
+remotion/public/footage/
+remotion/public/audio/vo/
+# never: demo credentials or workspace exports
+*.zip
+.env
+# the music track is third-party (HOYO-MiX); keep only the analysis outputs
+audio/music/*.mp3
+audio/music/*.wav

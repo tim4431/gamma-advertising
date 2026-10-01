@@ -1,0 +1,37 @@
+t_in,t_out,dur_s,beat,moving,still,carry_survivor,source,caption,vo_cue
+0.00,0.90,0.90,Cold open: real paper page fills the card; cursor already travelling to the sentence,cursor,page,—,F1 (select_start-0.9),,"Highlight a sentence in a paper."
+0.90,1.60,0.70,Drag-select; sentence turns yellow,selection + cursor,page,page,F1 (select_start→highlight_done),,
+1.60,2.40,0.80,Block pops out into Notes with the quote (spring),block,page + highlight,highlight → block,F1 (block_appear) + actor Block overlays,A highlight is a note.,"It's already a note."
+2.40,4.00,1.60,HOLD,—,all,block,F1,A highlight is a note.,
+4.00,6.80,2.80,Type a child line under the block (real-time),caret + text,page + block,block,F1 (type_start→type_end),Notes with live math,"Write under it: markdown, LaTeX,"
+6.80,8.20,1.40,Equation renders in place; camera eases in 10 %,KaTeX render + camera,block,block,F1 (eq_rendered),Notes with live math,"rendered as you type."
+8.20,9.00,0.80,Click the block,cursor + press ring,block,block,F1 (click_block),,"Click the note —"
+9.00,10.60,1.60,PDF scrolls back to the line; highlight pulses,page scroll,block,block + highlight,F1 (jump_done),,"the paper jumps back to the line."
+10.60,12.00,1.40,HOLD,—,all,block,F1,Notes and papers never drift apart.,"They never drift apart."
+12.00,13.00,1.00,Camera pulls out; the card shrinks into a library row among others,camera + card,ground,card (the page),Remotion Camera over F1 last frame → F2 first frame,,
+13.00,15.20,2.20,Paste an arXiv link into Add; press Enter,caret + paste,library,card,F2 (paste→enter),,"Paste an arXiv link or a DOI."
+15.20,16.80,1.60,BURST: PDF cover / title / authors+year / folder chip land 0.4 s apart,four hits,library,(burst: bare cuts allowed),F2 (meta_filled) + actor pops,,"Gamma fetches the PDF, fills the metadata,"
+16.80,18.60,1.80,HOLD on the filled row,—,all,card,F2,Paste a link. Filed.,"and files it."
+18.60,19.60,1.00,Row opens back into the paper; chat panel docks right,card scale + panel slide,ground,card → page,Remotion Camera into F3 first frame,,
+19.60,22.00,2.40,Ctrl+drag Figure 1 panels c/d into the chat,figure thumbnail + cursor,page,page + figure,F3 (drag_start→drop),,"Ask about a figure."
+22.00,24.40,2.40,Question types (real-time); camera on the composer,caret,page,figure in composer,F3 (ask_typed),Ask about a figure,
+24.40,27.00,2.60,Answer streams with a p.2 citation chip,streaming text,page,figure + answer,F3 (answer_start→answer_done),,"Answers cite the page."
+27.00,28.00,1.00,Click the chip; PDF jumps to the passage,page scroll + chip press,answer,chip → passage,F3 (cite_click→cite_jump),,
+28.00,29.20,1.20,HOLD,—,all,answer,F3,,
+29.20,30.60,1.40,Second prompt already typed (find the two most-cited follow-ups and save them); Send,cursor,page + chat,chat,F3 (agent_ask_sent),,"Ask the agent to find follow-up papers;"
+30.60,32.20,1.60,Tool steps expand; approval card appears,card slide + step rows,page,chat,F3 (approval_card),It asks before it saves anything.,"it asks before it saves anything."
+32.20,33.60,1.40,Allow in this chat; two new pages land in the library,card press + two rows,page,chat → two rows,F3 (allow→pages_landed),,
+33.60,35.60,2.00,HOLD,—,all,two rows + block (in Notes),F3,AI that lives in your library.,
+35.60,36.80,1.20,Desk pull-out: the card becomes the monitor; iPad slides in; phone follows,camera + device frames,—,the page (monitor → iPad),Remotion Desk + Camera; F4 first frame on the iPad,,"Open it on the iPad,"
+36.80,39.20,2.40,Pencil circles a claim on the iPad; ink appears as a block in Notes,ink stroke + block,devices,page + ink block,F4 (ink_start→ink_block),,"draw with the Pencil: the ink is a note too."
+39.20,40.40,1.20,Phone shows the same note at the same position,phone screen,devices,note,F4b (phone),Any device. Offline copy syncs.,"Read on your phone: your place follows you,"
+40.40,41.60,1.20,HOLD,—,all,note,F4b,Any device. Offline copy syncs.,"and offline copies sync themselves."
+41.60,42.60,1.00,Whip back to the monitor; Ctrl+F opens,camera (expo) + find box,—,the page,Remotion Camera; F5 first frame,,
+42.60,44.60,2.00,Type 3000; the match 3,000-qubit is marked across a line break,caret + match marks,page,find box → match,F5 (find_typed→match),,"Search every PDF, note and highlight at once."
+44.60,46.00,1.40,HOLD,—,all,match,F5,Search every PDF and note.,
+46.00,47.00,1.00,The window lifts; beneath it a terminal on the paper ground,card rises + shadow,ground,card (above) → terminal (below),Remotion Terminal,,
+47.00,50.00,3.00,docker run -d --name gamma -p 9001:9001 -v gamma-data:/data ghcr.io/tim4431/gamma:latest types (real cadence) and returns,terminal text,card,terminal,Remotion Terminal,One Docker command.,"One Docker command on your own server."
+50.00,52.00,2.00,Terminal folds into a folder: users.db · pages.sqlite · pdf/,folder + file rows,card,terminal → folder,Remotion actors,Your files. Your server.,"Your data is files in one folder."
+52.00,54.50,2.50,Export arrows: Markdown · Obsidian · Logseq · Zotero; badge Free · open source · AGPL,arrows + badges,folder,folder,Remotion actors,Free · open source · AGPL,"Free, open source, and it exports to Obsidian, Logseq or Zotero whenever you like."
+54.50,56.00,1.50,Everything folds into the block; the block becomes the Γ mark,all → mark,ground,block → mark,Remotion Lockup,,
+56.00,60.00,4.00,END CARD HOLD: Γ mark + Gamma PDF · Read papers. Keep what you learn. · gammapdf.com · GitHub · Microsoft Store,—,all,(end card: bare allowed),Remotion Lockup,Read papers. Keep what you learn.,"Gamma PDF. Read papers. Keep what you learn."

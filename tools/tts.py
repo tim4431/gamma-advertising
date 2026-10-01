@@ -1,0 +1,103 @@
+"""Generate the narration with edge-tts, check it fits the beat windows, and
+build the timeline VO track, word timings and ducking envelope for Remotion.
+
+Setup (a venv of this repo, not Gamma's):
+    python -m venv .venv && .venv\Scripts\pip install edge-tts numpy imageio-ffmpeg
+List voices:   .venv\Scripts\edge-tts --list-voices | findstr /i "en-US zh-CN"
+
+Run:
+    .venv\Scripts\python tools/tts.py --lang en --voice en-US-AndrewNeural
+    .venv\Scripts\python tools/tts.py --lang zh --voice zh-CN-YunxiNeural --rate +0%
+
+Reads beats/hero-47s.csv (columns t_in, t_out, vo_<lang>). A VO line starts
+at its row's t_in minus --lead (default 0.25 s, so the key word lands just
+after the hit) and must end 0.30 s before the next VO line starts (or by
+film end). Writes to audio/vo/<lang>/:
+    lines/NN.mp3          one file per line
+    vo.wav                48 kHz mono, lines placed on the timeline
+    words.json            [{text, startMs, endMs}] on the timeline (edge-tts WordBoundary)
+    envelope.json         VO loudness 0..1 per frame at 30 fps, 50 ms attack / 350 ms release
+    fit.md                table: line, window, measured duration, slack, verdict
+Exit code 1 if any line overruns its window: shorten the text or raise --rate
+(stay ≤ +15 %; never retime the film, it is locked to the music).
+"""
+import argparse, asyncio, csv, json, os, subprocess, sys, wave
+import numpy as np
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--lang", required=True, choices=["en", "zh"])
+ap.add_argument("--voice", required=True)
+ap.add_argument("--rate", default="+0%")
+ap.add_argument("--lead", type=float, default=0.25)
+ap.add_argument("--gap", type=float, default=0.30)
+ap.add_argument("--beats", default="beats/hero-47s.csv")
+ap.add_argument("--end", type=float, default=47.0)
+ap.add_argument("--fps", type=int, default=30)
+args = ap.parse_args()
+
+import edge_tts, imageio_ffmpeg
+FF = imageio_ffmpeg.get_ffmpeg_exe()
+SR = 48000
+out_dir = os.path.join("audio", "vo", args.lang); os.makedirs(os.path.join(out_dir, "lines"), exist_ok=True)
+
+rows = list(csv.DictReader(open(args.beats, encoding="utf-8")))
+col = f"vo_{args.lang}"
+lines = [(float(r["t_in"]), r[col].strip()) for r in rows if r[col].strip()]
+windows = []
+for i, (t_in, text) in enumerate(lines):
+    start = max(0.0, t_in - args.lead)
+    nxt = lines[i + 1][0] - args.lead if i + 1 < len(lines) else args.end
+    windows.append((start, nxt - args.gap, text))
+
+async def synth(text, path):
+    com = edge_tts.Communicate(text, args.voice, rate=args.rate)
+    words = []
+    with open(path, "wb") as fh:
+        async for chunk in com.stream():
+            if chunk["type"] == "audio": fh.write(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                words.append({"text": chunk["text"], "startMs": chunk["offset"] / 10_000, "endMs": (chunk["offset"] + chunk["duration"]) / 10_000})
+    return words
+
+def decode(path):
+    raw = subprocess.run([FF, "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, dtype=np.float32)
+    nz = np.where(np.abs(y) > 0.002)[0]          # trim leading/trailing silence the service adds
+    return y[nz[0]: nz[-1] + 1] if len(nz) else y
+
+timeline = np.zeros(int(args.end * SR) + SR, dtype=np.float32)
+all_words, report, overrun = [], [], False
+for i, (start, end, text) in enumerate(windows):
+    path = os.path.join(out_dir, "lines", f"{i:02d}.mp3")
+    words = asyncio.run(synth(text, path))
+    y = decode(path); dur = len(y) / SR
+    slack = (end - start) - dur
+    verdict = "ok" if slack >= 0 else "OVERRUN"
+    overrun |= slack < 0
+    s0 = int(start * SR); timeline[s0: s0 + len(y)] += y[: len(timeline) - s0]
+    for wd in words:
+        all_words.append({"text": wd["text"], "startMs": round(start * 1000 + wd["startMs"]), "endMs": round(start * 1000 + wd["endMs"])})
+    report.append(f"| {i:02d} | {start:5.2f}–{end:5.2f} | {end - start:4.2f} | {dur:4.2f} | {slack:+.2f} | {verdict} | {text} |")
+
+peak = np.abs(timeline).max() or 1.0
+timeline = timeline / peak * 0.7                 # leave headroom; loudness is set at the mix
+with wave.open(os.path.join(out_dir, "vo.wav"), "wb") as wf:
+    wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
+    wf.writeframes((timeline[: int(args.end * SR)] * 32767).astype(np.int16).tobytes())
+
+# envelope at fps: RMS per frame, normalised, asymmetric smoothing (fast attack, slow release)
+hop = SR // args.fps
+n = int(args.end * args.fps)
+rms = np.array([np.sqrt((timeline[k * hop:(k + 1) * hop] ** 2).mean()) for k in range(n)])
+rms = rms / (rms.max() or 1.0)
+env = np.zeros_like(rms); a_att, a_rel = np.exp(-1 / (0.05 * args.fps)), np.exp(-1 / (0.35 * args.fps))
+for k in range(n):
+    coef = a_att if rms[k] > env[k - 1] else a_rel
+    env[k] = coef * env[k - 1] + (1 - coef) * rms[k] if k else rms[k]
+json.dump([round(float(v), 3) for v in env], open(os.path.join(out_dir, "envelope.json"), "w"))
+json.dump(all_words, open(os.path.join(out_dir, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+
+hdr = f"# VO fit — {args.lang}, {args.voice}, rate {args.rate}, lead {args.lead}s, gap {args.gap}s\n\n| # | window (s) | avail | spoken | slack | verdict | text |\n|---|---|---|---|---|---|---|\n"
+open(os.path.join(out_dir, "fit.md"), "w", encoding="utf-8").write(hdr + "\n".join(report) + "\n")
+print(hdr + "\n".join(report))
+sys.exit(1 if overrun else 0)

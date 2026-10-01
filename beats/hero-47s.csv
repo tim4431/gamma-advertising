@@ -1,0 +1,34 @@
+t_in,t_out,dur_s,music_cue,beat,moving,still,carry_survivor,source,caption_en,caption_zh,vo_en,vo_zh
+0.00,0.88,0.88,pickup before downbeat 0.88,Cold open: real paper fills the card; cursor already travelling to the sentence,cursor,page,—,F1 (select_start − 0.9),,,"Highlight a sentence.","划一句话，"
+0.88,1.80,0.92,beat 1; onsets 1.58/1.81,Drag-select; the sentence turns yellow,selection + cursor,page,page,F1 (select_start→highlight_done),,,,
+1.80,2.73,0.93,hit 1.81,Block pops out into Notes with the quote (spring),block,page + highlight,highlight → block,F1 (block_appear) + actor Block overlay,A highlight is a note.,划线即笔记,"It's already a note.","它已经是一条笔记。"
+2.73,3.65,0.92,beat,HOLD,—,all,block,F1,A highlight is a note.,划线即笔记,,
+3.65,7.34,3.69,one bar; onsets 4.57/5.27/6.66,Type the display equation under the block with autocomplete (real-time),caret + text,page + block,block,F1 (type_start→eq_typed),Live math,公式实时渲染,"LaTeX renders as you type.","LaTeX 边写边渲染。"
+7.34,8.26,0.92,hit 7.34,Equation renders in place on the hit; camera eases in 8 %; HOLD,KaTeX render + camera,block,block,F1 (eq_rendered),Live math,公式实时渲染,,
+8.26,9.19,0.93,BIG HIT 8.27,Click the block; the PDF scrolls back to the line; highlight pulses,cursor + press ring + page scroll,block,block + highlight,F1 (click_block→jump_done),,,"Click it: the paper jumps back.","点一下，论文跳回原句。"
+9.19,11.03,1.84,two beats,HOLD,—,all,block,F1,Notes and papers never drift apart.,笔记与论文永不脱节,,
+11.03,11.96,0.93,LIFT 1 (section A),Camera pulls out; the card shrinks into a row of the library,camera + card,ground,card (the page),Remotion Camera: F1 last frame → F2 first frame,,,,
+11.96,13.80,1.84,onsets 11.96/12.86/13.79,Click Add (11.96); paste the arXiv link (12.88); Enter (13.80),cursor + caret,library,card,F2 (add_click→paste→enter),,,"Paste a link.","粘贴一个链接，"
+13.80,14.73,0.93,beat,Fetching: the new row appears with the PDF cover,row + cover,library,card,F2 (pdf_open),,,,
+14.73,16.57,1.84,BURST on the 8th-note grid 14.73/15.19/15.65/16.11,Title · authors + year · folder chip · BibTeX tick land 0.46 s apart,four hits,library,(burst: bare cuts allowed),F2 (meta_filled, folder_set) + actor pops,,,"The PDF, the metadata, the folder: filed.","PDF、元数据、文件夹，一步归档。"
+16.57,18.42,1.85,two beats; hit 16.58,HOLD on the filled row,—,all,card,F2,Paste a link. Filed.,粘贴链接，自动归档,,
+18.42,19.34,0.92,beat 18.41,Row opens back into the paper; chat panel docks right,card scale + panel slide,ground,card → page,Remotion Camera into F3 first frame,,,,
+19.34,20.27,0.93,beat,Ctrl+drag Figure 1 panels c/d into the chat,figure thumbnail + cursor,page,page + figure,F3 (drag_start→drop),Ask about a figure.,问它一张图,"Ask about a figure.","问它一张图，"
+20.27,22.11,1.84,two beats,"Question types, real-time: What do panels c and d show?",caret,page,figure in composer,F3 (ask_typed),Ask about a figure.,问它一张图,,
+22.11,25.80,3.69,LIFT 2 = strongest hit 22.11; one bar,Send on the hit; answer streams with p.2 citation chips (model wait cut),streaming text,page,figure + answer,F3 (send→answer_done),Answers cite the page.,答案标注页码,"Answers cite the page.","回答标注页码。"
+25.80,26.73,0.93,onset 25.8,Click a chip; the PDF jumps to the passage,page scroll + chip press,answer,chip → passage,F3 (cite_click→cite_jump),,,,
+26.73,28.57,1.84,two beats,HOLD,—,all,answer,F3,,,,
+28.57,29.50,0.93,onset 28.58,"Second prompt already typed (find the two most-cited follow-ups and save them); Send",cursor,page + chat,chat,F3 (agent_ask_sent),,,"The agent finds follow-up papers,","让它去找后续论文——"
+29.50,31.34,1.84,two beats,Tool steps expand; the approval card appears,card slide + step rows,page,chat,F3 (approval_card),It asks before it saves anything.,保存前先问你,"and asks before saving.","保存前，它会先问你。"
+31.34,32.27,0.93,beat,Allow in this chat; two new pages land in the library,card press + two rows,page,chat → two rows,F3 (allow→pages_landed),,,,
+32.27,33.19,0.92,onset 32.72,HOLD,—,all,two rows + block,F3,AI that lives in your library.,AI 就在你的文库里,,
+33.19,34.11,0.92,LIFT 3 (section C),"Anywhere layout, flat like the README's anywhere SVG: the card slides left as a desktop; an iPad frame slides in",camera + device frames,—,the page (desktop → iPad),Remotion Desk; F4 first frame on the iPad,,,,
+34.11,36.88,2.77,three beats; onsets 35.04/35.97,Pencil circles a claim on the iPad; the ink appears as a block in Notes on the desktop,ink stroke + block,devices,page + ink block,F4 (ink_start→ink_block),,,"On the iPad, ink is a note too.","iPad 上落笔，笔迹也是笔记。"
+36.88,37.80,0.92,beat 36.87,A phone frame slides in showing the same note,phone screen,devices,note,F4b (phone),Any device. Offline copies sync.,任何设备，离线同步,"Any device. Offline copies sync.","任何设备，离线副本自动同步。"
+37.80,38.73,0.93,hit 37.8,HOLD,—,all,note,F4b,Any device. Offline copies sync.,任何设备，离线同步,,
+38.73,39.65,0.92,beat,The devices lift away; beneath them a terminal on the paper ground,cards rise + shadow,ground,desktop card → terminal,Remotion Terminal,,,,
+39.65,40.57,0.92,hit 40.10,"docker run … ghcr.io/tim4431/gamma:latest pastes in (39.65); Enter on the hit; the container id returns",terminal text,card,terminal,Remotion Terminal,One Docker command.,一条 Docker 命令,"One Docker command, on your own server.","一条 Docker 命令，跑在你自己的服务器上。"
+40.57,41.50,0.93,beat,"The terminal folds into a folder: users.db · one folder per workspace · the PDFs",folder + file rows,card,terminal → folder,Remotion actors,Your files. Your server.,数据就在你手里,"Your data: files in one folder.","数据就是一个文件夹里的文件。"
+41.50,44.27,2.77,three beats 41.50/42.42/43.34,Export arrows land on the beats: Markdown + Obsidian · Logseq · Zotero; badge Free · open source · AGPL,arrows + badges,folder,folder,Remotion actors,Free · open source · AGPL,免费 · 开源 · AGPL,"Free, open source.","免费、开源。"
+44.27,45.19,0.92,BREAK begins (music drops out),Everything folds into the block; the block becomes the Γ mark,all → mark,ground,block → mark,Remotion Lockup,,,"Gamma PDF.","Gamma PDF："
+45.19,47.00,1.81,quiet; music fades 45.6→47.0,"END CARD HOLD: Γ mark + Gamma PDF · Read papers. Keep what you learn. · gammapdf.com · GitHub",—,all,(end card: bare allowed),Remotion Lockup,Read papers. Keep what you learn.,读论文，留住所学。,"Read papers. Keep what you learn.","读论文，留住所学。"
