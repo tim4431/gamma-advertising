@@ -1,0 +1,124 @@
+import React from 'react';
+import { AbsoluteFill, Audio, interpolate, staticFile, useVideoConfig } from 'remotion';
+import { C, SHADOW } from '../brand';
+import { Ground } from '../stage/Ground';
+import { Camera } from '../stage/Camera';
+import { Card, CaptureSpace } from '../stage/Card';
+import { CARD } from '../stage/geom';
+import { Captions, Cue } from '../text/Captions';
+import { Footage } from '../footage/Footage';
+import { Ripples } from '../footage/Ripples';
+import { Problems } from './Problems';
+import { Bridge, BridgeTimes } from './Bridge';
+import { Free, Pill } from './Free';
+import { EndCard } from './EndCard';
+import { McpScene } from './McpScene';
+import { Seg, activeSeg, anchorsOf, camKeys } from './segments';
+import { CLAMP, ease, pop, ramp, useT } from '../lib/anim';
+import { storyEn } from '../strings/story-en';
+import '../fonts';
+
+export type FilmSpec = {
+  segs: Seg[];
+  cues: Cue[];
+  bridge: BridgeTimes;
+  pills: Pill[];
+  gather: number;
+  fold: number;
+  line: number;
+  /** music: fade start and film end (seconds) */
+  fadeFrom: number;
+  end: number;
+  /** extra built scenes keyed by Seg.shot for kind 'scene' */
+  scenes?: Record<string, React.FC<{ seg: Seg }>>;
+};
+
+const Music: React.FC<{ fadeFrom: number; end: number }> = ({ fadeFrom, end }) => {
+  const { fps } = useVideoConfig();
+  return <Audio src={staticFile('audio/music/track.mp3')} endAt={Math.round(end * fps)} volume={(fr) => 0.9 * interpolate(fr, [fadeFrom * fps, end * fps], [1, 0], { ...CLAMP, easing: ease.in })} />;
+};
+
+/** The real app on its card, one recording per card segment, with click ripples. */
+const RealCard: React.FC<{ segs: Seg[]; firstAt: number }> = ({ segs, firstAt }) => {
+  const t = useT();
+  const s = activeSeg(segs, t, ['card']);
+  if (!s) return null;
+  const anchors = anchorsOf(s);
+  const inn = ramp(t, firstAt, firstAt + 0.25, 0, 1, ease.out);
+  return (
+    <div style={{ position: 'absolute', inset: 0, opacity: inn }}>
+      <Card r={CARD}>
+        <Footage shot={s.shot} anchors={anchors} />
+        <CaptureSpace r={CARD}><Ripples shot={s.shot} anchors={anchors} /></CaptureSpace>
+      </Card>
+    </div>
+  );
+};
+
+/** iPad / phone segments, each in its own device frame. */
+const DeviceFlash: React.FC<{ segs: Seg[] }> = ({ segs }) => {
+  const t = useT();
+  const { fps } = useVideoConfig();
+  const s = activeSeg(segs, t, ['ipad', 'phone']);
+  if (!s) return null;
+  const ipad = s.kind === 'ipad';
+  const k = pop(t, s.at, fps, 170, 17);
+  const fw = ipad ? 2388 : 1170, fh = ipad ? 1668 : 2532;
+  const r = ipad ? { w: 1180, h: 1180 * (fh / fw), bezel: 22, radius: 44 } : { w: 880 * (fw / fh), h: 880, bezel: 16, radius: 56 };
+  return (
+    <div style={{ position: 'absolute', left: 960 - r.w / 2, top: 500 - r.h / 2, width: r.w, height: r.h, borderRadius: r.radius, background: C.plate, boxShadow: SHADOW, transform: `scale(${0.95 + 0.05 * k})` }}>
+      <div style={{ position: 'absolute', inset: r.bezel, borderRadius: r.radius - r.bezel * 0.6, overflow: 'hidden', background: C.white }}>
+        <Footage shot={s.shot} anchors={anchorsOf(s)} fit="cover" />
+      </div>
+    </div>
+  );
+};
+
+/** A composition that is already framed (the Connector master), full frame with a slow push. */
+const FullFrame: React.FC<{ segs: Seg[] }> = ({ segs }) => {
+  const t = useT();
+  const s = activeSeg(segs, t, ['full']);
+  if (!s) return null;
+  const push = 1 + 0.03 * ramp(t, s.at, s.end, 0, 1, ease.inOut);
+  return (
+    <AbsoluteFill style={{ transform: `scale(${push})` }}>
+      <Footage shot={s.shot} anchors={anchorsOf(s)} fit="cover" />
+    </AbsoluteFill>
+  );
+};
+
+const Scenes: React.FC<{ segs: Seg[]; scenes: Record<string, React.FC<{ seg: Seg }>> }> = ({ segs, scenes }) => {
+  const t = useT();
+  const s = activeSeg(segs, t, ['scene']);
+  if (!s) return null;
+  const Scene = scenes[s.shot];
+  return Scene ? <Scene seg={s} /> : null;
+};
+
+export const DEFAULT_SCENES: Record<string, React.FC<{ seg: Seg }>> = {
+  mcp: ({ seg }) => <McpScene from={seg.at} to={seg.end} tag={storyEn.ui.mcpTag} />,
+};
+
+/** The story film: abstract problems, the bridge, real footage segments, promises, end card. */
+export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
+  const T = storyEn;
+  const keys = React.useMemo(() => camKeys(spec.segs), [spec.segs]);
+  const firstCard = spec.segs.find((s) => s.kind === 'card')?.at ?? spec.bridge.fade;
+  return (
+    <AbsoluteFill style={{ backgroundColor: C.paper }}>
+      <Ground />
+      <Problems />
+      <Camera keys={keys}>
+        <RealCard segs={spec.segs} firstAt={firstCard} />
+      </Camera>
+      <Bridge T={spec.bridge} labels={T.columns} />
+      <DeviceFlash segs={spec.segs} />
+      <FullFrame segs={spec.segs} />
+      <Scenes segs={spec.segs} scenes={{ ...DEFAULT_SCENES, ...(spec.scenes ?? {}) }} />
+      <Free pills={spec.pills} gather={spec.gather} fold={spec.fold} />
+      <EndCard fold={spec.fold} line={spec.line} tagline={T.tagline} available={T.availableOn} platforms={T.platforms} url={T.url} />
+      <Captions cues={spec.cues} size={56} bottom={44} />
+      <Music fadeFrom={spec.fadeFrom} end={spec.end} />
+    </AbsoluteFill>
+  );
+};

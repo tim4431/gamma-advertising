@@ -92,5 +92,19 @@
   "reload": true,
   "widthAfterReload": 600,
   "blocks": 3
- }
+ },
+ "clicks": [
+  {
+   "mark": "commit_click",
+   "t": 2.172,
+   "x": 1310,
+   "y": 134.5
+  },
+  {
+   "mark": "resize_start",
+   "t": 3.597,
+   "x": 1273.0,
+   "y": 550.8
+  }
+ ]
 }

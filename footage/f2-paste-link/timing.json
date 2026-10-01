@@ -1,135 +1,155 @@
 {
-  "fps": 30,
-  "width": 1440,
-  "height": 900,
-  "scale": 2,
-  "paper": {
-    "id": "1908.06101",
-    "url": "https://arxiv.org/abs/1908.06101",
-    "title": "Parallel implementation of high-fidelity multi-qubit gates with neutral atoms",
-    "block_id": "fDs0f4SgBACz"
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "paper": {
+  "id": "1908.06101",
+  "url": "https://arxiv.org/abs/1908.06101",
+  "title": "Parallel implementation of high-fidelity multi-qubit gates with neutral atoms",
+  "block_id": "fDs0f4SgBACz"
+ },
+ "marks": {
+  "start": 0.055,
+  "add_click": 2.12,
+  "paste": 3.004,
+  "enter": 3.731,
+  "opened": 3.934,
+  "pdf_open": 4.575,
+  "title_visible": 4.475,
+  "meta_spinner": 3.934,
+  "meta_toast": 4.49,
+  "meta_open": 6.293,
+  "meta_filled": 6.309,
+  "labels_click": 9.88,
+  "folder_set": 11.735,
+  "end": 14.468
+ },
+ "framing": {
+  "add_control": {
+   "x": 1246,
+   "y": 6,
+   "width": 32,
+   "height": 32
   },
-  "marks": {
-    "start": 0.055,
-    "add_click": 2.12,
-    "paste": 3.004,
-    "enter": 3.731,
-    "opened": 3.934,
-    "pdf_open": 4.575,
-    "title_visible": 4.475,
-    "meta_spinner": 3.934,
-    "meta_toast": 4.49,
-    "meta_open": 6.293,
-    "meta_filled": 6.309,
-    "labels_click": 9.88,
-    "folder_set": 11.735,
-    "end": 14.468
+  "input": {
+   "x": 1067,
+   "y": 53,
+   "width": 202,
+   "height": 33
   },
-  "framing": {
-    "add_control": {
-      "x": 1246,
-      "y": 6,
-      "width": 32,
-      "height": 32
-    },
-    "input": {
-      "x": 1067,
-      "y": 53,
-      "width": 202,
-      "height": 33
-    },
-    "add_popover": {
-      "x": 1058,
-      "y": 44,
-      "width": 220,
-      "height": 193
-    },
-    "title": {
-      "x": 1045.2,
-      "y": 90,
-      "width": 290.8,
-      "height": 77.5
-    },
-    "info_button": {
-      "x": 1374,
-      "y": 90,
-      "width": 26,
-      "height": 26
-    },
-    "meta_popover": {
-      "x": 1060,
-      "y": 122,
-      "width": 340,
-      "height": 328.5
-    },
-    "meta_title": {
-      "x": 1128,
-      "y": 165,
-      "width": 235,
-      "height": 21.4
-    },
-    "meta_authors": {
-      "x": 1128,
-      "y": 186.4,
-      "width": 259,
-      "height": 21.4
-    },
-    "meta_year": {
-      "x": 1128,
-      "y": 229.2,
-      "width": 259,
-      "height": 21.4
-    },
-    "labels_row": {
-      "x": 1073.2,
-      "y": 171.5,
-      "width": 262.8,
-      "height": 18
-    },
-    "folder_chip": {
-      "x": 1073.2,
-      "y": 171.5,
-      "width": 118.5,
-      "height": 18
-    },
-    "notes_header": {
-      "x": 1037.2,
-      "y": 82,
-      "width": 306.8,
-      "height": 115.5
-    }
+  "add_popover": {
+   "x": 1058,
+   "y": 44,
+   "width": 220,
+   "height": 193
   },
-  "verified": {
-    "block_id": "fDs0f4SgBACz",
-    "in_root_children": true,
-    "listed_title": "Parallel implementation of high-fidelity multi-qubit gates with neutral atoms",
-    "title": "Parallel implementation of high-fidelity multi-qubit gates with neutral atoms",
-    "authors": [
-      "Harry Levine",
-      "Alexander Keesling",
-      "Giulia Semeghini",
-      "Ahmed Omran",
-      "Tout T. Wang",
-      "Sepehr Ebadi",
-      "Hannes Bernien",
-      "Markus Greiner",
-      "Vladan Vuletić",
-      "Hannes Pichler",
-      "Mikhail D. Lukin"
-    ],
-    "year": "2019",
-    "venue": "Phys. Rev. Lett. 123, 170503 (2019)",
-    "doi": "10.1103/PhysRevLett.123.170503",
-    "arxiv_id": "1908.06101",
-    "meta_source": "arxiv",
-    "folder": "qc/neutral-atom",
-    "source_url": "https://arxiv.org/pdf/1908.06101",
-    "ok": true
+  "title": {
+   "x": 1045.2,
+   "y": 90,
+   "width": 290.8,
+   "height": 77.5
   },
-  "frames": {
-    "dir": "frames",
-    "count": 255,
-    "first": 0.078095947265625,
-    "last": 12.490320068359376
+  "info_button": {
+   "x": 1374,
+   "y": 90,
+   "width": 26,
+   "height": 26
+  },
+  "meta_popover": {
+   "x": 1060,
+   "y": 122,
+   "width": 340,
+   "height": 328.5
+  },
+  "meta_title": {
+   "x": 1128,
+   "y": 165,
+   "width": 235,
+   "height": 21.4
+  },
+  "meta_authors": {
+   "x": 1128,
+   "y": 186.4,
+   "width": 259,
+   "height": 21.4
+  },
+  "meta_year": {
+   "x": 1128,
+   "y": 229.2,
+   "width": 259,
+   "height": 21.4
+  },
+  "labels_row": {
+   "x": 1073.2,
+   "y": 171.5,
+   "width": 262.8,
+   "height": 18
+  },
+  "folder_chip": {
+   "x": 1073.2,
+   "y": 171.5,
+   "width": 118.5,
+   "height": 18
+  },
+  "notes_header": {
+   "x": 1037.2,
+   "y": 82,
+   "width": 306.8,
+   "height": 115.5
   }
+ },
+ "verified": {
+  "block_id": "fDs0f4SgBACz",
+  "in_root_children": true,
+  "listed_title": "Parallel implementation of high-fidelity multi-qubit gates with neutral atoms",
+  "title": "Parallel implementation of high-fidelity multi-qubit gates with neutral atoms",
+  "authors": [
+   "Harry Levine",
+   "Alexander Keesling",
+   "Giulia Semeghini",
+   "Ahmed Omran",
+   "Tout T. Wang",
+   "Sepehr Ebadi",
+   "Hannes Bernien",
+   "Markus Greiner",
+   "Vladan Vuleti\u0107",
+   "Hannes Pichler",
+   "Mikhail D. Lukin"
+  ],
+  "year": "2019",
+  "venue": "Phys. Rev. Lett. 123, 170503 (2019)",
+  "doi": "10.1103/PhysRevLett.123.170503",
+  "arxiv_id": "1908.06101",
+  "meta_source": "arxiv",
+  "folder": "qc/neutral-atom",
+  "source_url": "https://arxiv.org/pdf/1908.06101",
+  "ok": true
+ },
+ "frames": {
+  "dir": "frames",
+  "count": 255,
+  "first": 0.078095947265625,
+  "last": 12.490320068359376
+ },
+ "clicks": [
+  {
+   "mark": "add_click",
+   "t": 2.12,
+   "x": 1262,
+   "y": 22.5
+  },
+  {
+   "mark": "meta_open",
+   "t": 6.293,
+   "x": 1387,
+   "y": 103.5
+  },
+  {
+   "mark": "labels_click",
+   "t": 9.88,
+   "x": 1152,
+   "y": 180.5
+  }
+ ]
 }

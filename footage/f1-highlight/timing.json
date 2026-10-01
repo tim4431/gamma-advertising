@@ -71,5 +71,19 @@
   "reload": true,
   "katexAfterReload": true,
   "highlightAfterReload": true
- }
+ },
+ "clicks": [
+  {
+   "mark": "highlight_done",
+   "t": 3.508,
+   "x": 461,
+   "y": 619.5
+  },
+  {
+   "mark": "click_block",
+   "t": 10.487,
+   "x": 1126,
+   "y": 229.5
+  }
+ ]
 }

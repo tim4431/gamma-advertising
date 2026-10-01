@@ -20,6 +20,8 @@ for tp in sorted(glob.glob(os.path.join(ROOT, "footage", "*", "timing.json"))):
     shot = os.path.basename(os.path.dirname(tp))
     tj = json.load(open(tp, encoding="utf-8"))
     fdir = tj.get("frames_dir") or os.path.join(os.path.dirname(tp), "frames")
+    if not os.path.exists(os.path.join(fdir, "frames.json")):
+        print(f"{shot}: no frames, skipped"); continue
     fj = json.load(open(os.path.join(fdir, "frames.json")))
     dst = os.path.join(R, "public", "footage", shot, "frames"); os.makedirs(dst, exist_ok=True)
     copied = 0
@@ -28,7 +30,7 @@ for tp in sorted(glob.glob(os.path.join(ROOT, "footage", "*", "timing.json"))):
         if not os.path.exists(d) or os.path.getsize(d) != os.path.getsize(s):
             shutil.copy2(s, d); copied += 1
     shots[shot] = {"w": tj.get("width", 1440), "h": tj.get("height", 900), "scale": tj.get("scale", 2),
-                   "marks": tj.get("marks", {}), "framing": tj.get("framing", {}),
+                   "marks": tj.get("marks", {}), "framing": tj.get("framing", {}), "clicks": tj.get("clicks", []),
                    "t": [round(fr["t"], 4) for fr in fj["frames"]], "files": [fr["file"] for fr in fj["frames"]]}
     print(f"{shot}: {len(fj['frames'])} frames ({copied} copied), marks: {', '.join(tj.get('marks', {}))}")
 json.dump(shots, open(os.path.join(data, "shots.json"), "w", encoding="utf-8"))

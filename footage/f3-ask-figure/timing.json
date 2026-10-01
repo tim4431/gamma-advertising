@@ -83,5 +83,25 @@
   ],
   "savedPapers": 2
  },
- "frames_dir": "D:/Codes/Github/gamma/artifacts/readme-media/revised/frames-agentic"
+ "frames_dir": "D:/Codes/Github/gamma/artifacts/readme-media/revised/frames-agentic",
+ "clicks": [
+  {
+   "mark": "citationClick",
+   "t": 22.532,
+   "x": 1399,
+   "y": 490.5
+  },
+  {
+   "mark": "saveSent",
+   "t": 30.048,
+   "x": 1118,
+   "y": 841.5
+  },
+  {
+   "mark": "allowed",
+   "t": 37.995,
+   "x": 986,
+   "y": 781.5
+  }
+ ]
 }

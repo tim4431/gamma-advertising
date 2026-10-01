@@ -1,0 +1,20 @@
+{
+ "fps": 30,
+ "width": 1600,
+ "height": 900,
+ "scale": 1,
+ "source": "gamma/artifacts/readme-media/suite/connector/connector-master.mkv (README composition: APS page + Connector popup + Gamma, already framed)",
+ "full_frame": true,
+ "marks": {
+  "badge": 1.0,
+  "popup": 3.4,
+  "folder": 5.0,
+  "label": 7.8,
+  "save": 9.45,
+  "saving": 10.9,
+  "saved": 12.3,
+  "open": 13.8,
+  "end": 17.5
+ },
+ "framing": {}
+}

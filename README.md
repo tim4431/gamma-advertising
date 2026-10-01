@@ -4,12 +4,14 @@
 
 | Music | On screen |
 |---|---|
-| 0–11 s | Abstract: papers copy-pasted into an AI chat, answers you can't check, notes in another app; it all piles up. |
+| 0–11 s | Abstract, look-alike apps (a reference manager, an AI chat app, a dark notes app): every paper goes into a new chat; which chat was it in?; the notes live in another app; it all piles up. |
 | 11–14 s | Abstract: the pile snaps into one Gamma window, paper, notes and AI linked by threads; it grows into the real app. |
-| 14–22 s | Real: ask the AI about the paper; the answer cites the page; one click back to the source. Slot for the reference-fetch shot (`f6-reference`); the figure shot stands in until it is recorded. |
-| 22–33 s | Real: a highlight becomes a note; the formula editor; a pasted picture resized; the AI writes into the note after approval. |
-| 33–41 s | Real flashes: live collaboration, pen on iPad, phone, search, paste a link. |
-| 41–47 s | Promises (own AI model, free & open source, host it yourself), then the logo. |
+| 14–22 s | Real: ask about the paper, the answer cites the page, one click back to the source. Slot for the reference-fetch shot (`f6-reference`); the figure shot stands in until it is recorded. |
+| 22–33 s | Real: a highlight becomes a note; the formula editor; a pasted picture resized; AI-native note editing. |
+| 33–41 s | Real flashes: live collaboration, pen on iPad, the Gamma Connector saving a paper from the publisher page, and Claude Code / Codex reading the library over MCP. |
+| 41–47 s | Promises (own AI model, free & open source, host it yourself), then the end card with Available on Windows · macOS · Linux. |
+
+Clicks in the recordings get an amber ripple (positions found by `tools/find-clicks.py`, which locates the capture's arrow cursor at each click mark). Segments, takes and camera framings: `remotion/src/story/segments.ts`; the 47 s cut's timing: `remotion/src/story/real.ts`.
 
 Edit list and camera: `remotion/src/story/real.ts`. Text: `remotion/src/strings/story-en.ts`. Output: `out/story-169-en.master.mp4`.
 

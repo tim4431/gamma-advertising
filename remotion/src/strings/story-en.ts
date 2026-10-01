@@ -2,8 +2,8 @@
 // Every Gamma claim is in its README / user guide.
 export const storyEn = {
   problems: {
-    paste: 'Copy. Paste. Repeat.',
-    check: "Answers you can't check.",
+    paste: 'Every paper, a new chat.',
+    check: 'Which chat was that in?',
     notes: 'And your notes? Another app.',
     familiar: 'Sound familiar?',
   },
@@ -17,17 +17,24 @@ export const storyEn = {
   highlight: 'A highlight becomes a note.',
   math: 'A formula editor that keeps up.',
   picture: 'Paste a picture. Size it.',
-  aiEdit: 'AI edits your notes.\nAfter you say yes.',
+  aiEdit: 'AI-native note editing.',
   // act 4: flashes
   collab: 'Edit together, live.',
-  pen: 'Write with a pen.',
+  pen: 'Write with a pen, on iPad.',
+  connector: 'Save papers from your browser.',
+  mcp: 'Your library in Claude Code\nand Codex, over MCP.',
   device: 'Any device.',
   search: 'Search every PDF.',
   link: "Paste a link. It's filed.",
   pills: ['Your own AI model', 'Free & open source', 'Host it yourself'],
   tagline: 'Read papers. Keep what you learn.',
   url: 'gammapdf.com',
+  availableOn: 'Available on',
+  platforms: ['Windows', 'macOS', 'Linux'],
   // little labels drawn inside the animation
-  ui: { sources: 'Sources', aiChat: 'AI chat', notesApp: 'Notes app', newChat: 'New chat', allow: 'Allow', notNow: 'Not now', saved: 'Saved to library' },
+  ui: {
+    sources: 'Sources', aiChat: 'AI chat', notesApp: 'Notes app', refApp: 'Reference manager', chatSearch: 'transport paper…',
+    newChat: 'New chat', allow: 'Allow', notNow: 'Not now', saved: 'Saved to library', mcpTag: 'Claude Code · Gamma plugin (MCP)',
+  },
 };
 export type StoryStrings = typeof storyEn;
