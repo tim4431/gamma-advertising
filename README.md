@@ -15,7 +15,7 @@ Clicks in the recordings get an amber ripple (positions found by `tools/find-cli
 
 Edit list and camera: `remotion/src/story/real.ts`. Text: `remotion/src/strings/story-en.ts`. Output: `out/story-169-en.master.mp4`.
 
-**Long cut: `Story169-en-full`** (`remotion/src/story/real-full.ts`), the whole track (100 s), output `out/story-169-en_full.master.mp4`. The first 33 s match the 47 s cut; then collaboration, pages to write on, iPad, phone, library search; paste a link (the break); the Connector, Ctrl+P, the agent saving papers, MCP, translate (slot; library search stands in until `f7-translate` is recorded), bring your own AI, import/export, self-host; an eight-word recap montage; five promises; the end card through the final lift. Beat grid of the full track: `audio/music/full/beatgrid.json`.
+**Long cut: `Story169-en-full`** (`remotion/src/story/real-full.ts`), the whole track (100 s), output `out/story-169-en_full.master.mp4`. The first 33 s match the 47 s cut; then collaboration, pages to write on, iPad, phone, library search; paste a link (the break); the Connector, Ctrl+P, the agent saving papers, MCP, translate in place (Chinese, Microsoft's free service), bring your own AI, import/export, self-host; an eight-word recap montage; five promises; the end card through the final lift. Beat grid of the full track: `audio/music/full/beatgrid.json`.
 
 The earlier screen-recording cut (`Hero169-en`, narrated) is kept as a product demo.
 

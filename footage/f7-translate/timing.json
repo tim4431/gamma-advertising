@@ -1,0 +1,115 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "marks": {
+  "start": 0.049,
+  "pointer_move": 0.657,
+  "translate_click": 1.842,
+  "translating": 1.969,
+  "page_redrawn": 2.636,
+  "translated_hold_end": 4.144,
+  "toggle_back": 4.883,
+  "original_shown": 4.985,
+  "end": 7.016
+ },
+ "framing": {
+  "translate_button": {
+   "x": 17,
+   "y": 488.5,
+   "width": 26,
+   "height": 26
+  },
+  "page": {
+   "x": 0.1,
+   "y": 54.9,
+   "width": 1033,
+   "height": 845.1
+  },
+  "figure": {
+   "x": 64.1,
+   "y": 134.5,
+   "width": 909,
+   "height": 524.3
+  },
+  "figure_artwork": {
+   "x": 299.7,
+   "y": 164.7,
+   "width": 258.2,
+   "height": 219.6
+  },
+  "pdf": {
+   "x": 0,
+   "y": 47,
+   "width": 1033.2,
+   "height": 853
+  },
+  "notes": {
+   "x": 1038.203125,
+   "y": 47,
+   "width": 401.796875,
+   "height": 853
+  }
+ },
+ "verified": {
+  "lang": "zh-CN",
+  "engine": "engine:microsoft",
+  "buttonTitle": "Translate this page into \u4e2d\u6587\uff08\u7b80\u4f53\uff09 \u2014 right-click: whole document & options",
+  "prewarmMs": 871,
+  "prewarmParagraphs": 37,
+  "redrawMs": 194,
+  "redrawWithFadeMs": 794,
+  "paragraphs": 37,
+  "cjkChars": 1175,
+  "translatedSample": [
+   "\u72b6\u6001\uff08\u65b9\u6cd5\uff09\uff0c\u7136\u540e\u5728300\u5fae\u79d2\u7684\u8de8\u5ea6\u5185\u76f8\u9694110\u5fae\u7c73\u3002c\uff0c\u5b87\u79f0\u632f\u8361\u8868\u660e\u8fd0\u52a8\u4e0d\u4f1a\u660e\u663e\u5f71\u54cd\u7ea0\u7f20\u6216\u76f8\u5e72\u6027\u3002",
+   "\u5206\u79bb\u901f\u5ea6\u5728110\u5fae\u7c73\u8303\u56f4\u5185\u7684\u51fd\u6570\uff0c\u8868\u660e\u5728\u79fb\u52a8\u901f\u5ea6\u4f4e\u4e8e200\u5fae\u79d2\uff08\u5e73\u5747\u5206\u79bb\u901f\u5ea6\u4e3a0.55\u5fae\u7c73\u5fae\u79d2\uff09\u65f6\uff0c"
+  ],
+  "pixels": {
+   "translatedVsOriginal": {
+    "artwork": {
+     "meanDiff": 0,
+     "changedFrac": 0
+    },
+    "figure": {
+     "meanDiff": 2.405,
+     "changedFrac": 0.0171
+    },
+    "text": {
+     "meanDiff": 33.67,
+     "changedFrac": 0.2367
+    }
+   },
+   "backVsOriginal": {
+    "artwork": {
+     "meanDiff": 0,
+     "changedFrac": 0
+    },
+    "figure": {
+     "meanDiff": 0,
+     "changedFrac": 0
+    },
+    "text": {
+     "meanDiff": 0,
+     "changedFrac": 0
+    }
+   }
+  },
+  "toggledBack": true
+ },
+ "clicks": [
+  {
+   "mark": "translate_click",
+   "t": 1.842,
+   "x": 30,
+   "y": 501.5
+  },
+  {
+   "mark": "toggle_back",
+   "t": 4.883,
+   "x": 30,
+   "y": 501.5
+  }
+ ]
+}

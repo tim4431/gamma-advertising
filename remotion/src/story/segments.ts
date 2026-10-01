@@ -208,11 +208,9 @@ export const takeTranslate = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> =
   const s = 'f7-translate';
   return {
     shot: s,
-    edit: [
-      { dt: 0, src: m(s, 'translate_click', 1.5) - 0.6 },
-      { dt: len * 0.4, src: m(s, 'page_redrawn', 4) - 0.25 }, // cut the redraw wait
-    ],
-    cam: [{ dt: 0, c: z(b(s, 'page', { x: 0, y: 47, width: 1030, height: 853 }), 0.95, 1.15) }],
+    // the redraw takes under a second: play straight through, click to the translated page (before the toggle back)
+    edit: [{ dt: 0, src: m(s, 'translate_click', 1.84) - 0.8 }],
+    cam: [{ dt: 0, c: z({ x: 0, y: 420, width: 1030, height: 480 }, 0.95, 1.4) }], // the translated body text and the figure's lower edge
   };
 };
 
