@@ -151,3 +151,72 @@ export const takeConnector = (len: number): Pick<Seg, 'shot' | 'edit'> => ({
     ? [{ dt: 0, src: 0.6 }, { dt: 1.4, src: 3.2 }, { dt: len * 0.45, src: 9.0 }, { dt: len * 0.72, src: 12.1 }]
     : [{ dt: 0, src: 3.2 }, { dt: 0.59, src: 9.2 }, { dt: 1.24, src: 12.25 }],
 });
+
+// ---- takes used by the _full cut --------------------------------------------------------------
+
+/** The agent finds follow-up papers online and asks before saving them (the later half of f3). */
+export const takeAgent = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
+  const s = 'f3-ask-figure';
+  const approval = b(s, 'approval', { x: 807, y: 660, width: 621, height: 142 });
+  const save = b(s, 'saveAnswer', { x: 803, y: 443, width: 629, height: 359 });
+  return {
+    shot: s,
+    edit: [
+      { dt: 0, src: m(s, 'saveSent', 30.05) - 0.9 }, // the request is typed; sent
+      { dt: len * 0.25, src: m(s, 'approval', 35.38) - 0.2 }, // cut the search: the approval card
+      { dt: len * 0.5, src: m(s, 'allowed', 38.0) - 0.45 }, // Allow in this chat
+      { dt: len * 0.66, src: m(s, 'saved1', 41.1) - 0.1 },
+      { dt: len * 0.8, src: m(s, 'saved2', 44.62) - 0.05 },
+    ],
+    cam: [{ dt: 0, c: z(union(approval, save, CHAT3), 0.95, 1.2) }],
+  };
+};
+
+export const takePages = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
+  shot: 'notes-latex',
+  edit: [{ dt: 0, src: 20.3 }, { dt: 0.75, src: m('notes-latex', 'drawAt', 21.74) - 0.1 }],
+  cam: [{ dt: 0, c: z({ x: 150, y: 180, width: 1100, height: 700 }, 0.9, 1.25) }],
+});
+
+export const takePhone = (): Pick<Seg, 'shot' | 'edit'> => ({ shot: 'f4b-phone', edit: [{ dt: 0, src: 0.3 }] });
+
+export const takeLibrarySearch = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
+  shot: 'library',
+  edit: [{ dt: 0, src: 2.0 }, { dt: len * 0.62, src: 14.1 }],
+  cam: [{ dt: 0, c: z(b('library', 'popover', { x: 662, y: 45, width: 691, height: 507 }), 0.9, 1.4) }],
+});
+
+export const takeQuickOpen = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
+  shot: 'quick-open',
+  edit: [{ dt: 0, src: 2.2 }, { dt: 1.2, src: 6.1 }],
+  cam: [{ dt: 0, c: z(pad(b('quick-open', 'palette', { x: 440, y: 108, width: 560, height: 212 }), 80, 60), 0.85, 1.45) }],
+});
+
+export const takePasteFull = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
+  const s = 'f2-paste-link';
+  return {
+    shot: s,
+    edit: [
+      { dt: 0, src: m(s, 'add_click', 2.12) - 0.55 },
+      { dt: len * 0.62, src: m(s, 'meta_open', 6.29) - 0.1 }, // the metadata, fetched
+    ],
+    cam: [{ dt: 0, c: z(union(b(s, 'add_popover', { x: 1058, y: 44, width: 220, height: 193 }), b(s, 'meta_popover', { x: 1060, y: 122, width: 340, height: 329 })), 0.8, 1.55) }],
+  };
+};
+
+export const takeTranslate = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
+  const s = 'f7-translate';
+  return {
+    shot: s,
+    edit: [
+      { dt: 0, src: m(s, 'translate_click', 1.5) - 0.6 },
+      { dt: len * 0.4, src: m(s, 'page_redrawn', 4) - 0.25 }, // cut the redraw wait
+    ],
+    cam: [{ dt: 0, c: z(b(s, 'page', { x: 0, y: 47, width: 1030, height: 853 }), 0.95, 1.15) }],
+  };
+};
+
+export const takeConnectorFull = (): Pick<Seg, 'shot' | 'edit'> => ({
+  shot: 'connector',
+  edit: [{ dt: 0, src: 0.8 }, { dt: 0.9, src: 3.3 }, { dt: 1.8, src: 9.2 }, { dt: 2.5, src: 12.2 }, { dt: 3.05, src: 13.9 }],
+});

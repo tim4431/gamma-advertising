@@ -1,0 +1,29 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "source": "README library capture",
+ "frames_dir": "D:/Codes/Github/gamma/artifacts/readme-media/suite/library/frames",
+ "marks": {
+  "m0": 1.569,
+  "mChip": 8.361,
+  "mOpen": 12.898,
+  "mMark": 14.417,
+  "tEnd": 19.395
+ },
+ "framing": {
+  "popover": {
+   "x": 662.5078125,
+   "y": 45,
+   "width": 691.4921875,
+   "height": 507
+  },
+  "mark": {
+   "x": 554.515625,
+   "y": 127.1171875,
+   "width": 173.4609375,
+   "height": 25.21875
+  }
+ }
+}

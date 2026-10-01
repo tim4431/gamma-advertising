@@ -31,6 +31,28 @@ export const storyEn = {
   url: 'gammapdf.com',
   availableOn: 'Available on',
   platforms: ['Windows', 'macOS', 'Linux'],
+  // the _full cut
+  full: {
+    collab: 'Edit together, live.',
+    pages: 'Pages to write on.',
+    devices: 'Every device.\nOffline copies sync.',
+    search: 'Search every PDF and note.',
+    paste: 'Paste a link.\nThe paper and its metadata arrive.',
+    connector: 'Or save it from your browser.',
+    jump: 'Jump anywhere with Ctrl+P.',
+    agent: 'It finds follow-up papers.\nAnd asks before saving.',
+    translate: 'Translate a page in place.',
+    modelsTitle: 'Bring your own AI',
+    providers: ['Anthropic', 'OpenAI', 'ChatGPT subscription', 'Any OpenAI-compatible API'],
+    importLabel: 'Import', exportLabel: 'Export',
+    imports: ['Zotero library', 'Obsidian vault', 'Notion export', 'Logseq export', 'Markdown folder'],
+    exports: ['Annotated PDF', 'Markdown', 'Obsidian vault', 'Logseq graph', 'Zotero library'],
+    portable: 'Bring your library. Take it anywhere.',
+    server: 'One command on your own server.',
+    files: 'Your data: files in one folder.',
+    recap: ['Highlight.', 'Note.', 'Write.', 'Ask.', 'Cite.', 'Share.', 'Search.', 'Keep.'],
+    pills: ['Your own AI model', 'Free & open source', 'Host it yourself', 'Any device, even offline', 'Exports to the tools you use'],
+  },
   // little labels drawn inside the animation
   ui: {
     sources: 'Sources', aiChat: 'AI chat', notesApp: 'Notes app', refApp: 'Reference manager', chatSearch: 'transport paper…',

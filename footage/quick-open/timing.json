@@ -1,0 +1,42 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "source": "README quick-open capture",
+ "frames_dir": "D:/Codes/Github/gamma/artifacts/readme-media/suite/quick-open/frames",
+ "marks": {
+  "m0": 0.979,
+  "open": 5.479,
+  "search": 7.322,
+  "hit": 12.449,
+  "commands": 15.473,
+  "end": 21.38
+ },
+ "framing": {
+  "palette": {
+   "x": 440,
+   "y": 108,
+   "width": 560,
+   "height": 212
+  },
+  "results": {
+   "x": 667.125,
+   "y": 45,
+   "width": 648.875,
+   "height": 507
+  },
+  "mark": {
+   "x": 833.84375,
+   "y": 569.3125,
+   "width": 49.171875,
+   "height": 19.515625
+  },
+  "metadata": {
+   "x": 1060,
+   "y": 122,
+   "width": 340,
+   "height": 328.484375
+  }
+ }
+}
