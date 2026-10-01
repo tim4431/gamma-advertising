@@ -1,0 +1,75 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "marks": {
+  "start": 0.055,
+  "select_start": 0.869,
+  "highlight_done": 3.508,
+  "block_appear": 3.519,
+  "type_start": 4.018,
+  "eq_typed": 5.986,
+  "eq_rendered": 7.099,
+  "scroll_start": 8.163,
+  "scroll_end": 8.899,
+  "scrolled_away": 8.451,
+  "click_block": 10.487,
+  "jump_done": 10.502,
+  "jump_settled": 10.502,
+  "end": 12.122
+ },
+ "framing": {
+  "pdf": {
+   "x": 0,
+   "y": 47,
+   "width": 1033.203125,
+   "height": 853
+  },
+  "notes": {
+   "x": 1038.203125,
+   "y": 47,
+   "width": 401.796875,
+   "height": 853
+  },
+  "sentence": {
+   "x": 438.47637939453125,
+   "y": 571.4320068359375,
+   "width": 252.04644775390625,
+   "height": 17.35321044921875
+  },
+  "tip": {
+   "x": 438.46875,
+   "y": 596.78125,
+   "width": 260,
+   "height": 54
+  },
+  "note": {
+   "x": 1069.203125,
+   "y": 201.5,
+   "width": 348.796875,
+   "height": 85.1171875
+  },
+  "katex": {
+   "x": 1154.6640625,
+   "y": 218.5,
+   "width": 115.078125,
+   "height": 21.5
+  },
+  "jumped": {
+   "x": 438.4765625,
+   "y": 126.9296875,
+   "width": 252.046875,
+   "height": 17.3515625
+  }
+ },
+ "verified": {
+  "highlightId": "EYiAp4jV-3CG",
+  "blockId": "EYiAp4jV-3CG",
+  "content": "Decay: $N(t)=N_0 e^{-\\Gamma t}$",
+  "typed": "Decay: $N(t)=N_0 e^{-\\Gamma t}$",
+  "reload": true,
+  "katexAfterReload": true,
+  "highlightAfterReload": true
+ }
+}

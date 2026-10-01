@@ -1,0 +1,63 @@
+{
+  "fps": 30,
+  "width": 1194,
+  "height": 834,
+  "scale": 2,
+  "marks": {
+    "start": 0.217,
+    "ink_start": 0.82,
+    "ink_end": 2.062,
+    "ink_block": 2.316,
+    "end": 3.516
+  },
+  "framing": {
+    "claim": {
+      "x": 512.3,
+      "y": 406.7,
+      "width": 129,
+      "height": 14.4
+    },
+    "pdf": {
+      "x": 0,
+      "y": 47,
+      "width": 856.1,
+      "height": 787
+    },
+    "notes": {
+      "x": 861.1,
+      "y": 47,
+      "width": 332.9,
+      "height": 787
+    },
+    "ink": {
+      "x": 495.6,
+      "y": 397.1,
+      "width": 161.1,
+      "height": 33.4
+    },
+    "inkCard": {
+      "x": 924.1,
+      "y": 293.3,
+      "width": 125.9,
+      "height": 38.6
+    }
+  },
+  "verified": {
+    "inkBlock": "liZHoiU0P5Ah",
+    "strokes": 1,
+    "reload": true,
+    "pen": true,
+    "channels": "xypt",
+    "pressure": {
+      "min": 0.395,
+      "max": 0.581,
+      "samples": 73
+    },
+    "frameSize": [
+      2388,
+      1668
+    ],
+    "frames": 125,
+    "layout": "landscape desktop docks: PDF left, Notes docked right (Chat closed)"
+  }
+}

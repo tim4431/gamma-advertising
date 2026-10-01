@@ -1,0 +1,46 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "source": "README notes capture",
+ "frames_dir": "D:/Codes/Github/gamma/artifacts/readme-media/suite/notes/frames",
+ "marks": {
+  "m0": 0.703,
+  "sheetAt": 21.069,
+  "drawAt": 21.736,
+  "m1": 29.021
+ },
+ "framing": {
+  "first": {
+   "x": 30,
+   "y": 140.7109375,
+   "width": 1388,
+   "height": 51.7734375
+  },
+  "content": {
+   "x": 30,
+   "y": 140.7109375,
+   "width": 1388,
+   "height": 1487.28125
+  },
+  "sheet": {
+   "x": 276.5390625,
+   "y": 323.3671875,
+   "width": 892.9140625,
+   "height": 1262.828125
+  },
+  "equation": {
+   "x": 552.3046875,
+   "y": 221.8359375,
+   "width": 367.390625,
+   "height": 48.4140625
+  },
+  "sketch": {
+   "x": 336.5390625,
+   "y": 343.3671875,
+   "width": 430,
+   "height": 180
+  }
+ }
+}

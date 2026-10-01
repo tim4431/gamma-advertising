@@ -1,0 +1,35 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "source": "README search capture",
+ "frames_dir": "D:/Codes/Github/gamma/artifacts/readme-media/suite/search/frames",
+ "marks": {
+  "m0": 0.968,
+  "next": 4.673,
+  "palette": 8.013,
+  "label": 12.328,
+  "end": 15.469
+ },
+ "framing": {
+  "find": {
+   "x": 936,
+   "y": 45,
+   "width": 380,
+   "height": 57
+  },
+  "match": {
+   "x": 833.84375,
+   "y": 569.3125,
+   "width": 49.171875,
+   "height": 19.515625
+  },
+  "palette": {
+   "x": 440,
+   "y": 108,
+   "width": 560,
+   "height": 301
+  }
+ }
+}

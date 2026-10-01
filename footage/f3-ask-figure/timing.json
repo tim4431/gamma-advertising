@@ -1,0 +1,87 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "source": "gamma/artifacts/readme-media/revised (README native-agentic capture, 2026-09-30)",
+ "marks": {
+  "start": 0.053,
+  "boxStart": 1.715,
+  "boxReady": 4.716,
+  "questionZoom": 5.148,
+  "pdfSent": 8.085,
+  "pdfAnswer": 15.341,
+  "citationStart": 19.79,
+  "citationClick": 22.532,
+  "citationReady": 23.301,
+  "passageEnd": 27.08,
+  "saveStart": 27.08,
+  "saveSent": 30.048,
+  "approval": 35.382,
+  "allowed": 37.995,
+  "saveAnswer": 46.344,
+  "end": 52.415,
+  "streamStart": 12.38,
+  "streamEnd": 14.38,
+  "saved1": 41.1,
+  "saved2": 44.62
+ },
+ "framing": {
+  "figure": {
+   "x": 406.4559765625,
+   "y": 335.2165234375,
+   "width": 339.266640625,
+   "height": 173.57828125
+  },
+  "citation": {
+   "x": 1382.9921875,
+   "y": 481.8984375,
+   "width": 31.7734375,
+   "height": 17
+  },
+  "preview": {
+   "x": 1144,
+   "y": 504.8984375,
+   "width": 280,
+   "height": 148.8828125
+  },
+  "passage": {
+   "x": 405.7109375,
+   "y": 126.8984375,
+   "width": 306.546875,
+   "height": 23.1484375
+  },
+  "approval": {
+   "x": 807.25,
+   "y": 660.4921875,
+   "width": 620.75,
+   "height": 142.09375
+  },
+  "changes": {
+   "x": 807.25,
+   "y": 509.4921875,
+   "width": 620.75,
+   "height": 88.4765625
+  },
+  "saveAnswer": {
+   "x": 803.25,
+   "y": 443.4921875,
+   "width": 628.75,
+   "height": 359.1328125
+  }
+ },
+ "verified": {
+  "citationHref": "/?page=fy0-h_BqOHcH&pdf_page=2&quote=Parity%20oscillations%20indicate%20that%20movement%20does%20not%20observably%20affect%20entanglement%20or%20coherence",
+  "persistedTools": [
+   "related_papers",
+   "save_paper",
+   "save_paper"
+  ],
+  "newPages": [
+   "Logical quantum processor based on reconfigurable atom arrays",
+   "High-fidelity parallel entangling gates on a neutral-atom quantum computer"
+  ],
+  "savedPapers": 2
+ },
+ "frames_dir": "D:/Codes/Github/gamma/artifacts/readme-media/revised/frames-agentic"
+}

@@ -1,0 +1,51 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "source": "README agentic-notes capture",
+ "frames_dir": "D:/Codes/Github/gamma/artifacts/readme-media/agentic-notes/frames",
+ "marks": {
+  "start": 0.055,
+  "cursor": 2.284,
+  "pasted": 3.731,
+  "sent": 7.076,
+  "approval": 10.315,
+  "allowed": 13.818,
+  "inserted": 13.886,
+  "answered": 16.445,
+  "end": 19.998
+ },
+ "framing": {
+  "note": {
+   "x": 30,
+   "y": 193.984375,
+   "width": 981.203125,
+   "height": 51.7734375
+  },
+  "composer": {
+   "x": 1054.203125,
+   "y": 811.2109375,
+   "width": 370.796875,
+   "height": 36.390625
+  },
+  "approval": {
+   "x": 1051.203125,
+   "y": 358.359375,
+   "width": 376.796875,
+   "height": 308.765625
+  },
+  "chat": {
+   "x": 1039.203125,
+   "y": 95.390625,
+   "width": 400.796875,
+   "height": 804.609375
+  },
+  "inserted": {
+   "x": 56,
+   "y": 246.7578125,
+   "width": 955.203125,
+   "height": 98.28125
+  }
+ }
+}

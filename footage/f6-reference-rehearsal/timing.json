@@ -1,0 +1,83 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "marks": {
+  "start": 0.06,
+  "select_start": 0.872,
+  "drag_start": 1.774,
+  "drag_end": 3.064,
+  "passage_chip": 3.093,
+  "input_click": 4.83,
+  "type_start": 5.232,
+  "typed": 7.571,
+  "end": 9.087
+ },
+ "framing": {
+  "pdf": {
+   "x": 0,
+   "y": 47,
+   "width": 1033.203125,
+   "height": 853
+  },
+  "chat": {
+   "x": 1038.203125,
+   "y": 47,
+   "width": 401.796875,
+   "height": 853
+  },
+  "input": {
+   "x": 1054.203125,
+   "y": 825.703125,
+   "width": 370.796875,
+   "height": 30.296875
+  },
+  "sentence": {
+   "x": 377.0722351074219,
+   "y": 548.7915649414062,
+   "width": 593.4477844238281,
+   "height": 62.5120849609375
+  },
+  "chip": {
+   "x": 1054.203125,
+   "y": 774.3046875,
+   "width": 370.796875,
+   "height": 47.3984375
+  },
+  "tip": {
+   "x": 377.0703125,
+   "y": 619.296875,
+   "width": 260,
+   "height": 54
+  },
+  "composer": {
+   "x": 1047.203125,
+   "y": 767.6015625,
+   "width": 384.796875,
+   "height": 124.3984375
+  }
+ },
+ "verified": {
+  "mode": "rehearsal",
+  "selected": "hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3–5",
+  "chipText": "hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3–5",
+  "chipNote": "· p. 1",
+  "typed": "Read reference 5 and tell me how it stores qubits.",
+  "question": "Read reference 5 and tell me how it stores qubits.",
+  "reference": {
+   "number": 5,
+   "arxiv": "1908.06101",
+   "doi": "10.1103/PhysRevLett.123.170503",
+   "title": "Parallel implementation of high-fidelity multi-qubit gates with neutral atoms",
+   "entry": "Levine, H. et al. Parallel implementation of high-fidelity multiqubit gates with neutral atoms. Phys. Rev. Lett. 123, 170503 (2019)."
+  },
+  "connection": {
+   "protocol": "openai",
+   "model": "gpt-5.2",
+   "test": "skipped (rehearsal)"
+  },
+  "sent": false,
+  "ok": true
+ }
+}

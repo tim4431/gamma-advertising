@@ -61,6 +61,26 @@ approval cards; Pencil ink as a block; position follows the account;
 offline copies sync; one docker command; files in one folder; AGPL; export
 to Obsidian / Logseq / Zotero (shown as arrows, not spoken).
 
+## English narration as built (2026-09-30)
+
+Voice `en-US-AndrewNeural` (edge-tts), rate +0 % except the closing line (+12 %). Every line fits its window (`audio/vo/en/fit.md`). LaTeX is spelled "Lay-tek" for the voice only. Where this table and the draft table above differ, this one is what the film uses.
+
+| # | Starts (s) | Spoken (s) | Line |
+|---|---|---|---|
+| 00 | 0.00 | 0.83 | Highlight a sentence. |
+| 01 | 1.55 | 0.80 | It's already a note. |
+| 02 | 3.40 | 1.41 | LaTeX renders as you type. |
+| 03 | 8.01 | 1.73 | Click it: the paper jumps back. |
+| 04 | 11.71 | 0.58 | Paste a link. |
+| 05 | 14.48 | 3.20 | The PDF, the metadata, the folder: filed. |
+| 06 | 19.09 | 0.79 | Ask about a figure. |
+| 07 | 21.86 | 1.13 | Answers cite the page. |
+| 08 | 28.32 | 3.24 | The agent finds follow-up papers and asks before saving. |
+| 09 | 33.86 | 1.98 | On the iPad, ink is a note too. |
+| 10 | 36.63 | 2.26 | Any device. Offline copies sync. |
+| 11 | 39.40 | 3.52 | One Docker command on your own server. Free and open source. |
+| 12 | 44.02 | 2.72 | Gamma PDF: read papers, keep what you learn. |
+
 ---
 
 ## 9:16 vertical (same 47 s, same audio master)

@@ -1,4 +1,4 @@
-"""Generate the narration with edge-tts, check it fits the beat windows, and
+r"""Generate the narration with edge-tts, check it fits the beat windows, and
 build the timeline VO track, word timings and ducking envelope for Remotion.
 
 Setup (a venv of this repo, not Gamma's):
@@ -18,8 +18,9 @@ film end). Writes to audio/vo/<lang>/:
     words.json            [{text, startMs, endMs}] on the timeline (edge-tts WordBoundary)
     envelope.json         VO loudness 0..1 per frame at 30 fps, 50 ms attack / 350 ms release
     fit.md                table: line, window, measured duration, slack, verdict
-Exit code 1 if any line overruns its window: shorten the text or raise --rate
-(stay ≤ +15 %; never retime the film, it is locked to the music).
+Exit code 1 if any line overruns its window: shorten the text or raise the
+rate, globally with --rate or per line with a leading tag "[+8%] text" (stay
+≤ +15 %; never retime the film, it is locked to the music).
 """
 import argparse, asyncio, csv, json, os, subprocess, sys, wave
 import numpy as np
@@ -30,6 +31,7 @@ ap.add_argument("--voice", required=True)
 ap.add_argument("--rate", default="+0%")
 ap.add_argument("--lead", type=float, default=0.25)
 ap.add_argument("--gap", type=float, default=0.30)
+ap.add_argument("--tail", type=float, default=0.15, help="silence after the last line")
 ap.add_argument("--beats", default="beats/hero-47s.csv")
 ap.add_argument("--end", type=float, default=47.0)
 ap.add_argument("--fps", type=int, default=30)
@@ -46,11 +48,18 @@ lines = [(float(r["t_in"]), r[col].strip()) for r in rows if r[col].strip()]
 windows = []
 for i, (t_in, text) in enumerate(lines):
     start = max(0.0, t_in - args.lead)
-    nxt = lines[i + 1][0] - args.lead if i + 1 < len(lines) else args.end
-    windows.append((start, nxt - args.gap, text))
+    if i + 1 < len(lines):
+        end = lines[i + 1][0] - args.lead - args.gap
+    else:
+        end = args.end - args.tail          # nothing follows the last line
+    windows.append((start, end, text))
 
 async def synth(text, path):
-    com = edge_tts.Communicate(text, args.voice, rate=args.rate)
+    # a line may override the rate with a leading tag, e.g. "[+8%] Gamma PDF: ..."
+    rate = args.rate
+    if text.startswith("[") and "]" in text:
+        rate, text = text[1:text.index("]")], text[text.index("]") + 1:].strip()
+    com = edge_tts.Communicate(text, args.voice, rate=rate, boundary="WordBoundary")
     words = []
     with open(path, "wb") as fh:
         async for chunk in com.stream():
@@ -63,20 +72,22 @@ def decode(path):
     raw = subprocess.run([FF, "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     y = np.frombuffer(raw, dtype=np.float32)
     nz = np.where(np.abs(y) > 0.002)[0]          # trim leading/trailing silence the service adds
-    return y[nz[0]: nz[-1] + 1] if len(nz) else y
+    if not len(nz): return y, 0.0
+    return y[nz[0]: nz[-1] + 1], nz[0] / SR      # audio, seconds trimmed from the start
 
 timeline = np.zeros(int(args.end * SR) + SR, dtype=np.float32)
 all_words, report, overrun = [], [], False
 for i, (start, end, text) in enumerate(windows):
     path = os.path.join(out_dir, "lines", f"{i:02d}.mp3")
     words = asyncio.run(synth(text, path))
-    y = decode(path); dur = len(y) / SR
+    y, trimmed = decode(path); dur = len(y) / SR
     slack = (end - start) - dur
     verdict = "ok" if slack >= 0 else "OVERRUN"
     overrun |= slack < 0
     s0 = int(start * SR); timeline[s0: s0 + len(y)] += y[: len(timeline) - s0]
     for wd in words:
-        all_words.append({"text": wd["text"], "startMs": round(start * 1000 + wd["startMs"]), "endMs": round(start * 1000 + wd["endMs"])})
+        off = start * 1000 - trimmed * 1000
+        all_words.append({"text": wd["text"], "startMs": max(0, round(off + wd["startMs"])), "endMs": round(off + wd["endMs"])})
     report.append(f"| {i:02d} | {start:5.2f}–{end:5.2f} | {end - start:4.2f} | {dur:4.2f} | {slack:+.2f} | {verdict} | {text} |")
 
 peak = np.abs(timeline).max() or 1.0

@@ -4,6 +4,21 @@ Status: v2, 2026-09-30. Decisions taken; nothing rendered yet. Source of
 truth for the product is `D:\Codes\Github\gamma` (README,
 `docs/user_guide.md`, `design/brand/`, `tools/readme-media/`).
 
+## Direction change (2026-09-30, from user review)
+
+Less technical detail and fewer screen recordings; abstract animation instead; open on the problems with today's tools; centre on the AI; no voice. Built as `Story169-en` (see README). The sections below describe the first, recording-based cut (`Hero169-en`), kept as a demo.
+
+## Progress (English version, 2026-09-30)
+
+| Milestone | State |
+|---|---|
+| 1 Narration fit (EN) | done: edge-tts `en-US-AndrewNeural`, 13 lines, all fit (`audio/vo/en/fit.md`) |
+| 2 Animatic | skipped: went straight to footage, since Gamma's recorders made real captures cheap |
+| 3 Footage | F1 highlight, F2 paste-link recorded new (`tools/record/`); F3 reuses the README's AI capture; F4 iPad pen ink and F4b phone recorded new |
+| 4 Scenes | built in `remotion/src`: edit list, camera, devices, self-host terminal and folder, lockup, captions, mix |
+| 5 Finish | English 16:9 master rendered: `out/hero-169-en.master.mp4` (1080p30, −14.1 LUFS, −1.3 dBTP) |
+| Chinese version | not started (by request: English first) |
+
 ## Decisions (2026-09-30)
 
 | Topic | Decision |

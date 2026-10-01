@@ -1,0 +1,41 @@
+{
+  "fps": 30,
+  "width": 390,
+  "height": 844,
+  "scale": 3,
+  "marks": {
+    "open": 0.208,
+    "end": 2.711
+  },
+  "framing": {
+    "inkCard": {
+      "x": 62,
+      "y": 267.1,
+      "width": 125.9,
+      "height": 38.6
+    },
+    "notes": {
+      "x": 0,
+      "y": 47,
+      "width": 390,
+      "height": 746
+    },
+    "bottomBar": {
+      "x": 0,
+      "y": 793,
+      "width": 390,
+      "height": 51
+    }
+  },
+  "verified": {
+    "inkBlock": "liZHoiU0P5Ah",
+    "strokes": 1,
+    "sameServerAsF4": true,
+    "frameSize": [
+      1170,
+      2532
+    ],
+    "frames": 158,
+    "layout": "compact phone shell (.phoneUI), Notes tab full screen"
+  }
+}

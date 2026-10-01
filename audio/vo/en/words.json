@@ -1,0 +1,512 @@
+[
+{
+"text": "Your",
+"startMs": 0,
+"endMs": 40
+},
+{
+"text": "papers",
+"startMs": 52,
+"endMs": 402
+},
+{
+"text": "are",
+"startMs": 415,
+"endMs": 515
+},
+{
+"text": "everywhere",
+"startMs": 527,
+"endMs": 1040
+},
+{
+"text": "Your",
+"startMs": 3350,
+"endMs": 3463
+},
+{
+"text": "highlights",
+"startMs": 3475,
+"endMs": 3963
+},
+{
+"text": "live",
+"startMs": 3975,
+"endMs": 4288
+},
+{
+"text": "in",
+"startMs": 4300,
+"endMs": 4438
+},
+{
+"text": "one",
+"startMs": 4450,
+"endMs": 4650
+},
+{
+"text": "app",
+"startMs": 4663,
+"endMs": 4988
+},
+{
+"text": "your",
+"startMs": 5288,
+"endMs": 5388
+},
+{
+"text": "notes",
+"startMs": 5400,
+"endMs": 5750
+},
+{
+"text": "in",
+"startMs": 5763,
+"endMs": 5875
+},
+{
+"text": "another",
+"startMs": 5888,
+"endMs": 6300
+},
+{
+"text": "And",
+"startMs": 6122,
+"endMs": 6197
+},
+{
+"text": "your",
+"startMs": 6209,
+"endMs": 6372
+},
+{
+"text": "AI",
+"startMs": 6384,
+"endMs": 6722
+},
+{
+"text": "hasn't",
+"startMs": 6734,
+"endMs": 7059
+},
+{
+"text": "read",
+"startMs": 7072,
+"endMs": 7234
+},
+{
+"text": "any",
+"startMs": 7247,
+"endMs": 7459
+},
+{
+"text": "of",
+"startMs": 7472,
+"endMs": 7547
+},
+{
+"text": "them",
+"startMs": 7559,
+"endMs": 7734
+},
+{
+"text": "Sound",
+"startMs": 8312,
+"endMs": 8537
+},
+{
+"text": "familiar",
+"startMs": 8550,
+"endMs": 9025
+},
+{
+"text": "Meet",
+"startMs": 10007,
+"endMs": 10245
+},
+{
+"text": "Gamma",
+"startMs": 10320,
+"endMs": 10607
+},
+{
+"text": "PDF",
+"startMs": 10620,
+"endMs": 11307
+},
+{
+"text": "One",
+"startMs": 11658,
+"endMs": 11821
+},
+{
+"text": "library",
+"startMs": 11833,
+"endMs": 12321
+},
+{
+"text": "for",
+"startMs": 12333,
+"endMs": 12596
+},
+{
+"text": "all",
+"startMs": 12608,
+"endMs": 12758
+},
+{
+"text": "your",
+"startMs": 12771,
+"endMs": 12908
+},
+{
+"text": "papers",
+"startMs": 12921,
+"endMs": 13371
+},
+{
+"text": "and",
+"startMs": 13383,
+"endMs": 13483
+},
+{
+"text": "notes",
+"startMs": 13496,
+"endMs": 13983
+},
+{
+"text": "Highlight",
+"startMs": 15116,
+"endMs": 15378
+},
+{
+"text": "a",
+"startMs": 15391,
+"endMs": 15428
+},
+{
+"text": "sentence",
+"startMs": 15441,
+"endMs": 16028
+},
+{
+"text": "and",
+"startMs": 16291,
+"endMs": 16391
+},
+{
+"text": "it's",
+"startMs": 16403,
+"endMs": 16528
+},
+{
+"text": "already",
+"startMs": 16541,
+"endMs": 16916
+},
+{
+"text": "a",
+"startMs": 16928,
+"endMs": 16953
+},
+{
+"text": "note",
+"startMs": 16966,
+"endMs": 17366
+},
+{
+"text": "linked",
+"startMs": 18405,
+"endMs": 18605
+},
+{
+"text": "to",
+"startMs": 18618,
+"endMs": 18730
+},
+{
+"text": "its",
+"startMs": 18743,
+"endMs": 18855
+},
+{
+"text": "page",
+"startMs": 18868,
+"endMs": 19318
+},
+{
+"text": "always",
+"startMs": 19443,
+"endMs": 19968
+},
+{
+"text": "Ask",
+"startMs": 21820,
+"endMs": 22045
+},
+{
+"text": "the",
+"startMs": 22058,
+"endMs": 22158
+},
+{
+"text": "AI",
+"startMs": 22170,
+"endMs": 22595
+},
+{
+"text": "about",
+"startMs": 22608,
+"endMs": 22845
+},
+{
+"text": "any",
+"startMs": 22958,
+"endMs": 23083
+},
+{
+"text": "figure",
+"startMs": 23095,
+"endMs": 23545
+},
+{
+"text": "It",
+"startMs": 23958,
+"endMs": 24070
+},
+{
+"text": "answers",
+"startMs": 24083,
+"endMs": 24458
+},
+{
+"text": "from",
+"startMs": 24470,
+"endMs": 24620
+},
+{
+"text": "your",
+"startMs": 24633,
+"endMs": 24758
+},
+{
+"text": "paper",
+"startMs": 24770,
+"endMs": 25170
+},
+{
+"text": "and",
+"startMs": 25470,
+"endMs": 25545
+},
+{
+"text": "cites",
+"startMs": 25558,
+"endMs": 25858
+},
+{
+"text": "the",
+"startMs": 25870,
+"endMs": 25958
+},
+{
+"text": "page",
+"startMs": 25970,
+"endMs": 26433
+},
+{
+"text": "It",
+"startMs": 28276,
+"endMs": 28338
+},
+{
+"text": "can",
+"startMs": 28351,
+"endMs": 28463
+},
+{
+"text": "find",
+"startMs": 28476,
+"endMs": 28788
+},
+{
+"text": "new",
+"startMs": 28801,
+"endMs": 28938
+},
+{
+"text": "papers",
+"startMs": 28951,
+"endMs": 29363
+},
+{
+"text": "for",
+"startMs": 29376,
+"endMs": 29563
+},
+{
+"text": "you",
+"startMs": 29576,
+"endMs": 29738
+},
+{
+"text": "and",
+"startMs": 30013,
+"endMs": 30113
+},
+{
+"text": "it",
+"startMs": 30126,
+"endMs": 30188
+},
+{
+"text": "always",
+"startMs": 30201,
+"endMs": 30526
+},
+{
+"text": "asks",
+"startMs": 30538,
+"endMs": 30838
+},
+{
+"text": "first",
+"startMs": 30851,
+"endMs": 31363
+},
+{
+"text": "Read",
+"startMs": 33107,
+"endMs": 33269
+},
+{
+"text": "on",
+"startMs": 33282,
+"endMs": 33357
+},
+{
+"text": "your",
+"startMs": 33369,
+"endMs": 33482
+},
+{
+"text": "laptop",
+"startMs": 33494,
+"endMs": 34007
+},
+{
+"text": "iPad",
+"startMs": 34307,
+"endMs": 34794
+},
+{
+"text": "or",
+"startMs": 35069,
+"endMs": 35157
+},
+{
+"text": "phone",
+"startMs": 35169,
+"endMs": 35569
+},
+{
+"text": "Even",
+"startMs": 35982,
+"endMs": 36182
+},
+{
+"text": "offline",
+"startMs": 36194,
+"endMs": 36732
+},
+{
+"text": "It's",
+"startMs": 39342,
+"endMs": 39492
+},
+{
+"text": "free",
+"startMs": 39504,
+"endMs": 39904
+},
+{
+"text": "open",
+"startMs": 40229,
+"endMs": 40492
+},
+{
+"text": "source",
+"startMs": 40504,
+"endMs": 41004
+},
+{
+"text": "and",
+"startMs": 41229,
+"endMs": 41329
+},
+{
+"text": "you",
+"startMs": 41342,
+"endMs": 41417
+},
+{
+"text": "can",
+"startMs": 41429,
+"endMs": 41554
+},
+{
+"text": "host",
+"startMs": 41567,
+"endMs": 41842
+},
+{
+"text": "it",
+"startMs": 41854,
+"endMs": 41917
+},
+{
+"text": "yourself",
+"startMs": 41929,
+"endMs": 42454
+},
+{
+"text": "Gamma",
+"startMs": 43982,
+"endMs": 44194
+},
+{
+"text": "PDF",
+"startMs": 44205,
+"endMs": 44763
+},
+{
+"text": "read",
+"startMs": 45120,
+"endMs": 45299
+},
+{
+"text": "papers",
+"startMs": 45310,
+"endMs": 45834
+},
+{
+"text": "keep",
+"startMs": 46024,
+"endMs": 46214
+},
+{
+"text": "what",
+"startMs": 46225,
+"endMs": 46325
+},
+{
+"text": "you",
+"startMs": 46337,
+"endMs": 46415
+},
+{
+"text": "learn",
+"startMs": 46426,
+"endMs": 46683
+}
+]

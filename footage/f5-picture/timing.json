@@ -1,0 +1,96 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "marks": {
+  "start": 0.049,
+  "paste": 0.654,
+  "picture_visible": 0.761,
+  "commit_click": 2.172,
+  "rendered": 2.183,
+  "resize_start": 3.597,
+  "resize_end": 4.678,
+  "adjust_start": 5.149,
+  "adjust_end": 5.795,
+  "end": 7.94
+ },
+ "framing": {
+  "picture_pasted": {
+   "x": 173,
+   "y": 267.8,
+   "width": 1100,
+   "height": 566
+  },
+  "commit_point": {
+   "x": 1310,
+   "y": 135
+  },
+  "picture_initial": {
+   "x": 173,
+   "y": 267.8,
+   "width": 1100,
+   "height": 566
+  },
+  "handle_start": {
+   "x": 1270,
+   "y": 529.8,
+   "width": 6,
+   "height": 42
+  },
+  "picture_first": {
+   "x": 453,
+   "y": 270.8,
+   "width": 540,
+   "height": 277.9
+  },
+  "handle": {
+   "x": 1020,
+   "y": 404.1,
+   "width": 6,
+   "height": 42
+  },
+  "picture": {
+   "x": 423,
+   "y": 270.8,
+   "width": 600,
+   "height": 308.7
+  },
+  "block": {
+   "x": 30,
+   "y": 246.3,
+   "width": 1388,
+   "height": 345.5
+  },
+  "notes": {
+   "x": 6,
+   "y": 66.6,
+   "width": 1412,
+   "height": 525.2
+  },
+  "title": {
+   "x": 6,
+   "y": 66.6,
+   "width": 1342.4,
+   "height": 35.5
+  }
+ },
+ "verified": {
+  "pageId": "4lEHweyBOc1T",
+  "blockId": "mfvSeA3leeXZ",
+  "content": "![|600](/api/uploads/3ca367ccdcbc6ed6c838545f.png)",
+  "storedWidth": 600,
+  "upload": "/api/uploads/3ca367ccdcbc6ed6c838545f.png",
+  "pastedIntoOpenEditor": true,
+  "naturalSize": [
+   1100,
+   566
+  ],
+  "pastedWidth": 1100,
+  "widthAfterFirstDrag": 540,
+  "finalWidth": 600,
+  "reload": true,
+  "widthAfterReload": 600,
+  "blocks": 3
+ }
+}

@@ -1,14 +1,27 @@
-# raw captures and renders are large and reproducible
+# renders: reproducible from the code (cd remotion && npx remotion render ...)
+out/
+# raw captures and derived media are large and reproducible
 footage/*/frames/
 footage/*/shot.mp4
 footage/*/pointer.json
-out/
 remotion/node_modules/
 remotion/public/footage/
-remotion/public/audio/vo/
-# never: demo credentials or workspace exports
-*.zip
-.env
+remotion/public/audio/
+remotion/.cache/
+# local Python env and caches
+.venv/
+__pycache__/
+*.pyc
+# TTS intermediates (regenerate with tools/tts.py)
+audio/vo/*/lines/
+audio/vo/*/vo.wav
 # the music track is third-party (HOYO-MiX); keep only the analysis outputs
 audio/music/*.mp3
 audio/music/*.wav
+# never: demo credentials, sessions or workspace exports
+*.zip
+.env
+session.txt
+workspace.json
+# Claude Code local state
+.claude/
