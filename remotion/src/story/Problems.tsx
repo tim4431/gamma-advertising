@@ -20,10 +20,11 @@ const OLD_CHATS = 3; // sessions that already exist before the first drag
 // where the four windows sit: before problem 3, and after the two notes apps arrive
 // (two rows with a clear gap between them for the broken links and their marks)
 const POS = {
-  ref: [{ x: 470, y: 470, s: 1 }, { x: 520, y: 365, s: 0.66 }],
-  chat: [{ x: 1390, y: 470, s: 1 }, { x: 1380, y: 365, s: 0.66 }],
-  vault: { x: 560, y: 848, s: 0.92 },
-  docs: { x: 1360, y: 848, s: 0.92 },
+  // the captions sit at the bottom (y > 930): the windows and the dock stay above them
+  ref: [{ x: 470, y: 420, s: 1 }, { x: 520, y: 270, s: 0.6 }],
+  chat: [{ x: 1390, y: 420, s: 1 }, { x: 1380, y: 270, s: 0.6 }],
+  vault: { x: 560, y: 690, s: 0.82 },
+  docs: { x: 1360, y: 690, s: 0.82 },
 };
 // the pile: a fanned stack (offsets from PILE) so every app's title bar still peeks out
 const STACK = {
@@ -253,7 +254,7 @@ export const Problems: React.FC = () => {
         );
       })}
       {dock > 0 && (
-        <div style={{ position: 'absolute', left: 960, top: 975, transform: `translate(-50%, ${(1 - dock) * 60}px)`, opacity: dock, display: 'flex', gap: 18, padding: '12px 20px', borderRadius: 24, background: 'rgba(255,255,255,0.55)', boxShadow: '0 10px 30px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.06)' }}>
+        <div style={{ position: 'absolute', left: 960, top: 800, transform: `translate(-50%, ${(1 - dock) * 60}px)`, opacity: dock, display: 'flex', gap: 18, padding: '12px 20px', borderRadius: 24, background: 'rgba(255,255,255,0.55)', boxShadow: '0 10px 30px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.06)' }}>
           {(['ref', 'chat', 'vault', 'docs'] as const).map((k, i) => {
             const bounce = [0.05, 0.3, S.RESET, S.RESET + 0.2][i];
             const b = t >= bounce && t < bounce + 0.6 ? Math.sin(((t - bounce) / 0.6) * Math.PI) : 0;

@@ -4,14 +4,14 @@ import { beat } from '../timeline';
 
 export const S = {
   // act 1: the problem with today's AI chats
-  CHUNK1: 1.4, // copy, paste, repeat
-  CHUNK2: 2.25,
-  CHUNK3: 3.1,
-  ANSWER: beat(3), // 3.65 an answer with sources you can't check
-  STAMP: beat(5), // 5.49
-  RESET: beat(6), // 6.42 new chat: it forgot everything
-  CRASH: beat(8), // 8.26 everything piles up (hit 8.27)
-  SNAP: beat(11), // 11.03 the pile snaps into Gamma (phrase)
+  CHUNK1: 1.1, // every paper, a new chat
+  CHUNK2: 1.75,
+  CHUNK3: 2.4,
+  ANSWER: 3.0, // the chats pile up
+  STAMP: beat(4), // 4.57 which chat was that in?
+  RESET: beat(5), // 5.49 the notes live in other apps
+  CRASH: beat(7), // 7.34 everything piles up (hit 7.34)
+  SNAP: beat(8), // 8.26 the pile snaps into Gamma (the intro's big hit)
   // act 2: AI that lives in your library
   GRID: beat(12), // 11.95 papers tile into the library
   OPEN: beat(13), // 12.88 one paper opens

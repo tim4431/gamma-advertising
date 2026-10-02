@@ -132,13 +132,21 @@ export const DEFAULT_SCENES: Record<string, React.FC<{ seg: Seg }>> = {
   connections: ({ seg }) => <Connections from={seg.at} to={seg.end} labels={storyEn.apps} formats={storyEn.formats} />,
 };
 
+/** A very short flash at each scene change: a warm white veil, 0.05 s in, 0.22 s out. */
+const Flash: React.FC<{ at: number[] }> = ({ at }) => {
+  const t = useT();
+  const k = at.reduce((m, a) => Math.max(m, t < a ? ramp(t, a - 0.05, a, 0, 1, ease.out) : ramp(t, a, a + 0.22, 1, 0, ease.out)), 0);
+  if (k <= 0.001) return null;
+  return <AbsoluteFill style={{ background: '#fffdf7', opacity: 0.55 * k, pointerEvents: 'none' }} />;
+};
+
 /** The story film: abstract problems, the bridge, real footage segments, promises, end card. */
 export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
   const T = storyEn;
   const keys = React.useMemo(() => camKeys(spec.segs), [spec.segs]);
   const firstCard = spec.segs.find((s) => s.kind === 'card')?.at ?? spec.bridge.fade;
   // a shot whose action fills the lower frame moves its caption to the top
-  const cues = React.useMemo(() => spec.cues.map((c) => (activeSeg(spec.segs, c.from, ['card'])?.captionTop ? { ...c, top: true } : c)), [spec.cues, spec.segs]);
+  const cues = React.useMemo(() => spec.cues.map((c) => ({ ...c, top: false })), [spec.cues]); // always at the bottom, where readers look
   return (
     <AbsoluteFill style={{ backgroundColor: C.paper }}>
       <Ground dimFrom={spec.fold + 0.3} />
@@ -152,6 +160,7 @@ export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
       <Scenes segs={spec.segs} scenes={{ ...DEFAULT_SCENES, ...(spec.scenes ?? {}) }} />
       <Free pills={spec.pills} gather={spec.gather} fold={spec.fold} />
       <EndCard fold={spec.fold} line={spec.line} tagline={T.tagline} available={T.availableOn} platforms={T.platforms} url={T.url} repo={T.repo} music={T.music} />
+      <Flash at={[spec.bridge.snap, ...spec.segs.slice(1).map((x) => x.at), spec.fold]} />
       <Captions cues={cues} size={56} bottom={44} />
       <Music fadeFrom={spec.fadeFrom} end={spec.end} />
     </AbsoluteFill>

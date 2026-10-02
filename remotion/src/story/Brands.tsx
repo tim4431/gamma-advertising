@@ -10,19 +10,25 @@ type Mark = { d: string; color: string; viewBox: string };
 const B = brands as Record<string, Mark>;
 
 export type AppName = 'zotero' | 'chatgpt' | 'obsidian' | 'notion' | 'logseq';
+// light tiles: white, a fine ring, the mark in its brand colour
+const RING = '#e3e2de';
 const TILE: Record<AppName, { bg: string; fg: string; mark?: string; ring?: string }> = {
-  zotero: { bg: '#ffffff', fg: '' },
-  chatgpt: { bg: '#000000', fg: '#ffffff', mark: 'openai' },
-  obsidian: { bg: '#1e1b2e', fg: '#a78bfa', mark: 'obsidian' },
-  notion: { bg: '#ffffff', fg: '#000000', mark: 'notion', ring: '#e3e2de' },
-  logseq: { bg: '#002b36', fg: '#85c8c8', mark: 'logseq' },
+  zotero: { bg: '#ffffff', fg: '', ring: RING },
+  chatgpt: { bg: '#ffffff', fg: '#000000', mark: 'openai', ring: RING },
+  obsidian: { bg: '#ffffff', fg: '#7c3aed', mark: 'obsidian', ring: RING },
+  notion: { bg: '#ffffff', fg: '#000000', mark: 'notion', ring: RING },
+  logseq: { bg: '#ffffff', fg: '#3d8a8a', mark: 'logseq', ring: RING },
 };
 
 /** An app's icon on its own rounded tile. */
 export const AppTile: React.FC<{ app: AppName; size: number }> = ({ app, size }) => {
   const tile = TILE[app];
   const r = size * 0.23;
-  if (app === 'zotero') return <Img src={staticFile('brand/zotero.png')} style={{ width: size, height: size, borderRadius: r }} />;
+  if (app === 'zotero') return (
+    <div style={{ width: size, height: size, borderRadius: r, background: tile.bg, boxShadow: `inset 0 0 0 ${Math.max(1, size * 0.03)}px ${tile.ring}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
+      <Img src={staticFile('brand/zotero.png')} style={{ width: size * 0.8, height: size * 0.8 }} />
+    </div>
+  );
   const m = B[tile.mark!];
   return (
     <div style={{ width: size, height: size, borderRadius: r, background: tile.bg, boxShadow: tile.ring ? `inset 0 0 0 ${Math.max(1, size * 0.03)}px ${tile.ring}` : undefined, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>

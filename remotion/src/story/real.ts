@@ -7,16 +7,16 @@ import { Seg, takeAiDemo, takeAiNotes, takeCollabPicture, takeHighlight, takeIpa
 import { storyEn } from '../strings/story-en';
 
 export const R = {
-  // bridge (abstract): the pile becomes one window, paper | notes | AI, linked
-  SNAP: beat(11), THREAD1: beat(12), THREAD2: beat(13), THREAD3: beat(13) + EIGHTH, GROW: beat(14) - 0.55, REAL: beat(14), // 13.80
-  // a highlight becomes a note 13.80
-  HL: beat(14),
-  // the AI 15.65–27.65: the figure (send 17.49, the p. 2 click 19.34), then a paper it cites, read by the agent
-  // (select 20.65, the clause lands on the strongest hit 22.11, send 23.03, fetching 24.25, steps expanded 26.5)
-  AI: beat(16), A_SEND: beat(18), A_CITE: beat(20), B_SEL: beat(20) + 1.31, B_CHIP: beat(23), B_SEND: beat(24), B_FETCH: beat(25) + 0.3, B_EXPAND: beat(27) + 0.7,
+  // bridge (abstract), from the intro's big hit: the pile becomes one window, paper | notes | AI, linked
+  SNAP: beat(8), THREAD1: beat(9), THREAD2: beat(10), THREAD3: beat(10) + EIGHTH, GROW: beat(11) - 0.55, REAL: beat(11), // 11.03, phrase A
+  // annotate the PDF 11.03
+  HL: beat(11),
+  // the AI 12.88–27.65: the figure (send 15.65, the p. 2 click 17.49), then a paper it cites, read by the agent
+  // (select 18.72, the clause lands 20.26, sent on the strongest hit 22.11, fetching 23.33, steps expanded 26.43)
+  AI: beat(13), A_SEND: beat(16), A_CITE: beat(18), B_SEL: beat(18) + 1.23, B_CHIP: beat(21), B_SEND: beat(23), B_FETCH: beat(24) + 0.3, B_EXPAND: beat(27) + 0.63,
   // notes 27.65: the formula editor, then AI-native editing (slide 29.49, send 30.41, card 31.34, allow 32.26)
   NOTES: beat(29), N_PASTE: beat(31), N_SEND: beat(32), N_CARD: beat(33), N_ALLOW: beat(34), // the card stays up a full beat
-  // the iPad on phrase C 33.18; together + picture 35.95; connections 38.72; Codex over MCP 41.49
+  // the iPad on phrase C 33.18; together 35.95; connections 38.72; Codex over MCP 41.49
   IPAD: beat(35), COLLAB: beat(38), CONNECT: beat(41), MCP: beat(44),
   FOLD: beat(47), LOCKUP: beat(48), // 44.26 the break: everything folds into the mark
 };
@@ -39,25 +39,25 @@ export const SEGS: Seg[] = [
 ];
 
 export const CUES: Cue[] = [
-  { from: 0.9, to: 3.45, text: T.problems.paste, top: true },
-  { from: 3.75, to: 6.25, text: T.problems.check, top: true },
-  { from: 6.55, to: 8.1, text: T.problems.notes, top: true },
-  { from: 8.55, to: 10.7, text: T.problems.familiar },
-  { from: 11.15, to: 12.75, text: T.meet },
-  { from: 12.85, to: 13.75, text: T.linked },
-  { from: 13.95, to: 15.5, text: T.highlight },
-  { from: 15.8, to: 17.45, text: T.figure.ask },
-  { from: 17.65, to: 19.25, text: T.figure.cites },
-  { from: 19.45, to: 20.55, text: T.figure.back },
-  { from: 20.8, to: 22.9, text: A.ask },
-  { from: 23.1, to: 25.0, text: A.cites },
-  { from: 25.2, to: 27.5, text: A.back },
+  { from: 0.6, to: 2.9, text: T.problems.paste },
+  { from: 3.1, to: 5.3, text: T.problems.check },
+  { from: 5.55, to: 6.95, text: T.problems.notes },
+  { from: 7.1, to: 8.15, text: T.problems.familiar },
+  { from: 8.4, to: 9.95, text: T.meet },
+  { from: 10.1, to: 10.95, text: T.linked },
+  { from: 11.15, to: 12.75, text: T.highlight },
+  { from: 13.0, to: 15.4, text: T.figure.ask },
+  { from: 15.6, to: 17.3, text: T.figure.cites },
+  { from: 17.5, to: 18.6, text: T.figure.back },
+  { from: 18.8, to: 21.9, text: A.ask },
+  { from: 22.1, to: 24.0, text: A.cites },
+  { from: 24.2, to: 27.5, text: A.back },
   { from: 27.8, to: 29.35, text: T.math },
   { from: 29.55, to: 33.05, text: T.aiEdit },
   { from: 33.6, to: 35.85, text: T.ipadPage }, // after the card has become the iPad
   { from: 36.1, to: 38.6, text: T.collabPicture },
   { from: 38.85, to: 41.35, text: T.connections },
-  { from: 41.65, to: 44.15, text: T.mcp, top: true },
+  { from: 41.65, to: 44.15, text: T.mcp },
 ];
 
 export const SPEC: FilmSpec = {

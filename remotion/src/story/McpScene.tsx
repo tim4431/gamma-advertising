@@ -32,7 +32,7 @@ export const McpScene: React.FC<{ from: number; to: number; tag: string }> = ({ 
   const chip = pop(t, from + 2.25, fps, 180, 15);
   const link = ramp(t, from + 1.1, from + 1.6, 0, 1, ease.out);
   // the caption sits on top (y 40-208): the terminal starts well below it
-  const W = 1300, H = 624, X = 960 - W / 2 - 110, Y = 256;
+  const W = 1300, H = 624, X = 960 - W / 2 - 110, Y = 150; // the caption sits below it
   const MID = Y + H / 2;
   return (
     <div style={{ position: 'absolute', inset: 0, fontFamily: FONT, opacity: Math.min(1, inn * 1.4) * (1 - out), transform: `scale(${0.96 + 0.04 * inn})`, transformOrigin: `960px ${MID}px` }}>

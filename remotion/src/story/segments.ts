@@ -180,7 +180,6 @@ export const takeCollabPicture = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam
       { dt: Math.min(1.2, len * 0.33), src: m(s, 'resize_start', 3.5) - 0.15 }, // cut the commit click
     ],
     cam: [{ dt: 0, c: z(union(b(s, 'presence', { x: 22, y: 106, width: 1326, height: 20 }), b(s, 'picture_pasted', { x: 270, y: 400, width: 900, height: 465 }), b(s, 'peer_block', { x: 30, y: 200, width: 900, height: 60 })), 0.92, 1.3) }],
-    captionTop: true, // the pasted picture fills the lower half of the page; the header above it is empty
   };
 };
 
@@ -212,12 +211,12 @@ export const takeAiDemo = (B: AiBeats): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
     // the capture is 80 s (the real search took 30 s); each anchor is a cut on the music, captures play at 1×
     edit: [
       { dt: 0, src: m(s, 'drag_start', 1.54) - 0.11 }, // part A: Ctrl+drag the figure into the chat
-      { dt: 1.1, src: m(s, 'ask_typed', 5.72) - 0.7 }, // the short question finishes typing
+      { dt: 1.1, src: m(s, 'ask_typed', 5.71) - (B.send1 - 0.12 - 1.1) }, // the short question types in
       { dt: B.send1 - 0.12, src: m(s, 'ask_sent', 6.72) - 0.12 }, // sent on the beat
-      { dt: B.send1 + 0.18, src: m(s, 'answer1_start', 8.07) + 1.2 }, // cut the model's wait; the answer streams
+      { dt: B.send1 + 0.18, src: m(s, 'answer1_start', 8.01) + 0.4 }, // cut the model's wait; the answer streams
       { dt: B.cite1 - 0.65, src: m(s, 'cite1_click', 17.6) - 0.65 }, // hover the p. 2 chip: its quote; the click on the beat
       { dt: B.partB, src: m(s, 'passage_chip', 22.71) - (B.chip - B.partB) }, // part B: select the clause citing ref. 5 …
-      { dt: B.chip + 0.1, src: m(s, 'ask2_typed', 27.81) - 0.5 }, // … it lands in the chat on the strongest hit; the question
+      { dt: B.chip + 0.1, src: m(s, 'ask2_typed', 27.97) - (B.send2 - 0.25 - B.chip - 0.1) }, // … it lands in the chat; the question types in
       { dt: B.send2 - 0.25, src: m(s, 'ask2_sent', 28.86) - 0.25 }, // sent
       // the real tools are fast (the pills show for 0.3–0.5 s): each pill is held a moment so it can be read
       { dt: B.send2 + 0.2, src: m(s, 'search_pill', 30.39) - 0.05 }, // "Searching papers for …"

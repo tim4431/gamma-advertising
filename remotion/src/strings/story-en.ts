@@ -14,10 +14,10 @@ export const storyEn = {
   figure: { ask: 'Ask about any figure.', cites: 'Answers cite the page.', back: 'One click back to the source.' },
   reference: { ask: 'Ask about a paper it cites.', cites: 'It finds the paper and reads it.', back: 'Every step shown. You never leave the page.' },
   // act 3: notes
-  highlight: 'A highlight becomes a note.',
+  highlight: 'Annotate your PDF.',
   math: 'A formula editor that keeps up.',
   aiEdit: 'AI-native note editing.',
-  collabPicture: 'Edit together.\nPaste a picture, size it.',
+  collabPicture: 'Edit together.',
   // act 4
   ipadPage: 'On iPad: add a page, draw on it.',
   connections: 'Works with Zotero, Obsidian, Logseq and Notion.',
@@ -26,7 +26,7 @@ export const storyEn = {
   tagline: 'Read papers. Keep what you learn.',
   url: 'gammapdf.com',
   availableOn: 'Available on',
-  platforms: ['Windows', 'macOS', 'Linux', 'iPad'],
+  platforms: ['Windows', 'macOS', 'Linux'],
   repo: 'github.com/tim4431/Gamma',
   music: 'Music: “笼中鸟 Caged Wings” · HOYO-MiX',
   // the connections scene (README: import Zotero, Obsidian, Notion; export Zotero, Obsidian; formats)
