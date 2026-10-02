@@ -8,7 +8,7 @@ import { Easing } from 'remotion';
 
 export type SegKind = 'card' | 'ipad' | 'phone' | 'full' | 'scene';
 export type Edit = { dt: number; src: number; hold?: boolean };
-export type Shot = { dt: number; c: Cam };
+export type Shot = { dt: number; c: Cam; jump?: boolean };
 export type Seg = {
   kind: SegKind; shot: string; at: number; end: number;
   edit: Edit[]; cam?: Shot[]; caption?: string; captionTop?: boolean;
@@ -22,15 +22,28 @@ export const activeSeg = (segs: Seg[], t: number, kinds: SegKind[]) => segs.find
 const MOVE = 0.6; // a camera move: short and decisive, cubic in-out; between moves the camera holds still
 const cubic = Easing.inOut(Easing.cubic);
 
-/** Camera keys for the card segments: a cut to each shot's framing, held still; any move within a shot is one short eased move. */
+export const XFADE = 0.5; // card-to-card transition: an eased camera move with a crossfade
+export const FADE = 0.35; // a card fading in or out next to a scene or a device
+
+export const prevSeg = (segs: Seg[], s: Seg) => segs.find((p) => Math.abs(p.end - s.at) < 1e-3) ?? null;
+export const nextSeg = (segs: Seg[], s: Seg) => segs.find((p) => Math.abs(p.at - s.end) < 1e-3) ?? null;
+const lastCam = (s: Seg) => (s.cam?.length ? s.cam[s.cam.length - 1].c : HOME);
+
+/** Camera keys for the card segments: each shot holds its framing; a cut from another card shot is a short eased move
+ *  (with a crossfade, see StoryFilm); any move within a shot is one short eased move. */
 export const camKeys = (segs: Seg[]): Key[] => {
   const keys: Key[] = [{ t: 0, ...HOME }];
   for (const s of segs) {
     if (s.kind !== 'card') continue;
     const cams = s.cam?.length ? s.cam : [{ dt: 0, c: HOME }];
+    const prev = prevSeg(segs, s);
     if (s.glide) keys.push({ t: s.at, ...cams[0].c, e: cubic });
-    else keys.push({ t: s.at, ...cams[0].c, jump: true });
+    else if (prev?.kind === 'card') {
+      keys.push({ t: s.at, ...lastCam(prev), e: cubic });
+      keys.push({ t: s.at + XFADE, ...cams[0].c, e: cubic });
+    } else keys.push({ t: s.at, ...cams[0].c, jump: true });
     for (let i = 1; i < cams.length; i++) {
+      if (cams[i].jump) { keys.push({ t: s.at + cams[i].dt, ...cams[i].c, jump: true }); continue; } // a cut inside the take
       keys.push({ t: s.at + cams[i].dt - MOVE, ...cams[i - 1].c, e: cubic }); // hold until the move starts
       keys.push({ t: s.at + cams[i].dt, ...cams[i].c, e: cubic });
     }
@@ -89,7 +102,8 @@ export const takeHighlight = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
     { dt: 0, src: m('f1-highlight', 'select_start', 0.87) + 0.9 - 0.15 }, // the drag starts on the hit
     { dt: 0.62, src: m('f1-highlight', 'block_appear', 3.52) - 0.3 }, // the block lands one beat later
   ],
-  cam: [{ dt: 0, c: z(union(b('f1-highlight', 'sentence', { x: 438, y: 571, width: 252, height: 17 }), b('f1-highlight', 'note', { x: 1069, y: 201, width: 349, height: 85 })), 0.86, 1.4, 50) }], // dy: the sentence and its toolbar clear the caption, the note and the paper title stay in frame
+  // it follows the bridge, which grows into the card at its normal framing: start there, then one short move in
+  cam: [{ dt: 0, c: HOME }, { dt: 0.75, c: z(union(b('f1-highlight', 'sentence', { x: 438, y: 571, width: 252, height: 17 }), b('f1-highlight', 'note', { x: 1069, y: 201, width: 349, height: 85 })), 0.86, 1.4, 50) }], // dy: the sentence and its toolbar clear the caption, the note and the paper title stay in frame
 });
 
 export const takeMath = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
@@ -179,6 +193,68 @@ export const takeIpadPage = (): Pick<Seg, 'shot' | 'edit'> => {
     edit: [
       { dt: 0, src: m(s, 'type_start', 0.91) - 0.05 }, // "/page" types, "Page to write on" is picked, the sheet opens
       { dt: 0.8, src: m(s, 'draw_start', 2.0) - 0.05 }, // the pen draws the axes and the Rabi curve (2.1 s, real time)
+    ],
+  };
+};
+
+// ---- the AI demo (f11): figure → cited answer → back to the source; then a cited paper read by the agent ----
+// `B` = film-time offsets inside the slot (seconds from the slot start), set by real.ts from the music.
+export type AiBeats = { send1: number; cite1: number; partB: number; chip: number; send2: number; fetch: number; expand: number };
+export const takeAiDemo = (B: AiBeats): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
+  const s = 'f11-ai-demo';
+  if (!has(s)) return takeAsk(0.1, B.send1, B.cite1); // the README capture stands in until f11 is recorded
+  const chat = b(s, 'chat', { x: 794, y: 47, width: 646, height: 853 });
+  const fig = b(s, 'figure', { x: 406, y: 335, width: 339, height: 174 });
+  const passage = b(s, 'cited_passage', { x: 405, y: 127, width: 307, height: 23 });
+  const claim = b(s, 'claim', { x: 288, y: 422, width: 453, height: 48 });
+  return {
+    shot: s,
+    // the capture is 80 s (the real search took 30 s); each anchor is a cut on the music, captures play at 1×
+    edit: [
+      { dt: 0, src: m(s, 'drag_start', 1.54) - 0.11 }, // part A: Ctrl+drag the figure into the chat
+      { dt: 1.1, src: m(s, 'ask_typed', 5.72) - 0.7 }, // the short question finishes typing
+      { dt: B.send1 - 0.12, src: m(s, 'ask_sent', 6.72) - 0.12 }, // sent on the beat
+      { dt: B.send1 + 0.18, src: m(s, 'answer1_start', 8.07) + 1.2 }, // cut the model's wait; the answer streams
+      { dt: B.cite1 - 0.65, src: m(s, 'cite1_click', 17.6) - 0.65 }, // hover the p. 2 chip: its quote; the click on the beat
+      { dt: B.partB, src: m(s, 'passage_chip', 22.71) - (B.chip - B.partB) }, // part B: select the clause citing ref. 5 …
+      { dt: B.chip + 0.1, src: m(s, 'ask2_typed', 27.81) - 0.5 }, // … it lands in the chat on the strongest hit; the question
+      { dt: B.send2 - 0.25, src: m(s, 'ask2_sent', 28.86) - 0.25 }, // sent
+      // the real tools are fast (the pills show for 0.3–0.5 s): each pill is held a moment so it can be read
+      { dt: B.send2 + 0.2, src: m(s, 'search_pill', 30.39) - 0.05 }, // "Searching papers for …"
+      { dt: B.send2 + 0.55, src: m(s, 'search_pill', 30.39) + 0.3, hold: true },
+      { dt: B.fetch - 0.3, src: m(s, 'fetch_pill', 32.09) - 0.25 }, // "1 step · searched online", then "Fetching arxiv:1908.06101…"
+      { dt: B.fetch + 0.15, src: m(s, 'fetch_pill', 32.09) + 0.2, hold: true },
+      { dt: B.fetch + 0.5, src: m(s, 'answer2_start', 33.58) - 0.05 }, // cut the reading: the explanation streams
+      { dt: B.expand - 0.25, src: m(s, 'steps_expanded', 47.15) - 0.25 }, // every step, expanded
+    ],
+    cam: [
+      { dt: 0, c: z(union(fig, { x: 794, y: 300, width: 646, height: 600 }), 0.95, 1.25) },
+      { dt: B.cite1 + 0.6, c: z(pad(passage, 90, 70), 0.75, 2.2) }, // after the click: onto the cited passage
+      { dt: B.partB, c: z({ x: 280, y: 400, width: 1160, height: 500 }, 0.95, 1.3), jump: true }, // the clause and the chat, together
+    ],
+  };
+};
+
+// ---- the notes flow (f12): the formula editor, then the AI writes the slide's equation into the note ----
+export type NotesBeats = { paste: number; send: number; approval: number; allow: number };
+export const takeNotesFlow = (len: number, B: NotesBeats): Pick<Seg, 'shot' | 'edit' | 'cam'> | null => {
+  const s = 'f12-notes-flow';
+  if (!has(s)) return null;
+  const eq = b(s, 'equation_block', { x: 30, y: 150, width: 980, height: 120 });
+  const chat = b(s, 'chat', { x: 1040, y: 95, width: 400, height: 805 });
+  return {
+    shot: s,
+    edit: [
+      // the formula's second half types in continuously (four autocomplete menus, the live preview) and renders on the beat
+      { dt: 0, src: m(s, 'eq_rendered', 7.29) + 0.06 - B.paste },
+      { dt: B.paste, src: m(s, 'slide_pasted', 9) - 0.15 }, // the slide goes into the chat
+      { dt: B.send - 0.3, src: m(s, 'ask_sent', 12) - 0.3 },
+      { dt: B.approval - 0.1, src: m(s, 'approval', 14) - 0.1 }, // the approval card
+      { dt: B.allow - 0.35, src: m(s, 'allowed', 16) - 0.35 }, // Allow once: the equation lands
+    ],
+    cam: [
+      { dt: 0, c: z(pad(eq, 40, 90), 0.86, 1.45) },
+      { dt: B.paste + 0.2, c: z(union(eq, chat), 0.98, 1.1) }, // the note and the chat together
     ],
   };
 };

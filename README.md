@@ -4,12 +4,21 @@
 
 | Music | On screen |
 |---|---|
-| 0–11 s | Abstract, look-alike apps (reference manager, AI chat, a vault-style and a docs-style notes app): every paper goes into a new chat; which chat was it in?; the notes live in other apps, links broken; it all piles up. |
+| 0–11 s | Abstract: today's apps (Zotero, ChatGPT, Obsidian, Notion marks): every paper goes into a new chat; which chat was it in?; the notes live in other apps, links broken; it all piles up. |
 | 11–14 s | Abstract: the pile snaps into one Gamma window, paper, notes and AI linked by threads; it grows into the real app. |
-| 14–22 s | Real: ask about the paper, the answer cites the page, the camera moves onto the cited source. Slot for the reference-fetch shot (`f6-reference`, needs an AI key); the figure shot stands in. |
-| 22–34 s | Real: a highlight becomes a note; the formula editor runs into AI-native note editing on the same page; the desktop card becomes an iPad, where `/page` adds a page and the pen draws the Rabi curve (`f10-ipad-page`). |
-| 34–44 s | Edit together while pasting a picture and sizing it (`f8-collab-picture`); Gamma linked with Zotero, Obsidian and Logseq (both ways) and Notion (import), with the formats and their icons; the Gamma Connector; Codex (light theme) reading the library over MCP. |
-| 44–47 s | End card: Gamma PDF, the tagline, Available on Windows · macOS · Linux, gammapdf.com. |
+| 14–16 s | Real: a highlight becomes a note. |
+| 16–28 s | Real, `f11-ai-demo`: ask about a figure, the answer cites p. 2, one click back to the source; then select a claim citing reference 5, ask the AI to read it: "Searching papers…", "Fetching arxiv:1908.06101…", the explanation, every step expanded. |
+| 28–33 s | Real, `f12-notes-flow`: the formula editor (autocomplete, live preview) runs into AI-native note editing (approval card, the equation lands). |
+| 33–44 s | The same page on iPad: `/page`, the pen draws the Rabi curve; edit together while pasting a picture and sizing it; Gamma with Zotero, Obsidian, Logseq (both ways) and Notion (import) and the formats; Codex (light) reading the library over MCP. |
+| 44–47 s | End card: Gamma PDF, the tagline, Available on Windows · macOS · Linux · iPad, gammapdf.com and github.com/tim4431/Gamma, the music credit. |
+
+**The AI shots (`f11-ai-demo`, `f12-notes-flow`) were recorded with a scripted model** (`tools/record/mock/*.mjs`): Gamma's own tools ran for real (the live paper search, the arXiv fetch, the note edit with its approval card); only the model's words were written in advance, grounded in the papers' text. The model chip reads "demo-model" / "scripted-notes". Before publishing, re-record them with a real model:
+
+```
+GAMMA_E2E_DIST='D:/Codes/Github/gamma/artifacts/readme-media/dist' GAMMA_AI_KIND=anthropic GAMMA_AI_KEY=<key> node tools/record/f11-ai-demo.mjs
+GAMMA_E2E_DIST='D:/Codes/Github/gamma/artifacts/readme-media/dist' GAMMA_AI_KIND=anthropic GAMMA_AI_KEY=<key> node tools/record/f12-notes-flow.mjs
+.venv/Scripts/python tools/sync-footage.py   # then re-render; the edit is keyed to the recorders' marks
+```
 
 The long version (whole track) was dropped; it is in the history at tag `v3`.
 

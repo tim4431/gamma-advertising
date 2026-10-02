@@ -64,3 +64,9 @@ export const FormatIcon: React.FC<{ kind: FormatName; size: number }> = ({ kind,
     </svg>
   );
 };
+
+/** Any single-colour mark from brands.json (e.g. github). */
+export const BrandMark: React.FC<{ name: string; size: number; color?: string }> = ({ name, size, color }) => {
+  const m = B[name];
+  return <svg width={size} height={size} viewBox={m.viewBox}><path d={m.d} fill={color ?? m.color} /></svg>;
+};

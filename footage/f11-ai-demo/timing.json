@@ -1,0 +1,644 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "marks": {
+  "start": 0.086,
+  "drag_start": 1.543,
+  "drop": 2.477,
+  "figure_attached": 2.477,
+  "input_click": 3.857,
+  "type_start": 3.873,
+  "ask_typed": 5.71,
+  "ask_sent": 6.778,
+  "answer1_start": 8.01,
+  "answer1_done": 14.61,
+  "cite1_hover": 16.345,
+  "cite1_click": 17.494,
+  "cite1_jump": 17.594,
+  "scroll_to_claim": 18.574,
+  "claim_in_view": 20.263,
+  "select_start": 20.628,
+  "select_drag": 21.424,
+  "select_end": 22.689,
+  "passage_chip": 22.711,
+  "type2_start": 24.442,
+  "ask2_typed": 27.97,
+  "ask2_sent": 29.025,
+  "chat_wheel": 29.477,
+  "search_pill": 30.393,
+  "fetch_pill": 32.085,
+  "fetch_done": 32.361,
+  "steps_done": 32.361,
+  "answer2_start": 33.577,
+  "answer2_done": 45.028,
+  "steps_expanded": 47.146,
+  "chat_wheel2": 47.776,
+  "end": 50.166
+ },
+ "framing": {
+  "pdf": {
+   "x": 0,
+   "y": 47,
+   "width": 789.3,
+   "height": 853
+  },
+  "chat": {
+   "x": 794.3,
+   "y": 47,
+   "width": 645.8,
+   "height": 853
+  },
+  "composer": {
+   "x": 803.3,
+   "y": 760.7,
+   "width": 628.8,
+   "height": 131.3
+  },
+  "figure": {
+   "x": 406.5,
+   "y": 335.2,
+   "width": 339.3,
+   "height": 173.6
+  },
+  "figure_chip": {
+   "x": 810.3,
+   "y": 769.7,
+   "width": 52,
+   "height": 52
+  },
+  "answer1": {
+   "x": 803.3,
+   "y": 435.5,
+   "width": 628.8,
+   "height": 112.6
+  },
+  "cite1_chip": {
+   "x": 1321.8,
+   "y": 457.9,
+   "width": 31.8,
+   "height": 17
+  },
+  "cite1_preview": {
+   "x": 1144,
+   "y": 480.9,
+   "width": 280,
+   "height": 131.5
+  },
+  "cited_passage": {
+   "x": 405.7,
+   "y": 126.9,
+   "width": 306.5,
+   "height": 23.1
+  },
+  "claim": {
+   "x": 288.1,
+   "y": 421.8,
+   "width": 453.3,
+   "height": 47.7
+  },
+  "passage_chip": {
+   "x": 810.3,
+   "y": 774.3,
+   "width": 614.8,
+   "height": 47.4
+  },
+  "composer2": {
+   "x": 803.3,
+   "y": 767.6,
+   "width": 628.8,
+   "height": 124.4
+  },
+  "steps_pill_live": {
+   "x": 807.3,
+   "y": 762.1,
+   "width": 599.7,
+   "height": 26
+  },
+  "pills": [
+   {
+    "t": 30.391,
+    "live": true,
+    "label": "Searching papers for \u201cParallel implementation of high-fidelity multiqubit gates with neutral atoms\u201d\u2026"
+   },
+   {
+    "t": 30.858,
+    "live": false,
+    "label": "1 step \u00b7 searched online"
+   },
+   {
+    "t": 32.074,
+    "live": true,
+    "label": "Fetching arxiv:1908.06101\u2026"
+   },
+   {
+    "t": 32.327,
+    "live": false,
+    "label": "2 steps \u00b7 searched online, fetched 1 document"
+   }
+  ],
+  "answer2": {
+   "x": 803.3,
+   "y": 505.1,
+   "width": 628.8,
+   "height": 297.4
+  },
+  "steps_pill": {
+   "x": 807.3,
+   "y": 537.1,
+   "width": 322.8,
+   "height": 26
+  },
+  "steps_expanded": {
+   "x": 807.3,
+   "y": 500.1,
+   "width": 620.8,
+   "height": 63
+  },
+  "answer2_expanded": {
+   "x": 803.3,
+   "y": 468.1,
+   "width": 628.8,
+   "height": 334.4
+  }
+ },
+ "verified": {
+  "figureChips": {
+   "images": 1,
+   "passages": 0
+  },
+  "cite1": {
+   "page": 2,
+   "quote": "movement does not observably affect entanglement or coherence",
+   "href": "/?page=fy0-h_BqOHcH&pdf_page=2&quote=movement%20does%20not%20observably%20affect%20entanglement%20or%20coherence",
+   "exact": true,
+   "marks": 2,
+   "notice": [],
+   "markPage": "2"
+  },
+  "chatWheel": {
+   "px": 0
+  },
+  "follows": 1,
+  "stepChips": [
+   "Searched papers for \u201cParallel implementation of high-fidelity multiqubit gates wi\u201d \u2014 8 results",
+   "Fetched \u201chttps://arxiv.org/pdf/1908.06101\u201d\narXiv preprint"
+  ],
+  "chatWheel2": {
+   "px": 37
+  },
+  "toolCalls": [
+   {
+    "tool": "search_papers",
+    "args": {
+     "query": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms"
+    },
+    "error": false,
+    "summary": "Searched papers for \u201cParallel implementation of high-fidelity multiqubit gates wi\u201d \u2014 8 results",
+    "ms": 471,
+    "resultChars": 4086
+   },
+   {
+    "tool": "fetch_paper",
+    "args": {
+     "source": "arxiv:1908.06101",
+     "title": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms"
+    },
+    "error": false,
+    "summary": "Fetched \u201chttps://arxiv.org/pdf/1908.06101\u201d",
+    "url": "https://arxiv.org/pdf/1908.06101",
+    "version": "preprint",
+    "ms": 254,
+    "resultChars": 4086
+   }
+  ],
+  "tools": {
+   "order": [
+    "search_papers",
+    "fetch_paper"
+   ],
+   "search_papers": {
+    "args": {
+     "query": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms"
+    },
+    "error": false,
+    "summary": "Searched papers for \u201cParallel implementation of high-fidelity multiqubit gates wi\u201d \u2014 8 results",
+    "results": 8,
+    "listsReference": true,
+    "resultChars": 4086
+   },
+   "fetch_paper": {
+    "args": {
+     "source": "arxiv:1908.06101",
+     "title": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms"
+    },
+    "error": false,
+    "summary": "Fetched \u201chttps://arxiv.org/pdf/1908.06101\u201d",
+    "url": "https://arxiv.org/pdf/1908.06101",
+    "version": "preprint",
+    "ms": 254,
+    "resultChars": 4086,
+    "titleOnPdf": true,
+    "grounding": {
+     "two long-lived hyperfine states": true,
+     "one atom per optical tweezer": true,
+     "entangled through Rydberg states": true,
+     "controlled-phase gate of two global pulses": true,
+     "run in parallel on several atom pairs": true,
+     "fidelity of at least 97.4%": true
+    }
+   }
+  },
+  "answers": [
+   "Panel c: the two-atom parity oscillations of stationary and transported pairs lie on top of each other, so \u201cmovement does not observably affect entanglement or coherence\u201d [p. 2](/?page=fy0-h_BqOHcH&pdf_page=2&quote=movement%20does%20not%20observably%20affect%20entanglement%20or%20coherence). Panel d: the Bell-state fidelity stays flat for moves slower than 200 \u03bcs and drops at higher speeds, where atom loss sets in.",
+   "Reference 5 is Levine et al., \u201cParallel implementation of high-fidelity multiqubit gates with neutral atoms\u201d, Phys. Rev. Lett. 123, 170503 (2019) [p. 6](/?page=fy0-h_BqOHcH&pdf_page=6&quote=Levine%2C%20H.%20et%20al.%20Parallel%20implementation%20of%20high-fidelity%20multiqubit%20gates%20with%20neutral%20atoms).\n\nI read its arXiv version (arXiv:1908.06101): each qubit is stored in two long-lived hyperfine states of a single neutral atom held in an optical tweezer, and qubits are entangled by exciting them to strongly interacting Rydberg states. Its controlled-phase gate takes just two global laser pulses, runs in parallel on several atom pairs and reaches a fidelity of at least 97.4%."
+  ],
+  "citations": {
+   "answer1": [
+    {
+     "href": "/?page=fy0-h_BqOHcH&pdf_page=2&quote=movement%20does%20not%20observably%20affect%20entanglement%20or%20coherence",
+     "pageId": "fy0-h_BqOHcH",
+     "page": 2,
+     "quote": "movement does not observably affect entanglement or coherence",
+     "exact": true
+    }
+   ],
+   "answer2": [
+    {
+     "href": "/?page=fy0-h_BqOHcH&pdf_page=6&quote=Levine%2C%20H.%20et%20al.%20Parallel%20implementation%20of%20high-fidelity%20multiqubit%20gates%20with%20neutral%20atoms",
+     "pageId": "fy0-h_BqOHcH",
+     "page": 6,
+     "quote": "Levine, H. et al. Parallel implementation of high-fidelity multiqubit gates with neutral atoms",
+     "exact": true
+    }
+   ]
+  },
+  "cite2": {
+   "href": "/?page=fy0-h_BqOHcH&pdf_page=6&quote=Levine%2C%20H.%20et%20al.%20Parallel%20implementation%20of%20high-fidelity%20multiqubit%20gates%20with%20neutral%20atoms",
+   "markPage": "6",
+   "marked": true,
+   "notice": []
+  },
+  "passage": {
+   "selected": "hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135",
+   "chipText": "hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135",
+   "chipNote": "\u00b7 p. 1",
+   "sent": [
+    "hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135"
+   ],
+   "saved": true
+  },
+  "requests": [
+   {
+    "prompt": "What do panels c and d show?",
+    "images": 1,
+    "selections": 0,
+    "web_search": "allow",
+    "web_read": "allow",
+    "delegate_reads": false
+   },
+   {
+    "prompt": "Read reference 5 and explain how it stores qubits.",
+    "images": 0,
+    "selections": 1,
+    "web_search": "allow",
+    "web_read": "allow",
+    "delegate_reads": false
+   }
+  ],
+  "savedQuestions": [
+   "What do panels c and d show?",
+   "Read reference 5 and explain how it stores qubits.\n\n> hyperfine states are\nused for robust quantum information storage, and excitation into Rydberg states is\nused for entanglement generation3\u20135"
+  ],
+  "figureSent": true,
+  "modelLog": [
+   {
+    "at": 1790920071301,
+    "stream": true,
+    "tools": 14,
+    "images": 1,
+    "toolTurns": 0,
+    "question": "  p.20: Article ( ) 8 Global purity Fully mixed a b c Extended Data Fig. 9 | Raw many-bo   p.21: Single-site entropy Sublattice Rydberg density b c Numerics, PXP model, L=24 PBC User question: What do panels c and d show?",
+    "kind": "answer:figure"
+   },
+   {
+    "at": 1790920093800,
+    "stream": true,
+    "tools": 14,
+    "images": 0,
+    "toolTurns": 0,
+    "question": "used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135 \"\"\"",
+    "kind": "call:search_papers"
+   },
+   {
+    "at": 1790920095274,
+    "stream": true,
+    "tools": 14,
+    "images": 0,
+    "toolTurns": 1,
+    "question": "used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135 \"\"\"",
+    "searchFound": true,
+    "kind": "call:fetch_paper"
+   },
+   {
+    "at": 1790920096761,
+    "stream": true,
+    "tools": 14,
+    "images": 0,
+    "toolTurns": 2,
+    "question": "used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135 \"\"\"",
+    "grounding": {
+     "two long-lived hyperfine states": true,
+     "one atom per optical tweezer": true,
+     "entangled through Rydberg states": true,
+     "controlled-phase gate of two global pulses": true,
+     "run in parallel on several atom pairs": true,
+     "fidelity of at least 97.4%": true
+    },
+    "fetchedChars": 6334,
+    "kind": "answer:reference"
+   }
+  ],
+  "model": "scripted",
+  "connection": {
+   "protocol": "openai",
+   "model": "demo-model",
+   "test": "ok, 24 ms",
+   "endpoint": "tools/record/mock/ai-demo-model.mjs (local, scripted words)"
+  },
+  "capture": {
+   "quality": 85,
+   "frames": 1745,
+   "fps": 34.8,
+   "maxGap": 0.271,
+   "minWindowFps": 23.2,
+   "worstGap": 0.271,
+   "worstMotionGap": 0,
+   "gapsOver100ms": [
+    {
+     "t": 17.778,
+     "gap": 0.165,
+     "changedPx": 698,
+     "box": [
+      74,
+      8,
+      1418,
+      846
+     ],
+     "during": "still"
+    },
+    {
+     "t": 19.993,
+     "gap": 0.269,
+     "changedPx": 0,
+     "box": null,
+     "during": "still"
+    },
+    {
+     "t": 27.97,
+     "gap": 0.271,
+     "changedPx": 0,
+     "box": null,
+     "during": "still"
+    }
+   ],
+   "windows": [
+    {
+     "from": "start",
+     "to": "drag_start",
+     "frames": 63,
+     "fps": 42.7,
+     "maxGap": 0.067
+    },
+    {
+     "from": "drag_start",
+     "to": "drop",
+     "frames": 40,
+     "fps": 43.3,
+     "maxGap": 0.064
+    },
+    {
+     "from": "figure_attached",
+     "to": "input_click",
+     "frames": 59,
+     "fps": 42.5,
+     "maxGap": 0.064
+    },
+    {
+     "from": "type_start",
+     "to": "ask_typed",
+     "frames": 79,
+     "fps": 43,
+     "maxGap": 0.063
+    },
+    {
+     "from": "ask_typed",
+     "to": "ask_sent",
+     "frames": 49,
+     "fps": 47.3,
+     "maxGap": 0.047
+    },
+    {
+     "from": "ask_sent",
+     "to": "answer1_start",
+     "frames": 50,
+     "fps": 39.3,
+     "maxGap": 0.053
+    },
+    {
+     "from": "answer1_start",
+     "to": "answer1_done",
+     "frames": 269,
+     "fps": 41,
+     "maxGap": 0.068
+    },
+    {
+     "from": "answer1_done",
+     "to": "cite1_hover",
+     "frames": 64,
+     "fps": 36.5,
+     "maxGap": 0.07
+    },
+    {
+     "from": "cite1_hover",
+     "to": "cite1_click",
+     "frames": 42,
+     "fps": 37.6,
+     "maxGap": 0.065
+    },
+    {
+     "from": "cite1_click",
+     "to": "cite1_jump",
+     "frames": 3,
+     "fps": 26.3,
+     "maxGap": 0.066
+    },
+    {
+     "from": "cite1_jump",
+     "to": "scroll_to_claim",
+     "frames": 29,
+     "fps": 28.9,
+     "maxGap": 0.165
+    },
+    {
+     "from": "scroll_to_claim",
+     "to": "claim_in_view",
+     "frames": 50,
+     "fps": 33,
+     "maxGap": 0.269
+    },
+    {
+     "from": "claim_in_view",
+     "to": "select_start",
+     "frames": 12,
+     "fps": 23.2,
+     "maxGap": 0.269
+    },
+    {
+     "from": "select_start",
+     "to": "select_drag",
+     "frames": 28,
+     "fps": 34.1,
+     "maxGap": 0.068
+    },
+    {
+     "from": "select_drag",
+     "to": "select_end",
+     "frames": 43,
+     "fps": 33.9,
+     "maxGap": 0.08
+    },
+    {
+     "from": "passage_chip",
+     "to": "type2_start",
+     "frames": 55,
+     "fps": 32.1,
+     "maxGap": 0.096
+    },
+    {
+     "from": "type2_start",
+     "to": "ask2_typed",
+     "frames": 98,
+     "fps": 27.6,
+     "maxGap": 0.096
+    },
+    {
+     "from": "ask2_typed",
+     "to": "ask2_sent",
+     "frames": 28,
+     "fps": 26.8,
+     "maxGap": 0.271
+    },
+    {
+     "from": "ask2_sent",
+     "to": "chat_wheel",
+     "frames": 14,
+     "fps": 30.5,
+     "maxGap": 0.069
+    },
+    {
+     "from": "chat_wheel",
+     "to": "search_pill",
+     "frames": 32,
+     "fps": 34.9,
+     "maxGap": 0.067
+    },
+    {
+     "from": "search_pill",
+     "to": "fetch_pill",
+     "frames": 57,
+     "fps": 33.9,
+     "maxGap": 0.071
+    },
+    {
+     "from": "fetch_pill",
+     "to": "fetch_done",
+     "frames": 8,
+     "fps": 31.6,
+     "maxGap": 0.083
+    },
+    {
+     "from": "steps_done",
+     "to": "answer2_start",
+     "frames": 40,
+     "fps": 32.5,
+     "maxGap": 0.087
+    },
+    {
+     "from": "answer2_start",
+     "to": "answer2_done",
+     "frames": 369,
+     "fps": 32.2,
+     "maxGap": 0.089
+    },
+    {
+     "from": "answer2_done",
+     "to": "steps_expanded",
+     "frames": 68,
+     "fps": 32,
+     "maxGap": 0.084
+    },
+    {
+     "from": "steps_expanded",
+     "to": "chat_wheel2",
+     "frames": 21,
+     "fps": 33.3,
+     "maxGap": 0.065
+    },
+    {
+     "from": "chat_wheel2",
+     "to": "end",
+     "frames": 73,
+     "fps": 30.4,
+     "maxGap": 0.091
+    }
+   ]
+  },
+  "checks": {
+   "figure": true,
+   "answer1Cites": true,
+   "cite1Jump": true,
+   "passage": true,
+   "questions": true,
+   "searchRan": true,
+   "fetchRan": true,
+   "toolOrder": true,
+   "grounded": true,
+   "answer2Cites": true,
+   "cite2Jump": true,
+   "answer2Names": true,
+   "pills": true,
+   "expanded": true,
+   "smooth": true,
+   "modelGrounding": true
+  },
+  "ok": true
+ },
+ "clicks": [
+  {
+   "mark": "input_click",
+   "t": 3.857,
+   "x": 900,
+   "y": 840.5
+  },
+  {
+   "mark": "cite1_click",
+   "t": 17.494,
+   "x": 1338,
+   "y": 466.5
+  },
+  {
+   "mark": "select_drag",
+   "t": 21.424,
+   "x": 638,
+   "y": 428.5
+  },
+  {
+   "mark": "steps_expanded",
+   "t": 47.146,
+   "x": 969,
+   "y": 550.5
+  }
+ ]
+}
