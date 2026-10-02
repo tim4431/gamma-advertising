@@ -1,0 +1,157 @@
+{
+  "fps": 30,
+  "width": 1194,
+  "height": 834,
+  "scale": 2,
+  "marks": {
+    "start": 0.178,
+    "tap": 0.691,
+    "type_start": 0.922,
+    "pick": 1.624,
+    "draw_start": 2.011,
+    "draw_end": 4.104,
+    "new_block": 0.742,
+    "slash_open": 0.982,
+    "slash_menu": 1.297,
+    "sheet": 1.676,
+    "end": 5.104
+  },
+  "framing": {
+    "equations": {
+      "x": 30,
+      "y": 136.8,
+      "width": 1142,
+      "height": 272
+    },
+    "katex": [
+      {
+        "x": 62,
+        "y": 212.9,
+        "width": 1077,
+        "height": 46.5
+      },
+      {
+        "x": 62,
+        "y": 338.7,
+        "width": 1077,
+        "height": 68.1
+      }
+    ],
+    "tail": {
+      "x": 12,
+      "y": 409.7,
+      "width": 1160,
+      "height": 48
+    },
+    "notes": {
+      "x": 0,
+      "y": 53,
+      "width": 1194,
+      "height": 781
+    },
+    "new_block": {
+      "x": 30,
+      "y": 409.7,
+      "width": 1142,
+      "height": 50.2
+    },
+    "slash_open": {
+      "x": 62,
+      "y": 461.2,
+      "width": 438,
+      "height": 360
+    },
+    "slash_menu": {
+      "x": 62,
+      "y": 461.2,
+      "width": 434.5,
+      "height": 115
+    },
+    "slash_item": {
+      "x": 66,
+      "y": 465.2,
+      "width": 426.5,
+      "height": 38
+    },
+    "sheet": {
+      "x": 154,
+      "y": 458.5,
+      "width": 892.9,
+      "height": 1262.8
+    },
+    "plot": {
+      "origin": [
+        252,
+        707.5
+      ],
+      "size": [
+        560,
+        215
+      ]
+    },
+    "ink": {
+      "x": 244.8,
+      "y": 487.3,
+      "width": 584.3,
+      "height": 226.3
+    },
+    "ink_points": {
+      "x": 246,
+      "y": 488.5,
+      "width": 582,
+      "height": 224
+    }
+  },
+  "verified": {
+    "pageId": "Yy4hfkb-lh3E",
+    "title": "Rabi oscillations",
+    "blocks": 4,
+    "blocksMatch": true,
+    "katex": 2,
+    "sheetBlock": "bQEjbupfzici",
+    "sheetPaper": {
+      "width": 595.28,
+      "height": 841.89,
+      "color": "#ffffff",
+      "pattern": "blank",
+      "spacing": 24,
+      "line": "#c8d1dc"
+    },
+    "inkGroups": 1,
+    "strokes": 3,
+    "pen": true,
+    "channels": "xypt",
+    "space": {
+      "height": 841.89,
+      "kind": "canvas",
+      "width": 595.28
+    },
+    "pressure": [
+      {
+        "min": 0.244,
+        "max": 0.608,
+        "samples": 35
+      },
+      {
+        "min": 0.237,
+        "max": 0.58,
+        "samples": 43
+      },
+      {
+        "min": 0.273,
+        "max": 0.592,
+        "samples": 145
+      }
+    ],
+    "reload": true,
+    "strokesAfterReload": 3,
+    "katexAfterReload": 2,
+    "uiScale": 1.25,
+    "frameSize": [
+      2388,
+      1668
+    ],
+    "frames": 295,
+    "layout": "iPad landscape: the notes page alone, full width (no PDF, Chat closed)"
+  }
+}

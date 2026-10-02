@@ -15,7 +15,8 @@ const STEPS = [
   { call: 'gamma.read_page({"page_id": "atom-arrays", "pdf_page": 2})', out: 'p. 2' },
 ];
 const REPLY = 'No. The paper reports that “movement does not observably\naffect entanglement or coherence” (p. 2).';
-const DIM = '#8f8b80', FAINT = '#6f6b62', GREEN = '#7ec27a', TEXT = '#e6e6e6';
+// light terminal theme
+const DIM = '#7b776e', FAINT = '#a3a097', GREEN = '#2f9e44', TEXT = '#1f1f1d';
 
 /** A Codex session asks Gamma about a paper; Gamma's tools answer; the reply links back to the page. */
 export const McpScene: React.FC<{ from: number; to: number; tag: string }> = ({ from, to, tag }) => {
@@ -35,28 +36,28 @@ export const McpScene: React.FC<{ from: number; to: number; tag: string }> = ({ 
   const MID = Y + H / 2;
   return (
     <div style={{ position: 'absolute', inset: 0, fontFamily: FONT, opacity: Math.min(1, inn * 1.4) * (1 - out), transform: `scale(${0.96 + 0.04 * inn})`, transformOrigin: `960px ${MID}px` }}>
-      <div style={{ position: 'absolute', left: X, top: Y, width: W, height: H, borderRadius: 16, background: '#0f0f0f', boxShadow: '0 26px 60px rgba(30,30,28,0.30)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ height: 42, flex: 'none', display: 'flex', alignItems: 'center', gap: 9, padding: '0 16px', background: '#1d1d1d', borderBottom: '1px solid #2c2c2c' }}>
+      <div style={{ position: 'absolute', left: X, top: Y, width: W, height: H, borderRadius: 16, background: '#ffffff', boxShadow: `0 26px 60px rgba(30,30,28,0.16), 0 0 0 1px ${C.edge}`, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ height: 42, flex: 'none', display: 'flex', alignItems: 'center', gap: 9, padding: '0 16px', background: '#f2f1ee', borderBottom: `1px solid ${C.edge}` }}>
           {['#ff5f57', '#febc2e', '#28c840'].map((c) => <div key={c} style={{ width: 12, height: 12, borderRadius: 6, background: c }} />)}
-          <span style={{ marginLeft: 12, fontSize: 17, color: '#a9a9a9', fontWeight: 500 }}>{tag}</span>
+          <span style={{ marginLeft: 12, fontSize: 17, color: '#6b6860', fontWeight: 500 }}>{tag}</span>
         </div>
         <div style={{ flex: 1, padding: '20px 30px 0', fontFamily: MONO, fontSize: 22, lineHeight: 1.45, color: TEXT, whiteSpace: 'pre' }}>
           {/* the session header box */}
-          <div style={{ display: 'inline-block', border: '1.5px solid #3a3a3a', borderRadius: 8, padding: '8px 18px', marginBottom: 16, color: DIM, fontSize: 20 }}>
+          <div style={{ display: 'inline-block', border: '1.5px solid #d9d6cf', borderRadius: 8, padding: '8px 18px', marginBottom: 16, color: DIM, fontSize: 20 }}>
             <div style={{ color: TEXT, fontWeight: 700 }}>&gt;_ Codex</div>
-            <div>model:     <span style={{ color: '#cfcfcf' }}>your choice</span></div>
+            <div>model:     <span style={{ color: TEXT }}>your choice</span></div>
             <div>mcp:       <span style={{ color: C.amber }}>gamma</span> <span style={{ color: FAINT }}>(read-only)</span></div>
             <div>directory: ~/research</div>
           </div>
           {/* the user turn; once sent it sits on a lighter band, as in Codex */}
-          <div style={{ margin: '0 -30px', padding: '4px 30px', background: sent ? '#1c1c1c' : 'transparent' }}>
+          <div style={{ margin: '0 -30px', padding: '4px 30px', background: sent ? '#f3f2ef' : 'transparent' }}>
             <span style={{ color: DIM }}>› </span>{PROMPT.slice(0, typed)}
             {!sent && <span style={{ display: 'inline-block', width: 12, height: 24, marginBottom: -5, background: TEXT }} />}
           </div>
           <div style={{ height: 10 }} />
           {STEPS.map((s, i) => (
             <div key={s.call} style={{ fontSize: 20, opacity: steps[i], transform: `translateX(${(1 - steps[i]) * 14}px)` }}>
-              <div><span style={{ color: GREEN }}>• </span><span style={{ fontWeight: 700 }}>Called </span><span style={{ color: '#bdb9ae' }}>{s.call}</span></div>
+              <div><span style={{ color: GREEN }}>• </span><span style={{ fontWeight: 700 }}>Called </span><span style={{ color: '#5f5b53' }}>{s.call}</span></div>
               <div style={{ color: DIM }}>  └ {s.out}</div>
             </div>
           ))}
@@ -69,13 +70,13 @@ export const McpScene: React.FC<{ from: number; to: number; tag: string }> = ({ 
           )}
           {chip > 0 && (
             <div style={{ paddingLeft: 26, marginTop: 10 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', height: 34, padding: '0 16px', borderRadius: 17, background: 'rgba(232,160,32,0.16)', border: `2px solid ${C.amber}`, color: C.amber, fontFamily: FONT, fontSize: 19, fontWeight: 600, transform: `scale(${0.7 + 0.3 * chip})`, transformOrigin: 'left center', opacity: Math.min(1, chip * 1.5) }}>Open in Gamma ↗ A quantum processor… · p. 2</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', height: 34, padding: '0 16px', borderRadius: 17, background: 'rgba(232,160,32,0.14)', border: `2px solid ${C.amber}`, color: '#a86a00', fontFamily: FONT, fontSize: 19, fontWeight: 600, transform: `scale(${0.7 + 0.3 * chip})`, transformOrigin: 'left center', opacity: Math.min(1, chip * 1.5) }}>Open in Gamma ↗ A quantum processor… · p. 2</span>
             </div>
           )}
         </div>
         {/* the composer and its key hints */}
         <div style={{ flex: 'none', padding: '0 22px 14px', fontFamily: MONO }}>
-          <div style={{ height: 50, display: 'flex', alignItems: 'center', padding: '0 16px', border: '1.5px solid #333', borderRadius: 8, fontSize: 21, color: FAINT, whiteSpace: 'pre' }}>
+          <div style={{ height: 50, display: 'flex', alignItems: 'center', padding: '0 16px', border: '1.5px solid #d9d6cf', borderRadius: 8, fontSize: 21, color: FAINT, whiteSpace: 'pre' }}>
             <span style={{ color: DIM }}>› </span>{sent ? 'Ask a follow-up' : ''}
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, padding: '0 6px', fontSize: 16, color: FAINT, whiteSpace: 'pre' }}>

@@ -5,6 +5,7 @@ import { ease, pop, ramp, useT } from '../lib/anim';
 import { KF, css, kf, rnd } from './kf';
 import { S } from './times';
 import { storyEn } from '../strings/story-en';
+import { AppName, AppTile } from './Brands';
 
 // Today's tools as generic look-alikes (not Gamma's look and not the vendors' logos):
 // a reference manager (red), an AI chat app (dark sidebar of chats), a vault-style notes app
@@ -43,26 +44,9 @@ const toPile = (base: KF[], at: { x: number; y: number; r: number }): KF[] => [
 const Bar: React.FC<{ w: number | string; c: string; h?: number; mb?: number }> = ({ w, c, h = 9, mb = 0 }) => <div style={{ height: h, width: w, background: c, borderRadius: 3, marginBottom: mb }} />;
 
 export type AppKind = 'ref' | 'chat' | 'vault' | 'docs';
-/** Generic app icons for the dock and the title bars. */
-export const AppIcon: React.FC<{ kind: AppKind; size: number }> = ({ kind, size }) => {
-  if (kind === 'ref') return (
-    <svg width={size} height={size} viewBox="0 0 40 40"><rect width={40} height={40} rx={9} fill={RED} />
-      <path d="M10 11h6.5v18H10zM18 11h6.5v18H18z" fill="#fff" opacity={0.95} /><path d="M26 12.4l5-1.4 4.6 16.6-5 1.4z" fill="#fff" opacity={0.75} /></svg>
-  );
-  if (kind === 'chat') return (
-    <svg width={size} height={size} viewBox="0 0 40 40"><rect width={40} height={40} rx={9} fill={CHAT_DARK} />
-      <path d="M10 13a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7l-5 4v-4a4 4 0 0 1-4-4z" fill="none" stroke="#fff" strokeWidth={2.2} strokeLinejoin="round" />
-      <path d="M20 13.5l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff" /></svg>
-  );
-  if (kind === 'vault') return (
-    <svg width={size} height={size} viewBox="0 0 40 40"><rect width={40} height={40} rx={9} fill="#262335" />
-      <path d="M20 7l9 9-4 17-10-4-4-10z" fill={PURPLE} /><path d="M20 7l-5 6 4 7 6-4z" fill="#b8a6ff" opacity={0.9} /></svg>
-  );
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40"><rect x={1} y={1} width={38} height={38} rx={9} fill="#fff" stroke="#1f1f1f" strokeWidth={2} />
-      <path d="M12 10h12l5 5v15H12z" fill="none" stroke="#1f1f1f" strokeWidth={2.2} strokeLinejoin="round" /><path d="M16 19h9M16 23h9M16 27h6" stroke="#1f1f1f" strokeWidth={2} strokeLinecap="round" /></svg>
-  );
-};
+const APP: Record<AppKind, AppName> = { ref: 'zotero', chat: 'chatgpt', vault: 'obsidian', docs: 'notion' };
+/** The apps' real icons (Brands.tsx: the marks Gamma ships, with their sources). */
+export const AppIcon: React.FC<{ kind: AppKind; size: number }> = ({ kind, size }) => <AppTile app={APP[kind]} size={size} />;
 
 const TitleBar: React.FC<{ kind: AppKind; label: string; dark?: boolean }> = ({ kind, label, dark }) => (
   <div style={{ height: 40, display: 'flex', alignItems: 'center', gap: 10, padding: '0 14px', background: dark ? '#2a2a2a' : '#ececec', borderBottom: `1px solid ${dark ? '#3a3a3a' : '#d6d6d6'}` }}>

@@ -7,11 +7,13 @@
 | 0–11 s | Abstract, look-alike apps (reference manager, AI chat, a vault-style and a docs-style notes app): every paper goes into a new chat; which chat was it in?; the notes live in other apps, links broken; it all piles up. |
 | 11–14 s | Abstract: the pile snaps into one Gamma window, paper, notes and AI linked by threads; it grows into the real app. |
 | 14–22 s | Real: ask about the paper, the answer cites the page, the camera moves onto the cited source. Slot for the reference-fetch shot (`f6-reference`, needs an AI key); the figure shot stands in. |
-| 22–34 s | Real: a highlight becomes a note; the formula editor; AI-native note editing; edit together while pasting a picture and sizing it (`f8-collab-picture`). |
-| 34–44 s | Gamma linked with Zotero and Obsidian (both ways) and Notion (import), with the formats; pen on iPad; the Gamma Connector; Codex reading the library over MCP. |
+| 22–34 s | Real: a highlight becomes a note; the formula editor runs into AI-native note editing on the same page; the desktop card becomes an iPad, where `/page` adds a page and the pen draws the Rabi curve (`f10-ipad-page`). |
+| 34–44 s | Edit together while pasting a picture and sizing it (`f8-collab-picture`); Gamma linked with Zotero, Obsidian and Logseq (both ways) and Notion (import), with the formats and their icons; the Gamma Connector; Codex (light theme) reading the library over MCP. |
 | 44–47 s | End card: Gamma PDF, the tagline, Available on Windows · macOS · Linux, gammapdf.com. |
 
 The long version (whole track) was dropped; it is in the history at tag `v3`.
+
+App and platform marks are the ones Gamma itself ships (`tools/gen-brands.py`: Simple Icons, CC0; Zotero's app icon; gammapdf.com's download-button paths).
 
 Clicks in the recordings get an amber ripple (positions found by `tools/find-clicks.py`, which locates the capture's arrow cursor at each click mark). Segments, takes and camera framings: `remotion/src/story/segments.ts`; the 47 s cut's timing: `remotion/src/story/real.ts`.
 

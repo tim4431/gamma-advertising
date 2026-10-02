@@ -169,3 +169,16 @@ export const takeCollabPicture = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam
     captionTop: true, // the pasted picture fills the lower half of the page; the header above it is empty
   };
 };
+
+/** On iPad, the same notes page: a new block becomes a page to write on, and the pen draws the Rabi curve (f10). */
+export const takeIpadPage = (): Pick<Seg, 'shot' | 'edit'> => {
+  const s = 'f10-ipad-page';
+  if (!has(s)) return { shot: 'f4-ipad-ink', edit: [{ dt: 0, src: m('f4-ipad-ink', 'ink_start', 0.82) - 0.4 }] };
+  return {
+    shot: s,
+    edit: [
+      { dt: 0, src: m(s, 'type_start', 0.91) - 0.05 }, // "/page" types, "Page to write on" is picked, the sheet opens
+      { dt: 0.8, src: m(s, 'draw_start', 2.0) - 0.05 }, // the pen draws the axes and the Rabi curve (2.1 s, real time)
+    ],
+  };
+};

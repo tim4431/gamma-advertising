@@ -19,7 +19,8 @@ export const storyEn = {
   aiEdit: 'AI-native note editing.',
   collabPicture: 'Edit together.\nPaste a picture, size it.',
   // act 4
-  connections: 'Works with Zotero, Obsidian and Notion.',
+  ipadPage: 'On iPad: add a page, draw on it.',
+  connections: 'Works with Zotero, Obsidian, Logseq and Notion.',
   pen: 'Write with a pen, on iPad.',
   connector: 'Save papers from your browser.',
   mcp: 'Your library in Codex\nand Claude Code, over MCP.',
@@ -28,11 +29,14 @@ export const storyEn = {
   availableOn: 'Available on',
   platforms: ['Windows', 'macOS', 'Linux'],
   // the connections scene (README: import Zotero, Obsidian, Notion; export Zotero, Obsidian; formats)
-  apps: { zotero: 'Zotero', obsidian: 'Obsidian', notion: 'Notion', importOnly: 'import' },
-  formats: ['PDF', 'Markdown', 'BibTeX', 'LaTeX math', 'Logseq', '.zip backup'],
-  // little labels drawn inside the animation
+  apps: { zotero: 'Zotero', obsidian: 'Obsidian', notion: 'Notion', logseq: 'Logseq', importOnly: 'import' },
+  formats: [
+    { kind: 'pdf', label: 'PDF' }, { kind: 'markdown', label: 'Markdown' }, { kind: 'bibtex', label: 'BibTeX' },
+    { kind: 'latex', label: 'LaTeX math' }, { kind: 'image', label: 'Images' }, { kind: 'zip', label: '.zip backup' },
+  ] as { kind: 'pdf' | 'markdown' | 'bibtex' | 'latex' | 'image' | 'zip'; label: string }[],
+  // little labels drawn inside the animation (the intro's apps carry their real icons and names)
   ui: {
-    aiChat: 'AI chat', notesApp: 'Notes app', docsApp: 'Docs & wiki', refApp: 'Reference manager', chatSearch: 'transport paper…',
+    aiChat: 'ChatGPT', notesApp: 'Obsidian', docsApp: 'Notion', refApp: 'Zotero', chatSearch: 'transport paper…',
     newChat: 'New chat', mcpTag: 'Codex · Gamma plugin (MCP)',
   },
 };

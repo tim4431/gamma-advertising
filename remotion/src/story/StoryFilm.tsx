@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, interpolate, staticFile, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Easing, interpolate, staticFile, useVideoConfig } from 'remotion';
 import { C, SHADOW } from '../brand';
 import { Ground } from '../stage/Ground';
 import { Camera } from '../stage/Camera';
@@ -15,7 +15,7 @@ import { EndCard } from './EndCard';
 import { McpScene } from './McpScene';
 import { Connections } from './Connections';
 import { Seg, activeSeg, anchorsOf, camKeys } from './segments';
-import { CLAMP, ease, pop, ramp, useT } from '../lib/anim';
+import { CLAMP, ease, lerp, pop, ramp, useT } from '../lib/anim';
 import { storyEn } from '../strings/story-en';
 import '../fonts';
 
@@ -66,8 +66,12 @@ const DeviceFlash: React.FC<{ segs: Seg[] }> = ({ segs }) => {
   const k = pop(t, s.at, fps, 170, 17);
   const fw = ipad ? 2388 : 1170, fh = ipad ? 1668 : 2532;
   const r = ipad ? { w: 1180, h: 1180 * (fh / fw), bezel: 22, radius: 44 } : { w: 880 * (fw / fh), h: 880, bezel: 16, radius: 56 };
+  // coming straight from the desktop card, the frame grows out of it (the page "moves to the iPad")
+  const fromCard = segs.some((p) => p.kind === 'card' && Math.abs(p.end - s.at) < 1e-3);
+  const m = fromCard ? Easing.inOut(Easing.cubic)(Math.min(1, (t - s.at) / 0.5)) : 1;
+  const box = { x: lerp(CARD.x, 960 - r.w / 2, m), y: lerp(CARD.y, 500 - r.h / 2, m), w: lerp(CARD.w, r.w, m), h: lerp(CARD.h, r.h, m) };
   return (
-    <div style={{ position: 'absolute', left: 960 - r.w / 2, top: 500 - r.h / 2, width: r.w, height: r.h, borderRadius: r.radius, background: C.plate, boxShadow: SHADOW, transform: `scale(${0.95 + 0.05 * k})` }}>
+    <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: lerp(14, r.radius, m), background: C.plate, boxShadow: SHADOW, transform: fromCard ? undefined : `scale(${0.95 + 0.05 * k})` }}>
       <div style={{ position: 'absolute', inset: r.bezel, borderRadius: r.radius - r.bezel * 0.6, overflow: 'hidden', background: C.white }}>
         <Footage shot={s.shot} anchors={anchorsOf(s)} fit="cover" />
       </div>
