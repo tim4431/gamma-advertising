@@ -4,54 +4,92 @@ import { C, FONT, MONO } from '../brand';
 import { ease, pop, ramp, useT } from '../lib/anim';
 import { Mark } from '../scenes/Lockup';
 
-// The Gamma plugin for Claude Code and Codex (README "Connect your research"): an assistant reads the
-// library over MCP, read-only, for a workspace you approve. The tool names are Gamma's MCP tools.
-const PROMPT = '@Gamma, in the Rydberg arrays paper, how is the blockade radius measured?';
-const STEPS = ['gamma · search_library("Rydberg arrays")', 'gamma · read_page(p. 3)'];
+// The Gamma plugin for Codex and Claude Code (README "Connect your research"): an assistant reads the
+// library over MCP, read-only, for a workspace you approve. The tool names and arguments are Gamma's MCP tools.
+// Drawn as a Codex CLI session: the header box, the › user turn, • tool calls with └ results, the reply,
+// and the composer with its key hints at the bottom. The question and the quote are the paper the film shows
+// (the passage the AI cited on p. 2), so the scene stays true to the footage.
+const PROMPT = '@Gamma, in the atom arrays paper, does moving the atoms hurt the entanglement?';
+const STEPS = [
+  { call: 'gamma.search_library({"query": "entangled atom arrays"})', out: 'A quantum processor based on coherent transport…' },
+  { call: 'gamma.read_page({"page_id": "atom-arrays", "pdf_page": 2})', out: 'p. 2' },
+];
+const REPLY = 'No. The paper reports that “movement does not observably\naffect entanglement or coherence” (p. 2).';
+const DIM = '#8f8b80', FAINT = '#6f6b62', GREEN = '#7ec27a', TEXT = '#e6e6e6';
 
-/** A terminal assistant asks Gamma about a paper; Gamma's tools answer; the reply cites the page. */
+/** A Codex session asks Gamma about a paper; Gamma's tools answer; the reply links back to the page. */
 export const McpScene: React.FC<{ from: number; to: number; tag: string }> = ({ from, to, tag }) => {
   const t = useT();
   const { fps } = useVideoConfig();
   if (t < from - 0.05 || t > to + 0.05) return null;
   const inn = pop(t, from, fps, 160, 17);
-  const out = ramp(t, to - 0.2, to, 0, 1, ease.in);
-  const typed = Math.round(ramp(t, from + 0.15, from + 0.95, 0, 1, ease.out) * PROMPT.length);
-  const steps = STEPS.map((_, i) => ramp(t, from + 1.0 + i * 0.25, from + 1.2 + i * 0.25, 0, 1, ease.out));
-  const answer = ramp(t, from + 1.55, from + 1.75, 0, 1);
-  const chip = pop(t, from + 1.85, fps, 180, 15);
-  const link = ramp(t, from + 1.0, from + 1.5, 0, 1, ease.out);
-  const W = 1280, H = 560, X = 960 - W / 2 - 110, Y = 540 - H / 2 - 40;
+  const out = ramp(t, to - 0.25, to, 0, 1, ease.in);
+  const typed = Math.round(ramp(t, from + 0.2, from + 1.0, 0, 1, ease.out) * PROMPT.length);
+  const sent = t >= from + 1.05;
+  const steps = STEPS.map((_, i) => ramp(t, from + 1.1 + i * 0.3, from + 1.3 + i * 0.3, 0, 1, ease.out));
+  const shown = Math.round(ramp(t, from + 1.75, from + 2.25, 0, 1) * REPLY.length);
+  const chip = pop(t, from + 2.25, fps, 180, 15);
+  const link = ramp(t, from + 1.1, from + 1.6, 0, 1, ease.out);
+  // the caption sits on top (y 40-208): the terminal starts well below it
+  const W = 1300, H = 624, X = 960 - W / 2 - 110, Y = 256;
+  const MID = Y + H / 2;
   return (
-    <div style={{ position: 'absolute', inset: 0, fontFamily: FONT, opacity: Math.min(1, inn * 1.4) * (1 - out), transform: `scale(${0.96 + 0.04 * inn})`, transformOrigin: '960px 520px' }}>
-      <div style={{ position: 'absolute', left: X, top: Y, width: W, height: H, borderRadius: 16, background: C.plate, boxShadow: '0 26px 60px rgba(30,30,28,0.28)', overflow: 'hidden' }}>
-        <div style={{ height: 44, display: 'flex', alignItems: 'center', gap: 9, padding: '0 16px', background: '#2a2926', borderBottom: '1px solid #3a3935' }}>
+    <div style={{ position: 'absolute', inset: 0, fontFamily: FONT, opacity: Math.min(1, inn * 1.4) * (1 - out), transform: `scale(${0.96 + 0.04 * inn})`, transformOrigin: `960px ${MID}px` }}>
+      <div style={{ position: 'absolute', left: X, top: Y, width: W, height: H, borderRadius: 16, background: '#0f0f0f', boxShadow: '0 26px 60px rgba(30,30,28,0.30)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ height: 42, flex: 'none', display: 'flex', alignItems: 'center', gap: 9, padding: '0 16px', background: '#1d1d1d', borderBottom: '1px solid #2c2c2c' }}>
           {['#ff5f57', '#febc2e', '#28c840'].map((c) => <div key={c} style={{ width: 12, height: 12, borderRadius: 6, background: c }} />)}
-          <span style={{ marginLeft: 12, fontSize: 17, color: '#bdb9ae', fontWeight: 500 }}>{tag}</span>
+          <span style={{ marginLeft: 12, fontSize: 17, color: '#a9a9a9', fontWeight: 500 }}>{tag}</span>
         </div>
-        <div style={{ padding: '30px 36px', fontFamily: MONO, fontSize: 28, lineHeight: 1.55, color: C.warm }}>
-          <div><span style={{ color: C.amber }}>&gt; </span>{PROMPT.slice(0, typed)}{typed < PROMPT.length && <span style={{ display: 'inline-block', width: 14, height: 30, marginBottom: -5, background: C.warm }} />}</div>
-          <div style={{ height: 14 }} />
+        <div style={{ flex: 1, padding: '20px 30px 0', fontFamily: MONO, fontSize: 22, lineHeight: 1.45, color: TEXT, whiteSpace: 'pre' }}>
+          {/* the session header box */}
+          <div style={{ display: 'inline-block', border: '1.5px solid #3a3a3a', borderRadius: 8, padding: '8px 18px', marginBottom: 16, color: DIM, fontSize: 20 }}>
+            <div style={{ color: TEXT, fontWeight: 700 }}>&gt;_ Codex</div>
+            <div>model:     <span style={{ color: '#cfcfcf' }}>your choice</span></div>
+            <div>mcp:       <span style={{ color: C.amber }}>gamma</span> <span style={{ color: FAINT }}>(read-only)</span></div>
+            <div>directory: ~/research</div>
+          </div>
+          {/* the user turn; once sent it sits on a lighter band, as in Codex */}
+          <div style={{ margin: '0 -30px', padding: '4px 30px', background: sent ? '#1c1c1c' : 'transparent' }}>
+            <span style={{ color: DIM }}>› </span>{PROMPT.slice(0, typed)}
+            {!sent && <span style={{ display: 'inline-block', width: 12, height: 24, marginBottom: -5, background: TEXT }} />}
+          </div>
+          <div style={{ height: 10 }} />
           {STEPS.map((s, i) => (
-            <div key={s} style={{ fontSize: 24, color: '#9d998e', opacity: steps[i], transform: `translateX(${(1 - steps[i]) * 16}px)` }}>
-              <span style={{ color: '#5fbf5a' }}>✓ </span>{s}
+            <div key={s.call} style={{ fontSize: 20, opacity: steps[i], transform: `translateX(${(1 - steps[i]) * 14}px)` }}>
+              <div><span style={{ color: GREEN }}>• </span><span style={{ fontWeight: 700 }}>Called </span><span style={{ color: '#bdb9ae' }}>{s.call}</span></div>
+              <div style={{ color: DIM }}>  └ {s.out}</div>
             </div>
           ))}
-          <div style={{ height: 16 }} />
-          {[96, 88, 70].map((w, i) => (
-            <div key={i} style={{ height: 14, width: `${w * ramp(t, from + 1.55 + i * 0.12, from + 1.85 + i * 0.12, 0, 1, ease.out)}%`, background: '#57544c', borderRadius: 4, marginBottom: 16, opacity: answer }} />
-          ))}
+          <div style={{ height: 10 }} />
+          {shown > 0 && (
+            <div style={{ display: 'flex' }}>
+              <span>• </span>
+              <span>{REPLY.slice(0, shown)}</span>
+            </div>
+          )}
           {chip > 0 && (
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, height: 38, padding: '0 16px', borderRadius: 19, background: 'rgba(232,160,32,0.16)', border: `2px solid ${C.amber}`, color: C.amber, fontFamily: FONT, fontSize: 21, fontWeight: 600, transform: `scale(${0.7 + 0.3 * chip})`, opacity: Math.min(1, chip * 1.5) }}>Gamma ↗ Rydberg arrays, p. 3</span>
+            <div style={{ paddingLeft: 26, marginTop: 10 }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', height: 34, padding: '0 16px', borderRadius: 17, background: 'rgba(232,160,32,0.16)', border: `2px solid ${C.amber}`, color: C.amber, fontFamily: FONT, fontSize: 19, fontWeight: 600, transform: `scale(${0.7 + 0.3 * chip})`, transformOrigin: 'left center', opacity: Math.min(1, chip * 1.5) }}>Open in Gamma ↗ A quantum processor… · p. 2</span>
+            </div>
           )}
         </div>
+        {/* the composer and its key hints */}
+        <div style={{ flex: 'none', padding: '0 22px 14px', fontFamily: MONO }}>
+          <div style={{ height: 50, display: 'flex', alignItems: 'center', padding: '0 16px', border: '1.5px solid #333', borderRadius: 8, fontSize: 21, color: FAINT, whiteSpace: 'pre' }}>
+            <span style={{ color: DIM }}>› </span>{sent ? 'Ask a follow-up' : ''}
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, padding: '0 6px', fontSize: 16, color: FAINT, whiteSpace: 'pre' }}>
+            <span>⏎ send   ⌃J newline   ⌃T transcript   ⌃C quit</span>
+            <span>{!sent ? '100% context left' : shown < REPLY.length ? '• Working' : '98% context left'}</span>
+          </div>
+        </div>
       </div>
-      {/* the Gamma library the assistant reads, linked by a thread */}
-      <div style={{ position: 'absolute', left: X + W + 70, top: 540 - 95 - 40, width: 190, height: 190, borderRadius: 40, background: C.white, boxShadow: `0 18px 44px rgba(30,30,28,0.14), 0 0 0 1px ${C.edge}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.8 + 0.2 * inn})` }}>
+      <div style={{ position: 'absolute', left: X + W + 70, top: MID - 95, width: 190, height: 190, borderRadius: 40, background: C.white, boxShadow: `0 18px 44px rgba(30,30,28,0.14), 0 0 0 1px ${C.edge}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.8 + 0.2 * inn})` }}>
         <Mark size={110} draw={1} />
       </div>
       <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
-        <path d={`M ${X + W - 10} ${Y + 200} C ${X + W + 40} ${Y + 200}, ${X + W + 20} ${540 - 40}, ${X + W + 66} ${540 - 40}`} fill="none" stroke={C.amber} strokeWidth={4} strokeLinecap="round" strokeDasharray="2 12" style={{ clipPath: `inset(0 ${(1 - link) * 100}% 0 0)` }} />
+        {/* the MCP thread from the tool calls to Gamma, ending at the tile's edge */}
+        <path d={`M ${X + W + 12} ${MID} L ${X + W + 58} ${MID}`} fill="none" stroke={C.amber} strokeWidth={4} strokeLinecap="round" strokeDasharray="2 12" style={{ clipPath: `inset(0 ${(1 - link) * 100}% 0 0)` }} />
       </svg>
     </div>
   );

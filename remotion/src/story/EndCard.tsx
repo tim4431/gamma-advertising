@@ -22,11 +22,11 @@ const TUX = <svg width={30} height={30} viewBox="0 0 24 24"><ellipse cx={12} cy=
 export const EndCard: React.FC<{ fold: number; line: number; tagline: string; available: string; platforms: string[]; url: string }> = ({ fold, line, tagline, available, platforms, url }) => {
   const t = useT();
   const { fps } = useVideoConfig();
-  if (t < fold + 0.2) return null;
-  const grow = pop(t, fold + 0.2, fps, 130, 15);
-  const plate = ramp(t, fold + 0.3, fold + 0.6, 0, 1, ease.out);
-  const draw = ramp(t, fold + 0.4, fold + 1.1, 0, 1, ease.out);
-  const word = ramp(t, fold + 0.55, fold + 1.15, 0, 1, ease.soft);
+  if (t < fold) return null; // starts on the break, as the MCP scene finishes fading: no empty frames between them
+  const grow = pop(t, fold, fps, 130, 15);
+  const plate = ramp(t, fold + 0.1, fold + 0.4, 0, 1, ease.out);
+  const draw = ramp(t, fold + 0.2, fold + 0.9, 0, 1, ease.out);
+  const word = ramp(t, fold + 0.4, fold + 1.0, 0, 1, ease.soft);
   const tl = pop(t, line, fps, 140, 18);
   const lbl = ramp(t, line + 0.3, line + 0.6, 0, 1, ease.out);
   const ps = [0, 1, 2].map((i) => pop(t, line + 0.35 + i * 0.12, fps, 170, 16));

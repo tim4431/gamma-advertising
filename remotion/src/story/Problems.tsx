@@ -6,28 +6,45 @@ import { KF, css, kf, rnd } from './kf';
 import { S } from './times';
 import { storyEn } from '../strings/story-en';
 
-// Today's tools, drawn as generic look-alikes (not Gamma's look): a reference manager (red accent),
-// an AI chat app (white, dark sidebar of chat sessions), a dark notes app (purple accent).
+// Today's tools as generic look-alikes (not Gamma's look and not the vendors' logos):
+// a reference manager (red), an AI chat app (dark sidebar of chats), a vault-style notes app
+// (dark, purple) and a docs-and-wiki app (white, plain).
 const RED = '#c8102e', PURPLE = '#7c5cff', CHAT_DARK = '#171717';
-const PILE = { x: 960, y: 520 };
-const REF = { x: 470, y: 470, w: 700, h: 520 };
-const CHAT = { x: 1390, y: 470, w: 820, h: 600 };
-const NOTES = { x: 560, y: 600, w: 640, h: 440 };
+const PILE = { x: 960, y: 490 };
+const REF = { w: 700, h: 520 };
+const CHAT = { w: 820, h: 600 };
+const NOTE_W = 600, NOTE_H = 300;
 const DRAGS = [S.CHUNK1, S.CHUNK2, S.CHUNK3];
 const OLD_CHATS = 3; // sessions that already exist before the first drag
+// where the four windows sit: before problem 3, and after the two notes apps arrive
+// (two rows with a clear gap between them for the broken links and their marks)
+const POS = {
+  ref: [{ x: 470, y: 470, s: 1 }, { x: 520, y: 365, s: 0.66 }],
+  chat: [{ x: 1390, y: 470, s: 1 }, { x: 1380, y: 365, s: 0.66 }],
+  vault: { x: 560, y: 848, s: 0.92 },
+  docs: { x: 1360, y: 848, s: 0.92 },
+};
+// the pile: a fanned stack (offsets from PILE) so every app's title bar still peeks out
+const STACK = {
+  ref: { x: -90, y: -75, r: 6 },
+  chat: { x: 30, y: -30, r: -3 },
+  vault: { x: -60, y: 80, r: -3 },
+  docs: { x: 100, y: 120, r: 5 },
+};
 
-const toPile = (seed: number, base: KF[], r: number): KF[] => [
+const toPile = (base: KF[], at: { x: number; y: number; r: number }): KF[] => [
   ...base,
   { t: S.CRASH - 0.12 },
-  { t: S.CRASH + 0.3, x: PILE.x + (rnd(11, seed) - 0.5) * 160, y: PILE.y + (rnd(13, seed) - 0.5) * 110, r: r + (rnd(17, seed) - 0.5) * 30, s: 0.5, o: 1, e: ease.in },
+  { t: S.CRASH + 0.3, x: PILE.x + at.x, y: PILE.y + at.y, r: at.r, s: 0.45, o: 1, e: ease.in },
   { t: S.SNAP - 0.1 },
   { t: S.SNAP + 0.1, x: PILE.x, y: PILE.y, s: 0.12, o: 0, e: ease.in },
 ];
 
-const Bar: React.FC<{ w: number | string; c: string; h?: number; mb?: number; r?: number }> = ({ w, c, h = 9, mb = 0, r = 3 }) => <div style={{ height: h, width: w, background: c, borderRadius: r, marginBottom: mb }} />;
+const Bar: React.FC<{ w: number | string; c: string; h?: number; mb?: number }> = ({ w, c, h = 9, mb = 0 }) => <div style={{ height: h, width: w, background: c, borderRadius: 3, marginBottom: mb }} />;
 
+export type AppKind = 'ref' | 'chat' | 'vault' | 'docs';
 /** Generic app icons for the dock and the title bars. */
-export const AppIcon: React.FC<{ kind: 'ref' | 'chat' | 'notes'; size: number }> = ({ kind, size }) => {
+export const AppIcon: React.FC<{ kind: AppKind; size: number }> = ({ kind, size }) => {
   if (kind === 'ref') return (
     <svg width={size} height={size} viewBox="0 0 40 40"><rect width={40} height={40} rx={9} fill={RED} />
       <path d="M10 11h6.5v18H10zM18 11h6.5v18H18z" fill="#fff" opacity={0.95} /><path d="M26 12.4l5-1.4 4.6 16.6-5 1.4z" fill="#fff" opacity={0.75} /></svg>
@@ -37,13 +54,17 @@ export const AppIcon: React.FC<{ kind: 'ref' | 'chat' | 'notes'; size: number }>
       <path d="M10 13a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7l-5 4v-4a4 4 0 0 1-4-4z" fill="none" stroke="#fff" strokeWidth={2.2} strokeLinejoin="round" />
       <path d="M20 13.5l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff" /></svg>
   );
-  return (
+  if (kind === 'vault') return (
     <svg width={size} height={size} viewBox="0 0 40 40"><rect width={40} height={40} rx={9} fill="#262335" />
       <path d="M20 7l9 9-4 17-10-4-4-10z" fill={PURPLE} /><path d="M20 7l-5 6 4 7 6-4z" fill="#b8a6ff" opacity={0.9} /></svg>
   );
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40"><rect x={1} y={1} width={38} height={38} rx={9} fill="#fff" stroke="#1f1f1f" strokeWidth={2} />
+      <path d="M12 10h12l5 5v15H12z" fill="none" stroke="#1f1f1f" strokeWidth={2.2} strokeLinejoin="round" /><path d="M16 19h9M16 23h9M16 27h6" stroke="#1f1f1f" strokeWidth={2} strokeLinecap="round" /></svg>
+  );
 };
 
-const TitleBar: React.FC<{ kind: 'ref' | 'chat' | 'notes'; label: string; dark?: boolean }> = ({ kind, label, dark }) => (
+const TitleBar: React.FC<{ kind: AppKind; label: string; dark?: boolean }> = ({ kind, label, dark }) => (
   <div style={{ height: 40, display: 'flex', alignItems: 'center', gap: 10, padding: '0 14px', background: dark ? '#2a2a2a' : '#ececec', borderBottom: `1px solid ${dark ? '#3a3a3a' : '#d6d6d6'}` }}>
     {['#ff5f57', '#febc2e', '#28c840'].map((c) => <div key={c} style={{ width: 11, height: 11, borderRadius: 6, background: c }} />)}
     <div style={{ marginLeft: 10, display: 'flex' }}><AppIcon kind={kind} size={20} /></div>
@@ -51,7 +72,18 @@ const TitleBar: React.FC<{ kind: 'ref' | 'chat' | 'notes'; label: string; dark?:
   </div>
 );
 
-/** Act 1: each paper goes into a different chat; which chat was it? the notes live in yet another app; it piles up. */
+const Frame: React.FC<{ w: number; h: number; dark?: boolean; children: React.ReactNode }> = ({ w, h, dark, children }) => (
+  <div style={{ position: 'absolute', left: -w / 2, top: -h / 2, width: w, height: h, background: dark ? '#1e1e1e' : '#fff', borderRadius: 12, overflow: 'hidden', boxShadow: `0 22px 50px rgba(0,0,0,${dark ? 0.3 : 0.18}), 0 0 0 1px ${dark ? '#3a3a3a' : '#d0d0d0'}` }}>{children}</div>
+);
+
+const Broken: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (s > 0 ? (
+  <g transform={`translate(${x} ${y}) scale(${0.5 + 0.5 * s})`} opacity={Math.min(1, s * 1.5)}>
+    <circle r={28} fill="#f6f4ef" stroke="#dc2626" strokeWidth={4} />
+    <path d="M -10 -10 L 10 10 M 10 -10 L -10 10" stroke="#dc2626" strokeWidth={5} strokeLinecap="round" />
+  </g>
+) : null);
+
+/** Act 1: each paper goes into a different chat; which chat was it? the notes live in other apps; it piles up. */
 export const Problems: React.FC = () => {
   const t = useT();
   const { fps } = useVideoConfig();
@@ -59,28 +91,46 @@ export const Problems: React.FC = () => {
   const U = storyEn.ui;
   const shake = t > S.CRASH + 0.25 && t < S.CRASH + 0.75 ? Math.sin((t - S.CRASH) * 90) * 9 * (1 - (t - S.CRASH - 0.25) / 0.5) : 0;
   const squeeze = ramp(t, S.SNAP - 0.9, S.SNAP, 1, 0.86, ease.in);
+  const back = { t: S.RESET - 0.05 }; // the two first apps step back for the notes apps
+  const step = (p: { x: number; y: number; s: number }): KF => ({ t: S.RESET + 0.45, ...p, e: ease.soft });
 
-  const ref = kf(toPile(1, [{ t: 0.05, x: REF.x - 60, y: REF.y + 40, s: 0.9, o: 0 }, { t: 0.55, x: REF.x, y: REF.y, s: 1, o: 1, pop: true, stiff: 120, damp: 15 }], -8), t, fps);
-  const chat = kf(toPile(2, [{ t: 0.3, x: CHAT.x + 80, y: CHAT.y + 40, s: 0.9, o: 0 }, { t: 0.85, x: CHAT.x, y: CHAT.y, s: 1, o: 1, pop: true, stiff: 120, damp: 15 }], 9), t, fps);
-  const notes = kf(toPile(3, [{ t: S.RESET, x: NOTES.x - 40, y: 1350, r: -5, o: 0 }, { t: S.RESET + 0.03, o: 1 }, { t: S.RESET + 0.6, x: NOTES.x, y: NOTES.y, r: -3, pop: true, stiff: 110, damp: 15 }], -4), t, fps);
-  const dock = ramp(t, 0, 0.4, 0, 1, ease.out) * ramp(t, S.CRASH, S.CRASH + 0.3, 1, 0, ease.in);
+  const ref = kf(toPile([{ t: 0.05, x: POS.ref[0].x - 60, y: POS.ref[0].y + 40, s: 0.9, o: 0 }, { t: 0.55, ...POS.ref[0], o: 1, pop: true, stiff: 120, damp: 15 }, back, step(POS.ref[1])], STACK.ref), t, fps);
+  const chat = kf(toPile([{ t: 0.3, x: POS.chat[0].x + 80, y: POS.chat[0].y + 40, s: 0.9, o: 0 }, { t: 0.85, ...POS.chat[0], o: 1, pop: true, stiff: 120, damp: 15 }, back, step(POS.chat[1])], STACK.chat), t, fps);
+  const vault = kf(toPile([{ t: S.RESET + 0.1, x: POS.vault.x, y: 1300, r: -4, s: POS.vault.s, o: 0 }, { t: S.RESET + 0.13, o: 1 }, { t: S.RESET + 0.7, ...POS.vault, r: -2, pop: true, stiff: 110, damp: 15 }], STACK.vault), t, fps);
+  const docs = kf(toPile([{ t: S.RESET + 0.3, x: POS.docs.x, y: 1300, r: 3, s: POS.docs.s, o: 0 }, { t: S.RESET + 0.33, o: 1 }, { t: S.RESET + 0.9, ...POS.docs, r: 2, pop: true, stiff: 110, damp: 15 }], STACK.docs), t, fps);
+  const dock = ramp(t, 0, 0.4, 0, 1, ease.out) * ramp(t, S.RESET - 0.2, S.RESET + 0.2, 1, 0, ease.in);
 
-  // chat sessions: a few old ones, one new per dragged paper, then many more as time goes on
   const sessions = DRAGS.filter((d) => t >= d + 0.45).length;
   const flood = Math.floor(ramp(t, S.ANSWER, S.ANSWER + 1.6, 0, 9));
   const nSessions = OLD_CHATS + sessions + flood;
   const listScroll = ramp(t, S.ANSWER + 0.6, S.ANSWER + 2.2, 0, -150, ease.inOut);
-  const current = sessions > 0 ? DRAGS[sessions - 1] : -1; // the active chat just got its paper
+  const current = sessions > 0 ? DRAGS[sessions - 1] : -1;
   const search = ramp(t, S.STAMP - 0.35, S.STAMP, 0, 1, ease.out);
   const qmarks = pop(t, S.STAMP + 0.25, fps, 200, 13);
-  const link = ramp(t, S.RESET + 0.55, S.RESET + 1.0, 0, 1, ease.out) * ramp(t, S.CRASH - 0.2, S.CRASH, 1, 0);
-  const snap = pop(t, S.RESET + 1.15, fps, 220, 13);
+  const link = ramp(t, S.RESET + 0.95, S.RESET + 1.3, 0, 1, ease.out) * ramp(t, S.CRASH - 0.2, S.CRASH, 1, 0);
+  const snap = pop(t, S.RESET + 1.35, fps, 220, 13);
+
+  // broken links, chat -> each notes app, drawn behind the windows (the marks sit in the gap between the rows);
+  // the ends tuck a few px under the frames so they meet the edges even with the windows' tilt
+  type Pt = { x: number; y: number };
+  const chatBottom = { x: chat.x - 80 * chat.s, y: chat.y + (CHAT.h / 2) * chat.s - 6 };
+  const vTop = { x: vault.x + 120 * vault.s, y: vault.y - (NOTE_H / 2) * vault.s + 8 }, dTop = { x: docs.x - 40 * docs.s, y: docs.y - (NOTE_H / 2) * docs.s + 8 };
+  const mid = (a: Pt, b: Pt) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const toward = (a: Pt, b: Pt, u: number) => ({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
 
   return (
     <div style={{ position: 'absolute', inset: 0, fontFamily: FONT, transform: `translate(${shake}px, ${shake * 0.6}px) scale(${squeeze})`, transformOrigin: `${PILE.x}px ${PILE.y}px` }}>
+      {link > 0 && (
+        <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
+          {[vTop, dTop].map((p, i) => {
+            const e = toward(chatBottom, p, link); // drawn out of the chat toward each app
+            return <path key={i} d={`M ${chatBottom.x} ${chatBottom.y} L ${e.x} ${e.y}`} fill="none" stroke="#e8a020" strokeWidth={4} strokeLinecap="round" strokeDasharray="10 12" opacity={Math.min(1, link * 2)} />;
+          })}
+        </svg>
+      )}
       {ref.o > 0.01 && (
         <div style={{ position: 'absolute', left: 0, top: 0, ...css(ref) }}>
-          <div style={{ position: 'absolute', left: -REF.w / 2, top: -REF.h / 2, width: REF.w, height: REF.h, background: '#fff', borderRadius: 12, overflow: 'hidden', boxShadow: '0 22px 50px rgba(0,0,0,0.18), 0 0 0 1px #d0d0d0' }}>
+          <Frame w={REF.w} h={REF.h}>
             <TitleBar kind="ref" label={U.refApp} />
             <div style={{ display: 'flex', height: REF.h - 40 }}>
               <div style={{ width: 170, background: '#f3f3f3', borderRight: '1px solid #dcdcdc', padding: 16 }}>
@@ -101,35 +151,40 @@ export const Problems: React.FC = () => {
                 })}
               </div>
             </div>
-          </div>
+          </Frame>
         </div>
       )}
       {chat.o > 0.01 && (
         <div style={{ position: 'absolute', left: 0, top: 0, ...css(chat) }}>
-          <div style={{ position: 'absolute', left: -CHAT.w / 2, top: -CHAT.h / 2, width: CHAT.w, height: CHAT.h, background: '#fff', borderRadius: 12, overflow: 'hidden', boxShadow: '0 22px 50px rgba(0,0,0,0.18), 0 0 0 1px #d0d0d0' }}>
+          <Frame w={CHAT.w} h={CHAT.h}>
             <TitleBar kind="chat" label={U.aiChat} />
             <div style={{ display: 'flex', height: CHAT.h - 40 }}>
-              <div style={{ width: 250, background: CHAT_DARK, padding: '14px 12px', overflow: 'hidden', position: 'relative' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '9px 10px', borderRadius: 8, border: '1px solid #3a3a3a', color: '#ececec', fontSize: 15, fontWeight: 500, marginBottom: 12 }}>＋ {U.newChat}</div>
-                {search > 0 && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 8, background: '#2f2f2f', marginBottom: 10, opacity: search }}>
-                    <svg width={16} height={16} viewBox="0 0 24 24"><circle cx={10} cy={10} r={6.5} fill="none" stroke="#aaa" strokeWidth={2.4} /><path d="M15 15l5 5" stroke="#aaa" strokeWidth={2.4} strokeLinecap="round" /></svg>
-                    <span style={{ fontSize: 14, color: '#bbb' }}>{U.chatSearch.slice(0, Math.round(search * U.chatSearch.length))}</span>
+              <div style={{ width: 250, background: CHAT_DARK, padding: '14px 12px', display: 'flex', flexDirection: 'column' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '9px 10px', borderRadius: 8, border: '1px solid #3a3a3a', color: '#ececec', fontSize: 15, fontWeight: 500, marginBottom: 10, flex: 'none' }}>＋ {U.newChat}</div>
+                <div style={{ height: 38, marginBottom: 8, flex: 'none' }}>
+                  {search > 0 && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 8, background: '#2f2f2f', opacity: search }}>
+                      <svg width={16} height={16} viewBox="0 0 24 24"><circle cx={10} cy={10} r={6.5} fill="none" stroke="#aaa" strokeWidth={2.4} /><path d="M15 15l5 5" stroke="#aaa" strokeWidth={2.4} strokeLinecap="round" /></svg>
+                      <span style={{ fontSize: 14, color: '#bbb', whiteSpace: 'nowrap' }}>{U.chatSearch.slice(0, Math.round(search * U.chatSearch.length))}</span>
+                    </div>
+                  )}
+                </div>
+                {/* the list scrolls inside its own clipped area, never over the button or the search box */}
+                <div style={{ position: 'relative', flex: 1, overflow: 'hidden' }}>
+                  <div style={{ position: 'absolute', left: 0, right: 0, top: listScroll }}>
+                    {Array.from({ length: nSessions }, (_, k) => {
+                      const i = nSessions - 1 - k;
+                      const isNew = i >= OLD_CHATS && i < OLD_CHATS + sessions;
+                      const active = isNew && i === OLD_CHATS + sessions - 1 && flood === 0;
+                      const appear = isNew ? pop(t, DRAGS[i - OLD_CHATS] + 0.45, fps, 170, 15) : 1;
+                      return (
+                        <div key={i} style={{ position: 'relative', display: 'flex', alignItems: 'center', height: 38, padding: '0 10px', borderRadius: 8, background: active ? '#2f2f2f' : 'transparent', transform: `scale(${0.85 + 0.15 * appear})`, transformOrigin: 'left center', opacity: Math.min(1, appear * 1.5) }}>
+                          <div style={{ flex: 1 }}><Bar w={`${50 + rnd(21, i) * 38}%`} c={active ? '#e5e5e5' : '#8e8e8e'} /></div>
+                          {qmarks > 0 && i % 3 === 1 && <span style={{ width: 18, textAlign: 'center', fontSize: 20, fontWeight: 700, color: '#ff6b6b', transform: `scale(${qmarks})`, opacity: Math.min(1, qmarks * 1.5) }}>?</span>}
+                        </div>
+                      );
+                    })}
                   </div>
-                )}
-                <div style={{ transform: `translateY(${listScroll}px)` }}>
-                  {Array.from({ length: nSessions }, (_, k) => {
-                    const i = nSessions - 1 - k; // newest on top
-                    const isNew = i >= OLD_CHATS && i < OLD_CHATS + sessions;
-                    const active = isNew && i === OLD_CHATS + sessions - 1 && flood === 0;
-                    const appear = isNew ? pop(t, DRAGS[i - OLD_CHATS] + 0.45, fps, 170, 15) : 1;
-                    return (
-                      <div key={i} style={{ position: 'relative', padding: '9px 10px', borderRadius: 8, background: active ? '#2f2f2f' : 'transparent', marginBottom: 4, transform: `scale(${0.85 + 0.15 * appear})`, transformOrigin: 'left center', opacity: Math.min(1, appear * 1.5) }}>
-                        <Bar w={`${55 + rnd(21, i) * 40}%`} c={active ? '#e5e5e5' : '#8e8e8e'} />
-                        {qmarks > 0 && i % 3 === 1 && <span style={{ position: 'absolute', right: 6, top: -2, fontSize: 22, fontWeight: 700, color: '#ff6b6b', transform: `scale(${qmarks})`, opacity: Math.min(1, qmarks * 1.5) }}>?</span>}
-                      </div>
-                    );
-                  })}
                 </div>
               </div>
               <div style={{ flex: 1, position: 'relative', background: '#fff' }}>
@@ -150,43 +205,57 @@ export const Problems: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </Frame>
         </div>
       )}
-      {notes.o > 0.01 && (
-        <div style={{ position: 'absolute', left: 0, top: 0, ...css(notes) }}>
-          <div style={{ position: 'absolute', left: -NOTES.w / 2, top: -NOTES.h / 2, width: NOTES.w, height: NOTES.h, background: '#1e1e1e', borderRadius: 12, overflow: 'hidden', boxShadow: '0 22px 50px rgba(0,0,0,0.3), 0 0 0 1px #3a3a3a' }}>
-            <TitleBar kind="notes" label={U.notesApp} dark />
-            <div style={{ display: 'flex', height: NOTES.h - 40 }}>
-              <div style={{ width: 170, background: '#262626', padding: 16 }}>
-                {[100, 80, 120, 70, 95, 110].map((w, i) => <div key={i} style={{ marginBottom: 14 }}><Bar w={w} c={i === 2 ? PURPLE : '#555'} /></div>)}
+      {vault.o > 0.01 && (
+        <div style={{ position: 'absolute', left: 0, top: 0, ...css(vault) }}>
+          <Frame w={NOTE_W} h={NOTE_H} dark>
+            <TitleBar kind="vault" label={U.notesApp} dark />
+            <div style={{ display: 'flex', height: NOTE_H - 40 }}>
+              <div style={{ width: 150, background: '#262626', padding: 14 }}>
+                {[90, 70, 105, 60, 85].map((w, i) => <div key={i} style={{ marginBottom: 12 }}><Bar w={w} c={i === 2 ? PURPLE : '#555'} /></div>)}
               </div>
-              <div style={{ flex: 1, padding: '24px 28px' }}>
-                <Bar w={260} c="#d8d8d8" h={16} mb={22} />
-                {[92, 80, 86, 60, 0, 88, 74].map((w, i) => (w ? <Bar key={i} w={`${w}%`} c={i === 3 ? '#8f7bff' : '#6b6b6b'} mb={13} /> : <div key={i} style={{ height: 14 }} />))}
+              <div style={{ flex: 1, padding: '20px 24px' }}>
+                <Bar w={220} c="#d8d8d8" h={15} mb={18} />
+                {[92, 80, 60, 86, 70].map((w, i) => <Bar key={i} w={`${w}%`} c={i === 2 ? '#8f7bff' : '#6b6b6b'} mb={12} />)}
               </div>
             </div>
-          </div>
+          </Frame>
+        </div>
+      )}
+      {docs.o > 0.01 && (
+        <div style={{ position: 'absolute', left: 0, top: 0, ...css(docs) }}>
+          <Frame w={NOTE_W} h={NOTE_H}>
+            <TitleBar kind="docs" label={U.docsApp} />
+            <div style={{ display: 'flex', height: NOTE_H - 40 }}>
+              <div style={{ width: 150, background: '#f7f7f5', borderRight: '1px solid #ececea', padding: 14 }}>
+                {[80, 95, 70, 88, 60].map((w, i) => <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 12 }}><div style={{ width: 12, height: 12, borderRadius: 3, background: '#d9d9d6' }} /><Bar w={w * 0.75} c="#c7c7c3" /></div>)}
+              </div>
+              <div style={{ flex: 1, padding: '18px 26px' }}>
+                <div style={{ width: 34, height: 34, borderRadius: 6, background: '#efefec', marginBottom: 10 }} />
+                <Bar w={240} c="#37352f" h={16} mb={16} />
+                {[90, 74, 84, 58].map((w, i) => <Bar key={i} w={`${w}%`} c="#cfcfca" mb={11} />)}
+              </div>
+            </div>
+          </Frame>
         </div>
       )}
       {link > 0 && (
-        <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
-          <path d={`M ${notes.x + NOTES.w / 2 - 40} ${notes.y - NOTES.h / 2 + 30} Q ${(notes.x + chat.x) / 2 + 60} ${notes.y - 380} ${chat.x - CHAT.w / 2 + 300} ${chat.y + CHAT.h / 2 - 40}`} fill="none" stroke="#e8a020" strokeWidth={4} strokeLinecap="round" strokeDasharray="10 12" style={{ clipPath: `inset(0 ${(1 - link) * 100}% 0 0)` }} opacity={link} />
-          {snap > 0 && (
-            <g transform={`translate(${(notes.x + NOTES.w / 2 + chat.x - CHAT.w / 2 + 260) / 2 + 30} ${notes.y - 250}) scale(${0.5 + 0.5 * snap})`} opacity={Math.min(1, snap * 1.5) * link}>
-              <circle r={32} fill="#f6f4ef" stroke="#dc2626" strokeWidth={4} />
-              <path d="M -12 -12 L 12 12 M 12 -12 L -12 12" stroke="#dc2626" strokeWidth={5} strokeLinecap="round" />
-            </g>
-          )}
+        <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' }}>
+          <Broken {...mid(chatBottom, vTop)} s={snap} />
+          <Broken {...mid(chatBottom, dTop)} s={pop(t, S.RESET + 1.5, fps, 220, 13)} />
         </svg>
       )}
       {DRAGS.map((at, k) => {
         const row = [1, 4, 7][k];
-        const fromX = REF.x - REF.w / 2 + 170 + 60, fromY = REF.y - REF.h / 2 + 40 + 38 + row * 36 + 16;
+        const R0 = POS.ref[0], C0 = POS.chat[0];
+        const fromX = R0.x - REF.w / 2 + 170 + 60, fromY = R0.y - REF.h / 2 + 40 + 38 + row * 36 + 16;
         const s = kf([
           { t: at - 0.02, x: fromX, y: fromY, s: 0.8, o: 0, r: -4 },
           { t: at, o: 1 },
-          { t: at + 0.45, x: CHAT.x - CHAT.w / 2 + 330, y: CHAT.y - CHAT.h / 2 + 90, s: 0.9, r: 6, e: ease.inOut },
+          // lands on the PDF icon of the new chat's first message, shrinking into it
+          { t: at + 0.45, x: C0.x + CHAT.w / 2 - 26 - 290 + 16 + 15, y: C0.y - CHAT.h / 2 + 40 + 28 + 14 + 18, s: 0.3, r: 0, e: ease.inOut },
           { t: at + 0.5, o: 0 },
         ], t, fps);
         if (s.o <= 0.01 || t > at + 0.55) return null;
@@ -201,8 +270,8 @@ export const Problems: React.FC = () => {
       })}
       {dock > 0 && (
         <div style={{ position: 'absolute', left: 960, top: 975, transform: `translate(-50%, ${(1 - dock) * 60}px)`, opacity: dock, display: 'flex', gap: 18, padding: '12px 20px', borderRadius: 24, background: 'rgba(255,255,255,0.55)', boxShadow: '0 10px 30px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.06)' }}>
-          {(['ref', 'chat', 'notes'] as const).map((k, i) => {
-            const bounce = [0.05, 0.3, S.RESET][i];
+          {(['ref', 'chat', 'vault', 'docs'] as const).map((k, i) => {
+            const bounce = [0.05, 0.3, S.RESET, S.RESET + 0.2][i];
             const b = t >= bounce && t < bounce + 0.6 ? Math.sin(((t - bounce) / 0.6) * Math.PI) : 0;
             return <div key={k} style={{ transform: `translateY(${-b * 18}px)`, display: 'flex' }}><AppIcon kind={k} size={64} /></div>;
           })}

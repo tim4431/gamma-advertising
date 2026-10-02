@@ -29,11 +29,11 @@ export const focus = (b: Box, fill = 0.72, zmax = 1.85, zmin = 1, dx = 0, dy = 0
 
 export const HOME: Cam = { x: W / 2, y: H / 2, z: 1 };
 
-/** Keep a camera from showing outside the card (in stage coords) when zoomed in. */
+/** Keep a camera from showing outside the card when zoomed in: at most 40 / 30 screen px of ground beside it, at any zoom. */
 export const contain = (c: Cam): Cam => {
-  const hw = W / 2 / c.z, hh = H / 2 / c.z;
-  const minX = CARD.x - 40 + hw, maxX = CARD.x + CARD.w + 40 - hw;
-  const minY = CARD.y - 30 + hh, maxY = CARD.y + CARD.h + 30 - hh;
+  const hw = W / 2 / c.z, hh = H / 2 / c.z, mx = 40 / c.z, my = 30 / c.z;
+  const minX = CARD.x - mx + hw, maxX = CARD.x + CARD.w + mx - hw;
+  const minY = CARD.y - my + hh, maxY = CARD.y + CARD.h + my - hh;
   return {
     z: c.z,
     x: minX > maxX ? W / 2 : Math.min(maxX, Math.max(minX, c.x)),

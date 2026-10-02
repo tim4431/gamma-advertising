@@ -4,7 +4,7 @@
 import { Anchor, frameBox, has, mark } from '../footage/shots';
 import { Key } from '../stage/Camera';
 import { Box, Cam, HOME, focus, pad, union } from '../stage/geom';
-import { ease } from '../lib/anim';
+import { Easing } from 'remotion';
 
 export type SegKind = 'card' | 'ipad' | 'phone' | 'full' | 'scene';
 export type Edit = { dt: number; src: number; hold?: boolean };
@@ -19,19 +19,21 @@ export type Seg = {
 export const anchorsOf = (s: Seg): Anchor[] => s.edit.map((e) => ({ at: s.at + e.dt, src: e.src, hold: e.hold }));
 export const activeSeg = (segs: Seg[], t: number, kinds: SegKind[]) => segs.find((s) => kinds.includes(s.kind) && t >= s.at && t < s.end) ?? null;
 
-const PUSH = 1.035; // each cut drifts in this much over its slot: alive, never dizzy
+const MOVE = 0.6; // a camera move: short and decisive, cubic in-out; between moves the camera holds still
+const cubic = Easing.inOut(Easing.cubic);
 
-/** Camera keys for the card segments: a cut (or glide) to each framing, a slow push, gentle eased moves within. */
+/** Camera keys for the card segments: a cut to each shot's framing, held still; any move within a shot is one short eased move. */
 export const camKeys = (segs: Seg[]): Key[] => {
   const keys: Key[] = [{ t: 0, ...HOME }];
   for (const s of segs) {
     if (s.kind !== 'card') continue;
     const cams = s.cam?.length ? s.cam : [{ dt: 0, c: HOME }];
-    const first = cams[0].c;
-    if (s.glide) keys.push({ t: s.at, ...first, e: ease.soft }); // eased in from the previous framing
-    else keys.push({ t: s.at, ...first, z: first.z / PUSH, jump: true }); // a cut, slightly wide
-    for (let i = 1; i < cams.length; i++) keys.push({ t: s.at + cams[i].dt, ...cams[i].c, e: ease.soft });
-    if (cams.length === 1 && !s.glide) keys.push({ t: s.end - 0.001, ...first, e: ease.inOut }); // the slow push
+    if (s.glide) keys.push({ t: s.at, ...cams[0].c, e: cubic });
+    else keys.push({ t: s.at, ...cams[0].c, jump: true });
+    for (let i = 1; i < cams.length; i++) {
+      keys.push({ t: s.at + cams[i].dt - MOVE, ...cams[i - 1].c, e: cubic }); // hold until the move starts
+      keys.push({ t: s.at + cams[i].dt, ...cams[i].c, e: cubic });
+    }
   }
   return keys.sort((a, b) => a.t - b.t);
 };
@@ -62,7 +64,7 @@ export const takeAsk = (ask: number, send: number, cite: number): Pick<Seg, 'sho
         { dt: send + 1.6, src: m(s, 'answer_start', 15) - 0.1 },
         { dt: cite - 0.55, src: m(s, 'cite_click', 25) - 0.55 },
       ],
-      cam: [{ dt: 0, c: HOME }, { dt: 1.4, c: { x: 1150, y: 560, z: 1.18 } }, { dt: cite + 0.7, c: { x: 1100, y: 420, z: 1.2 } }],
+      cam: [{ dt: 0, c: HOME }, { dt: 1.4, c: { x: 1150, y: 560, z: 1.18 } }, { dt: cite + 1.0, c: z(b(s, 'cited', { x: 300, y: 300, width: 500, height: 60 }), 0.7, 1.75) }],
     };
   }
   const s = 'f3-ask-figure';
@@ -76,7 +78,8 @@ export const takeAsk = (ask: number, send: number, cite: number): Pick<Seg, 'sho
       { dt: cite - 0.55, src: m(s, 'citationClick', 22.53) - 0.55 }, // the p. 2 chip, clicked on the beat
     ],
     // two slow moves: onto the figure and the chat together, then onto the cited passage
-    cam: [{ dt: 0, c: HOME }, { dt: 1.5, c: z(union(FIG, CHAT3), 0.95, 1.2) }, { dt: cite + 1.2, c: z(pad(union(PASSAGE, { x: 1300, y: 400, width: 140, height: 100 }), 40, 60), 0.9, 1.25) }],
+    // the passage sits near the card's top edge: zoom far enough (2.5) that `contain` lets it sit near the frame's centre
+    cam: [{ dt: 0, c: HOME }, { dt: 1.3, c: z(union(FIG, CHAT3), 0.95, 1.2) }, { dt: cite + 1.0, c: z(pad(PASSAGE, 90, 70), 0.75, 2.5) }], // after the click: onto the cited passage
   };
 };
 
@@ -86,7 +89,7 @@ export const takeHighlight = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
     { dt: 0, src: m('f1-highlight', 'select_start', 0.87) + 0.9 - 0.15 }, // the drag starts on the hit
     { dt: 0.62, src: m('f1-highlight', 'block_appear', 3.52) - 0.3 }, // the block lands one beat later
   ],
-  cam: [{ dt: 0, c: z(union(b('f1-highlight', 'sentence', { x: 438, y: 571, width: 252, height: 17 }), b('f1-highlight', 'note', { x: 1069, y: 201, width: 349, height: 85 })), 0.86, 1.4, 110) }],
+  cam: [{ dt: 0, c: z(union(b('f1-highlight', 'sentence', { x: 438, y: 571, width: 252, height: 17 }), b('f1-highlight', 'note', { x: 1069, y: 201, width: 349, height: 85 })), 0.86, 1.4, 50) }], // dy: the sentence and its toolbar clear the caption, the note and the paper title stay in frame
 });
 
 export const takeMath = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
@@ -119,7 +122,7 @@ export const takeAiNotes = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
       { dt: 2.25, src: m(s, 'allowed', 13.82) - 0.4 }, // Allow once: the equation lands in the note
     ],
     // one framing that holds the note and the chat; a slow drift towards the card
-    cam: [{ dt: 0, c: z(union(inserted, approval, { x: 1040, y: 760, width: 400, height: 140 }), 0.95, 1.12) }, { dt: 1.8, c: z(union(inserted, approval), 0.95, 1.2) }],
+    cam: [{ dt: 0, c: z(union(inserted, approval, { x: 1040, y: 760, width: 400, height: 140 }), 0.95, 1.15) }],
   };
 };
 
@@ -152,69 +155,17 @@ export const takeConnector = (len: number): Pick<Seg, 'shot' | 'edit'> => ({
     : [{ dt: 0, src: 3.2 }, { dt: 0.59, src: 9.2 }, { dt: 1.24, src: 12.25 }],
 });
 
-// ---- takes used by the _full cut --------------------------------------------------------------
-
-/** The agent finds follow-up papers online and asks before saving them (the later half of f3). */
-export const takeAgent = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
-  const s = 'f3-ask-figure';
-  const approval = b(s, 'approval', { x: 807, y: 660, width: 621, height: 142 });
-  const save = b(s, 'saveAnswer', { x: 803, y: 443, width: 629, height: 359 });
+/** Edit together: you paste a picture and size it while a collaborator types (f8); the README collab capture until it exists. */
+export const takeCollabPicture = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam' | 'captionTop'> => {
+  const s = 'f8-collab-picture';
+  if (!has(s)) return takeCollab(4.4);
   return {
     shot: s,
     edit: [
-      { dt: 0, src: m(s, 'saveSent', 30.05) - 0.9 }, // the request is typed; sent
-      { dt: len * 0.25, src: m(s, 'approval', 35.38) - 0.2 }, // cut the search: the approval card
-      { dt: len * 0.5, src: m(s, 'allowed', 38.0) - 0.45 }, // Allow in this chat
-      { dt: len * 0.66, src: m(s, 'saved1', 41.1) - 0.1 },
-      { dt: len * 0.8, src: m(s, 'saved2', 44.62) - 0.05 },
+      { dt: 0, src: m(s, 'paste', 1.5) - 0.5 },
+      { dt: Math.min(1.2, len * 0.33), src: m(s, 'resize_start', 3.5) - 0.15 }, // cut the commit click
     ],
-    cam: [{ dt: 0, c: z(union(approval, save, CHAT3), 0.95, 1.2) }],
+    cam: [{ dt: 0, c: z(union(b(s, 'presence', { x: 22, y: 106, width: 1326, height: 20 }), b(s, 'picture_pasted', { x: 270, y: 400, width: 900, height: 465 }), b(s, 'peer_block', { x: 30, y: 200, width: 900, height: 60 })), 0.92, 1.3) }],
+    captionTop: true, // the pasted picture fills the lower half of the page; the header above it is empty
   };
 };
-
-export const takePages = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
-  shot: 'notes-latex',
-  edit: [{ dt: 0, src: 20.3 }, { dt: 0.75, src: m('notes-latex', 'drawAt', 21.74) - 0.1 }],
-  cam: [{ dt: 0, c: z({ x: 150, y: 180, width: 1100, height: 700 }, 0.9, 1.25) }],
-});
-
-export const takePhone = (): Pick<Seg, 'shot' | 'edit'> => ({ shot: 'f4b-phone', edit: [{ dt: 0, src: 0.3 }] });
-
-export const takeLibrarySearch = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
-  shot: 'library',
-  edit: [{ dt: 0, src: 2.0 }, { dt: len * 0.62, src: 14.1 }],
-  cam: [{ dt: 0, c: z(b('library', 'popover', { x: 662, y: 45, width: 691, height: 507 }), 0.9, 1.4) }],
-});
-
-export const takeQuickOpen = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
-  shot: 'quick-open',
-  edit: [{ dt: 0, src: 2.2 }, { dt: 1.2, src: 6.1 }],
-  cam: [{ dt: 0, c: z(pad(b('quick-open', 'palette', { x: 440, y: 108, width: 560, height: 212 }), 80, 60), 0.85, 1.45) }],
-});
-
-export const takePasteFull = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
-  const s = 'f2-paste-link';
-  return {
-    shot: s,
-    edit: [
-      { dt: 0, src: m(s, 'add_click', 2.12) - 0.55 },
-      { dt: len * 0.62, src: m(s, 'meta_open', 6.29) - 0.1 }, // the metadata, fetched
-    ],
-    cam: [{ dt: 0, c: z(union(b(s, 'add_popover', { x: 1058, y: 44, width: 220, height: 193 }), b(s, 'meta_popover', { x: 1060, y: 122, width: 340, height: 329 })), 0.8, 1.55) }],
-  };
-};
-
-export const takeTranslate = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
-  const s = 'f7-translate';
-  return {
-    shot: s,
-    // the redraw takes under a second: play straight through, click to the translated page (before the toggle back)
-    edit: [{ dt: 0, src: m(s, 'translate_click', 1.84) - 0.8 }],
-    cam: [{ dt: 0, c: z({ x: 0, y: 420, width: 1030, height: 480 }, 0.95, 1.4) }], // the translated body text and the figure's lower edge
-  };
-};
-
-export const takeConnectorFull = (): Pick<Seg, 'shot' | 'edit'> => ({
-  shot: 'connector',
-  edit: [{ dt: 0, src: 0.8 }, { dt: 0.9, src: 3.3 }, { dt: 1.8, src: 9.2 }, { dt: 2.5, src: 12.2 }, { dt: 3.05, src: 13.9 }],
-});

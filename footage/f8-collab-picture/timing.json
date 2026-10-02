@@ -1,0 +1,129 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "marks": {
+  "start": 0.05,
+  "peer_typing": 0.402,
+  "paste": 0.767,
+  "picture_visible": 0.871,
+  "peer_text_visible": 1.272,
+  "sam_typing": 1.704,
+  "commit_click": 1.945,
+  "rendered": 1.957,
+  "sam_text_visible": 2.507,
+  "resize_start": 3.016,
+  "resize_end": 4.049,
+  "peers_typed": 5.413,
+  "end": 5.424
+ },
+ "framing": {
+  "presence": {
+   "x": 22,
+   "y": 106.1,
+   "width": 1326.4,
+   "height": 26
+  },
+  "peer_block": {
+   "x": 30,
+   "y": 329.4,
+   "width": 1388,
+   "height": 51.8
+  },
+  "peer_block_sam": {
+   "x": 30,
+   "y": 223.9,
+   "width": 1388,
+   "height": 51.8
+  },
+  "picture_pasted": {
+   "x": 273,
+   "y": 403.7,
+   "width": 900,
+   "height": 463
+  },
+  "picture_initial": {
+   "x": 273,
+   "y": 403.7,
+   "width": 900,
+   "height": 463
+  },
+  "handle_start": {
+   "x": 1170,
+   "y": 614.2,
+   "width": 6,
+   "height": 42
+  },
+  "handle_end": {
+   "x": 970,
+   "y": 511.3,
+   "width": 6,
+   "height": 42
+  },
+  "picture": {
+   "x": 473,
+   "y": 406.7,
+   "width": 500,
+   "height": 257.2
+  },
+  "block": {
+   "x": 30,
+   "y": 382.2,
+   "width": 1388,
+   "height": 294
+  },
+  "page": {
+   "x": 30,
+   "y": 170.8,
+   "width": 1388,
+   "height": 505.4
+  }
+ },
+ "verified": {
+  "pageId": "243AnxpmavB4",
+  "workspace": "Quantum lab (shared; Alex owner, Maya + Sam editors)",
+  "camera": "Alex",
+  "peers": [
+   "Maya",
+   "Sam"
+  ],
+  "pictureBlock": "kryp9jkI7_FM",
+  "content": "![|500](/api/uploads/f8728091cd9b24d3141f8818.png)",
+  "storedWidth": 500,
+  "draggedWidth": 500,
+  "pastedWidth": 900,
+  "upload": "/api/uploads/f8728091cd9b24d3141f8818.png",
+  "mayaBlock": "Q1: Does the move heat the atoms?",
+  "samBlock": "Takeaway: two-atom entanglement survives a 110 \u00b5m move, and ==coherence is unaffected by transport==. See Fig. 1c, d.",
+  "widthSeenBy": {
+   "Alex": {
+    "attr": 500,
+    "width": 500
+   },
+   "Maya": {
+    "attr": 500,
+    "width": 500
+   },
+   "Sam": {
+    "attr": 500,
+    "width": 500
+   }
+  },
+  "peerTextOnOtherPages": true
+ },
+ "clicks": [
+  {
+   "mark": "commit_click",
+   "t": 1.945,
+   "x": 1310,
+   "y": 163.5
+  },
+  {
+   "mark": "resize_start",
+   "t": 3.016,
+   "x": 1173.0,
+   "y": 635.2
+  }
+ ]
+}

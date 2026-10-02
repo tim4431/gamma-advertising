@@ -16,6 +16,7 @@ export type Pill = { label: string; icon: keyof typeof ICONS; at: number };
 export const Free: React.FC<{ pills: Pill[]; gather: number; fold: number }> = ({ pills, gather: gatherAt, fold }) => {
   const t = useT();
   const { fps } = useVideoConfig();
+  if (!pills.length) return null;
   if (t < pills[0].at - 0.3 || t > fold + 0.6) return null;
   const gather = ramp(t, gatherAt, gatherAt + 0.5, 0, 1, ease.soft);
   const away = ramp(t, fold, fold + 0.45, 0, 1, ease.in);

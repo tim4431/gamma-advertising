@@ -4,18 +4,18 @@
 
 | Music | On screen |
 |---|---|
-| 0–11 s | Abstract, look-alike apps (a reference manager, an AI chat app, a dark notes app): every paper goes into a new chat; which chat was it in?; the notes live in another app; it all piles up. |
+| 0–11 s | Abstract, look-alike apps (reference manager, AI chat, a vault-style and a docs-style notes app): every paper goes into a new chat; which chat was it in?; the notes live in other apps, links broken; it all piles up. |
 | 11–14 s | Abstract: the pile snaps into one Gamma window, paper, notes and AI linked by threads; it grows into the real app. |
-| 14–22 s | Real: ask about the paper, the answer cites the page, one click back to the source. Slot for the reference-fetch shot (`f6-reference`); the figure shot stands in until it is recorded. |
-| 22–33 s | Real: a highlight becomes a note; the formula editor; a pasted picture resized; AI-native note editing. |
-| 33–41 s | Real flashes: live collaboration, pen on iPad, the Gamma Connector saving a paper from the publisher page, and Claude Code / Codex reading the library over MCP. |
-| 41–47 s | Promises (own AI model, free & open source, host it yourself), then the end card with Available on Windows · macOS · Linux. |
+| 14–22 s | Real: ask about the paper, the answer cites the page, the camera moves onto the cited source. Slot for the reference-fetch shot (`f6-reference`, needs an AI key); the figure shot stands in. |
+| 22–34 s | Real: a highlight becomes a note; the formula editor; AI-native note editing; edit together while pasting a picture and sizing it (`f8-collab-picture`). |
+| 34–44 s | Gamma linked with Zotero and Obsidian (both ways) and Notion (import), with the formats; pen on iPad; the Gamma Connector; Codex reading the library over MCP. |
+| 44–47 s | End card: Gamma PDF, the tagline, Available on Windows · macOS · Linux, gammapdf.com. |
+
+The long version (whole track) was dropped; it is in the history at tag `v3`.
 
 Clicks in the recordings get an amber ripple (positions found by `tools/find-clicks.py`, which locates the capture's arrow cursor at each click mark). Segments, takes and camera framings: `remotion/src/story/segments.ts`; the 47 s cut's timing: `remotion/src/story/real.ts`.
 
 Edit list and camera: `remotion/src/story/real.ts`. Text: `remotion/src/strings/story-en.ts`. Output: `out/story-169-en.master.mp4`.
-
-**Long cut: `Story169-en-full`** (`remotion/src/story/real-full.ts`), the whole track (100 s), output `out/story-169-en_full.master.mp4`. The first 33 s match the 47 s cut; then collaboration, pages to write on, iPad, phone, library search; paste a link (the break); the Connector, Ctrl+P, the agent saving papers, MCP, translate in place (Chinese, Microsoft's free service), bring your own AI, import/export, self-host; an eight-word recap montage; five promises; the end card through the final lift. Beat grid of the full track: `audio/music/full/beatgrid.json`.
 
 The earlier screen-recording cut (`Hero169-en`, narrated) is kept as a product demo.
 

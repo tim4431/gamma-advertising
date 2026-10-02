@@ -3,7 +3,7 @@ import { useVideoConfig } from 'remotion';
 import { C, FONT } from '../brand';
 import { ease, lerp, pop, ramp, useT } from '../lib/anim';
 import { GammaWindow, FULL, INNER } from './GammaWindow';
-import { Note, Paper } from './Paper';
+import { Note, Paper, lineFrac } from './Paper';
 import { CARD } from '../stage/geom';
 
 export type BridgeTimes = { snap: number; thread1: number; thread2: number; thread3: number; grow: number; fade: number };
@@ -12,14 +12,29 @@ const COLS = { paper: [0, 600], notes: [600, 1020], chat: [1020, 1440] };
 const PAPER = { x: 300, y: 405, w: 420, h: 600, lines: 18 };
 const PAD = PAPER.w * 0.11, LINE_H = (PAPER.h - 2 * PAD) / PAPER.lines;
 const lineY = (row: number) => PAPER.y - PAPER.h / 2 + PAD + row * LINE_H + LINE_H * 0.41;
-const LINE_X0 = PAPER.x - PAPER.w / 2 + PAD, LINE_W = (PAPER.w - 2 * PAD) * 0.9;
+const LINE_X0 = PAPER.x - PAPER.w / 2 + PAD, TEXT_W = PAPER.w - 2 * PAD;
+const SEED = 11;
+/** A marker over text line `row` of the paper: centred on the line and as wide as it. */
+const lineBox = (row: number) => { const h = LINE_H * 0.62; return { x: LINE_X0 - 3, y: lineY(row) - h / 2, w: TEXT_W * lineFrac(SEED, row) + 6, h }; };
+// the window sits a little smaller and higher than FULL so the bottom caption (up to two lines) clears it
+const BASE = { x: FULL.x, y: 466, w: FULL.w * 0.93, h: FULL.h * 0.93 };
+// the answer bubble in the AI column and its p. 2 chip (inner coordinates)
+const ANS = { x: COLS.chat[0] + 26, y: 160, w: 360 };
+const CHIP = { x: ANS.x + 1 + 16 + 230 + 8, y: ANS.y + 1 + 16 + 3 * 22, w: 46, h: 24 };
+const EQ = { x: COLS.notes[0] + 30, y: 360, w: 360, h: 70 };
 
 const Label: React.FC<{ x: number; text: string; o: number }> = ({ x, text, o }) => (
   <div style={{ position: 'absolute', left: x + 26, top: 18, fontFamily: FONT, fontSize: 17, fontWeight: 700, letterSpacing: 1.6, color: C.muted, opacity: o }}>{text.toUpperCase()}</div>
 );
 
-const Thread: React.FC<{ d: string; draw: number; color?: string }> = ({ d, draw, color = C.amber }) => (
-  <path d={d} fill="none" stroke={color} strokeWidth={3.5} strokeLinecap="round" strokeDasharray="2 11" style={{ clipPath: `inset(0 ${(1 - draw) * 100}% 0 0)` }} />
+/** A dotted thread that draws along its path from its first point (a solid mask stroke reveals the dots). */
+const Thread: React.FC<{ id: string; d: string; draw: number; color?: string }> = ({ id, d, draw, color = C.amber }) => (
+  <g>
+    <mask id={id} maskUnits="userSpaceOnUse" x={-100} y={-100} width={INNER.w + 200} height={INNER.h + 400}>
+      <path d={d} fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" pathLength={1} strokeDasharray={`${draw} 2`} />
+    </mask>
+    <path d={d} fill="none" stroke={color} strokeWidth={3.5} strokeLinecap="round" strokeDasharray="2 11" mask={`url(#${id})`} />
+  </g>
 );
 
 /** The pile snaps into one window where the paper, the notes and the AI sit side by side, linked by threads. */
@@ -32,8 +47,8 @@ export const Bridge: React.FC<{ T: BridgeTimes; labels: [string, string, string]
   const fade = ramp(t, T.fade, T.fade + 0.3, 1, 0, ease.out);
   const k = 0.25 + 0.75 * inn;
   const r = {
-    x: lerp(FULL.x, CARD.x + CARD.w / 2, grow), y: lerp(FULL.y, CARD.y + CARD.h / 2, grow),
-    w: lerp(FULL.w, CARD.w, grow) * k, h: lerp(FULL.h, CARD.h, grow) * k,
+    x: lerp(BASE.x, CARD.x + CARD.w / 2, grow), y: lerp(BASE.y, CARD.y + CARD.h / 2, grow),
+    w: lerp(BASE.w, CARD.w, grow) * k, h: lerp(BASE.h, CARD.h, grow) * k,
   };
   const cols = ramp(t, T.snap + 0.2, T.snap + 0.7, 0, 1, ease.out);
   const t1 = ramp(t, T.thread1, T.thread1 + 0.5, 0, 1, ease.out);
@@ -42,20 +57,22 @@ export const Bridge: React.FC<{ T: BridgeTimes; labels: [string, string, string]
   const note1 = pop(t, T.thread1 + 0.3, fps, 160, 15);
   const answer = pop(t, T.thread2 - 0.25, fps, 150, 16);
   const note2 = pop(t, T.thread3 + 0.3, fps, 160, 15);
-  const hl = { x: LINE_X0, y: lineY(7) - 4, w: LINE_W * ramp(t, T.thread1 - 0.35, T.thread1, 0, 1, ease.out), h: LINE_H * 0.62 };
-  const cited = { x: LINE_X0, y: lineY(12) - 4, w: LINE_W, h: LINE_H * 0.62 };
-  const chipX = COLS.chat[0] + 40 + 250, chipY = 330;
+  const hlFull = lineBox(7);
+  const hl = { ...hlFull, w: hlFull.w * ramp(t, T.thread1 - 0.35, T.thread1, 0, 1, ease.out) };
+  const cited = lineBox(12);
+  const noteBullet = { x: (COLS.notes[0] + COLS.notes[1]) / 2 - 180 + 5, y: 150 + 12 }; // the Note's bullet dot
+  const ansBottom = ANS.y + 1 + 16 + 3 * 22 + 34 + 6 + 1;
   return (
     <GammaWindow r={r} opacity={Math.min(1, inn * 1.6) * fade}>
       <div style={{ position: 'absolute', inset: 0, fontFamily: FONT }}>
-        <div style={{ position: 'absolute', left: COLS.notes[0], top: 0, width: COLS.notes[1] - COLS.notes[0], height: INNER.h, background: C.paper, borderLeft: `1px solid ${C.edge}`, opacity: cols }} />
-        <div style={{ position: 'absolute', left: COLS.chat[0], top: 0, width: COLS.chat[1] - COLS.chat[0], height: INNER.h, background: '#f1efe9', borderLeft: `1px solid ${C.edge}`, opacity: cols }} />
+        <div style={{ position: 'absolute', left: COLS.notes[0], top: 0, width: COLS.notes[1] - COLS.notes[0], bottom: 0, background: C.paper, borderLeft: `1px solid ${C.edge}`, opacity: cols }} />
+        <div style={{ position: 'absolute', left: COLS.chat[0], top: 0, width: COLS.chat[1] - COLS.chat[0], bottom: 0, background: '#f1efe9', borderLeft: `1px solid ${C.edge}`, opacity: cols }} />
         <Label x={COLS.paper[0]} text={labels[0]} o={cols} />
         <Label x={COLS.notes[0]} text={labels[1]} o={cols} />
         <Label x={COLS.chat[0]} text={labels[2]} o={cols} />
         <Paper x={PAPER.x} y={PAPER.y} w={PAPER.w} h={PAPER.h} seed={11} figure lines={PAPER.lines} scale={0.6 + 0.4 * inn} />
         {t >= T.thread1 - 0.35 && <div style={{ position: 'absolute', left: hl.x, top: hl.y, width: hl.w, height: hl.h, borderRadius: 3, background: C.highlight, mixBlendMode: 'multiply' }} />}
-        {t2 > 0 && <div style={{ position: 'absolute', left: cited.x - 4, top: cited.y - 4, width: cited.w + 8, height: cited.h + 8, borderRadius: 5, border: `2.5px solid ${C.amber}`, opacity: t2 }} />}
+        {t2 > 0 && <div style={{ position: 'absolute', left: cited.x - 5, top: cited.y - 5, width: cited.w + 10, height: cited.h + 10, boxSizing: 'border-box', borderRadius: 5, border: `2.5px solid ${C.amber}`, opacity: t2 }} />}
         {/* notes column */}
         <div style={{ position: 'absolute', left: COLS.notes[0] + 26, top: 64, opacity: cols }}>
           <div style={{ height: 15, width: 260, background: '#5b5955', borderRadius: 3, opacity: 0.85, marginBottom: 9 }} />
@@ -63,7 +80,7 @@ export const Bridge: React.FC<{ T: BridgeTimes; labels: [string, string, string]
         </div>
         {note1 > 0 && <div style={{ position: 'absolute', inset: 0, opacity: Math.min(1, note1 * 1.4), transform: `scale(${0.85 + 0.15 * note1})`, transformOrigin: `${COLS.notes[0] + 40}px 170px` }}><Note x={(COLS.notes[0] + COLS.notes[1]) / 2} y={150} w={360} quote lines={2} /></div>}
         {note2 > 0 && (
-          <div style={{ position: 'absolute', left: COLS.notes[0] + 30, top: 300, width: 360, height: 70, borderRadius: 10, background: `rgba(232,160,32,${0.22 * (1 - ramp(t, T.thread3 + 0.4, T.thread3 + 1.2))})`, opacity: Math.min(1, note2 * 1.4), transform: `scale(${0.85 + 0.15 * note2})`, transformOrigin: 'left center' }}>
+          <div style={{ position: 'absolute', left: EQ.x, top: EQ.y, width: EQ.w, height: EQ.h, boxSizing: 'border-box', borderRadius: 10, background: `rgba(232,160,32,${0.22 * (1 - ramp(t, T.thread3 + 0.4, T.thread3 + 1.2))})`, opacity: Math.min(1, note2 * 1.4), transform: `scale(${0.85 + 0.15 * note2})`, transformOrigin: 'left center' }}>
             <div style={{ position: 'absolute', left: 30, top: 16, fontFamily: '"Cambria Math", "Times New Roman", serif', fontStyle: 'italic', fontSize: 30, color: C.ink }}>N(t) = N<sub style={{ fontSize: '0.6em' }}>0</sub> e<sup style={{ fontSize: '0.6em' }}>−Γt</sup></div>
           </div>
         )}
@@ -73,18 +90,19 @@ export const Bridge: React.FC<{ T: BridgeTimes; labels: [string, string, string]
           <div style={{ height: 10, width: '55%', background: '#9fb6e3', borderRadius: 3 }} />
         </div>
         {answer > 0 && (
-          <div style={{ position: 'absolute', left: COLS.chat[0] + 26, top: 160, width: 360, borderRadius: 16, background: C.white, border: `1px solid ${C.edge}`, padding: '16px 16px 6px', opacity: Math.min(1, answer * 1.4) }}>
+          <div style={{ position: 'absolute', left: ANS.x, top: ANS.y, width: ANS.w, boxSizing: 'border-box', borderRadius: 16, background: C.white, border: `1px solid ${C.edge}`, padding: '16px 16px 6px', opacity: Math.min(1, answer * 1.4) }}>
             {[92, 80, 70].map((w, i) => <div key={i} style={{ height: 10, width: `${w}%`, background: '#c9c6bd', borderRadius: 3, marginBottom: 12 }} />)}
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
               <div style={{ height: 10, width: 230, background: '#c9c6bd', borderRadius: 3 }} />
-              <span style={{ height: 24, padding: '0 9px', borderRadius: 12, background: C.amberSoft, border: `1.5px solid ${C.amber}`, color: '#8a5a06', fontSize: 14, fontWeight: 600, lineHeight: '21px' }}>p. 2</span>
+              <span style={{ boxSizing: 'border-box', width: CHIP.w, height: CHIP.h, textAlign: 'center', padding: '0 4px', borderRadius: 12, background: C.amberSoft, border: `1.5px solid ${C.amber}`, color: '#8a5a06', fontSize: 14, fontWeight: 600, lineHeight: '21px' }}>p. 2</span>
             </div>
           </div>
         )}
         <svg width={INNER.w} height={INNER.h} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
-          {t1 > 0 && <Thread d={`M ${hl.x + LINE_W + 6} ${hl.y + 7} C ${hl.x + LINE_W + 120} ${hl.y + 7}, ${COLS.notes[0] - 60} 160, ${COLS.notes[0] + 46} 160`} draw={t1} />}
-          {t2 > 0 && <Thread d={`M ${chipX + 30} ${chipY + 10} C ${chipX - 120} ${chipY + 160}, ${cited.x + cited.w + 220} ${cited.y + 7}, ${cited.x + cited.w + 8} ${cited.y + 7}`} draw={t2} />}
-          {t3 > 0 && <Thread d={`M ${COLS.chat[0] + 40} ${280} C ${COLS.chat[0] - 30} ${300}, ${COLS.notes[1] - 20} ${335}, ${COLS.notes[0] + 30 + 360} ${335}`} draw={t3} />}
+          {/* highlight -> note; the AI's p. 2 chip -> the cited line; the answer -> the equation it wrote into the notes */}
+          {t1 > 0 && <Thread id="bridge-t1" d={`M ${hlFull.x + hlFull.w + 6} ${lineY(7)} C ${hlFull.x + hlFull.w + 110} ${lineY(7)}, ${noteBullet.x - 90} ${noteBullet.y}, ${noteBullet.x - 12} ${noteBullet.y}`} draw={t1} />}
+          {t2 > 0 && <Thread id="bridge-t2" d={`M ${CHIP.x + CHIP.w / 2} ${CHIP.y + CHIP.h + 6} C ${CHIP.x + CHIP.w / 2} ${CHIP.y + 200}, ${cited.x + cited.w + 260} ${lineY(12)}, ${cited.x + cited.w + 12} ${lineY(12)}`} draw={t2} />}
+          {t3 > 0 && <Thread id="bridge-t3" d={`M ${ANS.x + 60} ${ansBottom + 6} C ${ANS.x + 60} ${EQ.y + EQ.h / 2}, ${EQ.x + EQ.w + 50} ${EQ.y + EQ.h / 2}, ${EQ.x + EQ.w + 8} ${EQ.y + EQ.h / 2}`} draw={t3} />}
         </svg>
       </div>
     </GammaWindow>

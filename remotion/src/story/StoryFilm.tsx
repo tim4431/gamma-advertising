@@ -13,6 +13,7 @@ import { Bridge, BridgeTimes } from './Bridge';
 import { Free, Pill } from './Free';
 import { EndCard } from './EndCard';
 import { McpScene } from './McpScene';
+import { Connections } from './Connections';
 import { Seg, activeSeg, anchorsOf, camKeys } from './segments';
 import { CLAMP, ease, pop, ramp, useT } from '../lib/anim';
 import { storyEn } from '../strings/story-en';
@@ -74,14 +75,13 @@ const DeviceFlash: React.FC<{ segs: Seg[] }> = ({ segs }) => {
   );
 };
 
-/** A composition that is already framed (the Connector master), full frame with a slow push. */
+/** A composition that is already framed (the Connector master), full frame, held still (no drift). */
 const FullFrame: React.FC<{ segs: Seg[] }> = ({ segs }) => {
   const t = useT();
   const s = activeSeg(segs, t, ['full']);
   if (!s) return null;
-  const push = 1 + 0.03 * ramp(t, s.at, s.end, 0, 1, ease.inOut);
   return (
-    <AbsoluteFill style={{ transform: `scale(${push})` }}>
+    <AbsoluteFill>
       <Footage shot={s.shot} anchors={anchorsOf(s)} fit="cover" />
     </AbsoluteFill>
   );
@@ -97,6 +97,7 @@ const Scenes: React.FC<{ segs: Seg[]; scenes: Record<string, React.FC<{ seg: Seg
 
 export const DEFAULT_SCENES: Record<string, React.FC<{ seg: Seg }>> = {
   mcp: ({ seg }) => <McpScene from={seg.at} to={seg.end} tag={storyEn.ui.mcpTag} />,
+  connections: ({ seg }) => <Connections from={seg.at} to={seg.end} labels={storyEn.apps} formats={storyEn.formats} />,
 };
 
 /** The story film: abstract problems, the bridge, real footage segments, promises, end card. */
@@ -104,9 +105,11 @@ export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
   const T = storyEn;
   const keys = React.useMemo(() => camKeys(spec.segs), [spec.segs]);
   const firstCard = spec.segs.find((s) => s.kind === 'card')?.at ?? spec.bridge.fade;
+  // a shot whose action fills the lower frame moves its caption to the top
+  const cues = React.useMemo(() => spec.cues.map((c) => (activeSeg(spec.segs, c.from, ['card'])?.captionTop ? { ...c, top: true } : c)), [spec.cues, spec.segs]);
   return (
     <AbsoluteFill style={{ backgroundColor: C.paper }}>
-      <Ground />
+      <Ground dimFrom={spec.fold + 0.3} />
       <Problems />
       <Camera keys={keys}>
         <RealCard segs={spec.segs} firstAt={firstCard} />
@@ -117,7 +120,7 @@ export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
       <Scenes segs={spec.segs} scenes={{ ...DEFAULT_SCENES, ...(spec.scenes ?? {}) }} />
       <Free pills={spec.pills} gather={spec.gather} fold={spec.fold} />
       <EndCard fold={spec.fold} line={spec.line} tagline={T.tagline} available={T.availableOn} platforms={T.platforms} url={T.url} />
-      <Captions cues={spec.cues} size={56} bottom={44} />
+      <Captions cues={cues} size={56} bottom={44} />
       <Music fadeFrom={spec.fadeFrom} end={spec.end} />
     </AbsoluteFill>
   );

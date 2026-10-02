@@ -12,6 +12,9 @@ const rnd = (seed: number, i: number) => {
   return x - Math.floor(x);
 };
 
+/** Width (as a fraction of the text column) of text line `row` (1-based, as drawn below) of a paper with this seed. */
+export const lineFrac = (seed: number, row: number) => 0.62 + 0.38 * rnd(seed, row - 1);
+
 /** An abstract paper: a sheet with text lines, an optional figure and a highlighted line. All in the branding style. */
 export const Paper: React.FC<PaperProps> = ({ x, y, w = 150, h = 200, rot = 0, scale = 1, opacity = 1, hl = -1, hlColor = C.highlight, lines = 14, figure = false, seed = 1, shadow = true }) => {
   const pad = w * 0.11;
@@ -34,7 +37,7 @@ export const Paper: React.FC<PaperProps> = ({ x, y, w = 150, h = 200, rot = 0, s
             </div>
           );
         }
-        const wFrac = 0.62 + 0.38 * rnd(seed, i);
+        const wFrac = lineFrac(seed, row);
         const isHl = hl >= 0 && Math.round(hl * (lines - 2)) + 1 === row;
         return (
           <div key={i} style={{ position: 'absolute', left: pad, top: pad + row * lineH + lineH * 0.2, width: (w - 2 * pad) * (isHl ? 0.9 : wFrac), height: lineH * 0.42, borderRadius: 2, background: isHl ? hlColor : '#c9c6bd', opacity: isHl ? 1 : 0.9 }} />
