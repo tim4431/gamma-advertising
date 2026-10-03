@@ -11,6 +11,8 @@ export const C = {
   highlight: '#fde68a',
   white: '#ffffff',
 };
-export const FONT = 'Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+// Chinese falls through Inter to Noto Sans SC (a system font here), then Microsoft YaHei (every Windows): named, and
+// before Segoe UI, so Han glyphs and full-width punctuation (，？) are Chinese, not Japanese or Latin
+export const FONT = 'Inter, "Noto Sans SC", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 export const MONO = '"Cascadia Code", Consolas, "SF Mono", Menlo, monospace';
 export const SHADOW = '0 24px 48px rgba(30,30,28,0.14), 0 3px 8px rgba(30,30,28,0.06)';

@@ -9,7 +9,7 @@ import { AppTile } from './Brands';
 // (Ctrl+C) and pasted (Ctrl+V) into a chatbot with a question; its answer is copied into a notes app. A week later
 // the answer is needed again and nobody can find it; the trail breaks and it all falls into a pile, which snaps into
 // Gamma (Bridge). The highlighted sentence is the one the Gamma window then shows linked, so the story carries over.
-// Times are the narration's (beats/story-93s.csv) and the music's (the paste lands on the 8.27 hit).
+// Times are the narration's (beats/story-92s.csv) and the music's (the paste lands on the 8.27 hit).
 export type LostTimes = {
   rain: number; read: number; snips: number[]; ask: number; sent: number; paste: number; copy: number; land: number;
   week: number; flip: number; search: number; broke: number; fall: number; snap: number;
@@ -17,9 +17,12 @@ export type LostTimes = {
 
 const INK = '#0d0d0d', GREY = '#8f8f8f', RED = '#d6303e', SEL = 'rgba(56,116,216,0.28)';
 const SENTENCE = 'entangled qubits are coherently transported';
-const QUESTION = 'Does moving them hurt the entanglement?';
-const ANSWER = 'No. The paper reports that movement does not observably affect entanglement or coherence.';
-const QUERY = 'transport entanglement';
+/** The apps' words: the question and the answer, the chat and notes apps' lists, the calendar and the search. */
+export type IntroText = {
+  question: string; answer: string; placeholder: string; chats: string[];
+  notesNav: string[]; notesTitle: string; reading: string;
+  weekdays: string[]; later: string; query: string; results: [string, string, string];
+};
 // the papers of a new field (real ones: the film's paper and its neighbours)
 const PAPERS = [
   'Quantum information with Rydberg atoms', 'Fast quantum gates for neutral atoms', 'Observation of Rydberg blockade between two atoms',
@@ -123,8 +126,9 @@ const Win: React.FC<{ w: number; h: number; app: 'chatgpt' | 'notion'; name: str
   </div>
 );
 
-export const LostAnswer: React.FC<{ T: LostTimes }> = ({ T }) => {
+export const LostAnswer: React.FC<{ T: LostTimes; text: IntroText }> = ({ T, text }) => {
   const t = useT();
+  const { question: QUESTION, answer: ANSWER, query: QUERY } = text;
   const { fps } = useVideoConfig();
   if (t > T.snap + 0.15) return null;
 
@@ -232,7 +236,7 @@ export const LostAnswer: React.FC<{ T: LostTimes }> = ({ T }) => {
         <div style={{ position: 'absolute', left: 0, top: 0, ...css(chat), zIndex: 4, filter: dimF(dim) }}>
           <Win w={CHAT.w} h={CHAT.h} app="chatgpt" name="ChatGPT">
             <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 200, background: '#f9f9f9', borderRight: '1px solid #ececec', padding: '14px 12px', fontSize: 14, color: INK }}>
-              {['Atom transport question', 'Summarize this PDF', 'New chat', 'Explain Fig. 2', 'Rydberg gates?', 'New chat'].map((c, k) => (
+              {text.chats.map((c, k) => (
                 <div key={k} style={{ padding: '7px 8px', borderRadius: 8, background: k === 0 && sent ? '#ececec' : 'transparent', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', opacity: k === 0 && !sent ? 0 : 1 }}>{c}</div>
               ))}
             </div>
@@ -245,7 +249,7 @@ export const LostAnswer: React.FC<{ T: LostTimes }> = ({ T }) => {
               )}
             </div>
             <div style={{ position: 'absolute', left: 226, right: 22, bottom: 16, height: 46, borderRadius: 23, boxShadow: '0 0 0 1px #e3e3e3', display: 'flex', alignItems: 'center', padding: '0 16px', fontSize: 15, color: !sent && typed > 0 ? INK : '#9b9b9b' }}>
-              {!sent && typed > 0 ? QUESTION.slice(0, typed) : 'Ask anything'}
+              {!sent && typed > 0 ? QUESTION.slice(0, typed) : text.placeholder}
             </div>
           </Win>
         </div>
@@ -256,11 +260,11 @@ export const LostAnswer: React.FC<{ T: LostTimes }> = ({ T }) => {
         <div style={{ position: 'absolute', left: 0, top: 0, ...css(notes), zIndex: 4, filter: dimF(dim) }}>
           <Win w={NOTES.w} h={NOTES.h} app="notion" name="Notion">
             <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 200, background: '#f7f7f5', borderRight: '1px solid #ececea', padding: '14px 12px', fontSize: 14, color: '#5f5e5b' }}>
-              {['Reading list', 'Neutral atoms', 'Group meeting'].map((p, k) => <div key={p} style={{ padding: '6px 8px', borderRadius: 6, background: k === 1 ? '#ebebea' : 'transparent' }}>{p}</div>)}
+              {text.notesNav.map((p, k) => <div key={p} style={{ padding: '6px 8px', borderRadius: 6, background: k === 1 ? '#ebebea' : 'transparent' }}>{p}</div>)}
             </div>
             <div style={{ position: 'absolute', left: 236, right: 30, top: 22, color: '#37352f' }}>
-              <div style={{ fontSize: 26, fontWeight: 700, marginBottom: 10 }}>Neutral atoms</div>
-              <div style={{ fontSize: 15, color: '#9b9a97', marginBottom: 8 }}>• Reading: Bluvstein 2022</div>
+              <div style={{ fontSize: 26, fontWeight: 700, marginBottom: 10 }}>{text.notesTitle}</div>
+              <div style={{ fontSize: 15, color: '#9b9a97', marginBottom: 8 }}>{text.reading}</div>
               {pasted && <div style={{ fontSize: 15.5, lineHeight: 1.5, padding: '6px 10px', borderRadius: 6, marginLeft: -10, background: `rgba(232,160,32,${0.22 * pasteGlow})` }}>{ANSWER}</div>}
             </div>
           </Win>
@@ -314,9 +318,9 @@ export const LostAnswer: React.FC<{ T: LostTimes }> = ({ T }) => {
       {dim > 0 && <div style={{ position: 'absolute', inset: 0, background: 'rgba(246,244,239,0.55)', opacity: dim, zIndex: 8 }} />}
       {cal > 0.01 && (
         <div style={{ position: 'absolute', left: 960 - 130, top: 300, width: 260, height: 290, zIndex: 9, transform: `scale(${0.8 + 0.2 * cal})`, opacity: Math.min(1, cal * 1.5), borderRadius: 18, background: '#fff', boxShadow: '0 24px 56px rgba(30,30,28,0.22), 0 0 0 1px #e1ded6', overflow: 'hidden', textAlign: 'center', fontFamily: FONT }}>
-          <div style={{ height: 64, background: RED, color: '#fff', fontSize: 26, fontWeight: 700, lineHeight: '64px' }}>{days >= 7 ? 'MON' : ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'][days]}</div>
+          <div style={{ height: 64, background: RED, color: '#fff', fontSize: 26, fontWeight: 700, lineHeight: '64px' }}>{text.weekdays[days % 7]}</div>
           <div style={{ fontSize: 120, fontWeight: 700, color: INK, lineHeight: '150px' }}>{3 + days}</div>
-          <div style={{ fontSize: 22, fontWeight: 600, color: C.muted }}>{days >= 7 ? '1 week later' : ''}</div>
+          <div style={{ fontSize: 22, fontWeight: 600, color: C.muted }}>{days >= 7 ? text.later : ''}</div>
         </div>
       )}
       {sb > 0.01 && (
@@ -327,7 +331,7 @@ export const LostAnswer: React.FC<{ T: LostTimes }> = ({ T }) => {
           </div>
           {none > 0 && (
             <div style={{ padding: '18px 24px 22px', opacity: Math.min(1, none * 1.5) }}>
-              {[['chatgpt', 'ChatGPT', '14 chats — which one?'], ['notion', 'Notion', 'No results'], ['zotero', 'Zotero', 'No notes on this paper']].map(([app, name, res]) => (
+              {[['chatgpt', 'ChatGPT', text.results[0]], ['notion', 'Notion', text.results[1]], ['zotero', 'Zotero', text.results[2]]].map(([app, name, res]) => (
                 <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 14, height: 46, fontSize: 21 }}>
                   <AppTile app={app as 'chatgpt' | 'notion' | 'zotero'} size={28} />
                   <span style={{ width: 110, fontWeight: 600, color: INK }}>{name}</span>

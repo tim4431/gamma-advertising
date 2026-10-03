@@ -2,7 +2,7 @@ import React from 'react';
 import { useVideoConfig } from 'remotion';
 import { C, FONT, SHADOW } from '../brand';
 import { ease, pop, ramp, useT } from '../lib/anim';
-import { Mark } from '../scenes/Lockup';
+import { Mark } from './Mark';
 import { AppName, AppTile, FormatIcon, FormatName } from './Brands';
 
 // README "Import and export": Zotero libraries, Obsidian vaults and Logseq graphs go both ways

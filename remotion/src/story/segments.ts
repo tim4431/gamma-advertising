@@ -1,6 +1,6 @@
-// A film's real-footage part as a list of segments. Each segment is one recording (or a built scene)
+// The film's real-footage part as a list of segments. Each segment is one recording (or a built scene)
 // in a slot of the music: which capture moment plays at which film time, how the camera frames it,
-// and its caption. Shared by the 47 s cut and the _full cut.
+// and its caption.
 import { Anchor, frameBox, has, mark } from '../footage/shots';
 import { Key } from '../stage/Camera';
 import { Box, Cam, HOME, clearCaption, focus, pad, union } from '../stage/geom';
@@ -96,31 +96,12 @@ export const takeAsk = (ask: number, send: number, cite: number): Pick<Seg, 'sho
   };
 };
 
-export const takeHighlight = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
-  shot: 'f1-highlight',
-  edit: [
-    { dt: 0, src: m('f1-highlight', 'select_start', 0.87) + 0.9 - 0.15 }, // the drag starts on the hit
-    { dt: 0.62, src: m('f1-highlight', 'block_appear', 3.52) - 0.3 }, // the block lands one beat later
-  ],
-  // it follows the bridge, which grows into the card at its normal framing: start there, then one short move in
-  cam: [{ dt: 0, c: HOME }, { dt: 0.75, c: z(union(b('f1-highlight', 'sentence', { x: 438, y: 571, width: 252, height: 17 }), b('f1-highlight', 'note', { x: 1069, y: 201, width: 349, height: 85 })), 0.86, 1.4, 50) }], // dy: the sentence and its toolbar clear the caption, the note and the paper title stay in frame
-});
-
 export const takeMath = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
   shot: 'notes-latex',
   edit: len > 5
     ? [{ dt: 0, src: 9.0 }, { dt: len - 1.1, src: 19.55, hold: true }]
     : [{ dt: 0, src: 9.2 }, { dt: 1.85, src: 13.9 }, { dt: 2.85, src: 19.55, hold: true }],
   cam: [{ dt: 0, c: z({ x: 10, y: 140, width: 900, height: 200 }, 0.86, 1.5) }],
-});
-
-export const takePicture = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
-  shot: 'f5-picture',
-  edit: [
-    { dt: 0, src: m('f5-picture', 'paste', 0.66) - 0.25 },
-    { dt: 0.6, src: m('f5-picture', 'resize_start', 3.6) - 0.05 },
-  ],
-  cam: [{ dt: 0, c: z({ x: 150, y: 200, width: 1150, height: 640 }, 0.86, 1.3) }],
 });
 
 export const takeAiNotes = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
@@ -144,29 +125,6 @@ export const takeCollab = (src = 5.6): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
   shot: 'collab',
   edit: [{ dt: 0, src }],
   cam: [{ dt: 0, c: z(union(b('collab', 'presence', { x: 22, y: 106, width: 1326, height: 20 }), b('collab', 'questions', { x: 30, y: 329, width: 1388, height: 80 })), 0.9, 1.35) }],
-});
-
-export const takeSearch = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
-  shot: 'search',
-  edit: [{ dt: 0, src: 2.2 }],
-  cam: [{ dt: 0, c: z(pad(union(b('search', 'find', { x: 936, y: 45, width: 380, height: 57 }), b('search', 'match', { x: 834, y: 569, width: 49, height: 20 })), 40, 40), 0.8, 1.4) }],
-});
-
-export const takePasteLink = (): Pick<Seg, 'shot' | 'edit' | 'cam'> => ({
-  shot: 'f2-paste-link',
-  edit: [
-    { dt: 0, src: m('f2-paste-link', 'paste', 3.0) - 0.3 },
-    { dt: 1.1, src: m('f2-paste-link', 'title_visible', 4.48) + 0.05 },
-  ],
-  cam: [{ dt: 0, c: z(union(b('f2-paste-link', 'add_popover', { x: 1058, y: 44, width: 220, height: 193 }), b('f2-paste-link', 'notes_header', { x: 1037, y: 82, width: 307, height: 116 })), 0.55, 1.6) }],
-});
-
-/** The Connector composition (already framed: publisher page, popup, saved), full frame. */
-export const takeConnector = (len: number): Pick<Seg, 'shot' | 'edit'> => ({
-  shot: 'connector',
-  edit: len > 4
-    ? [{ dt: 0, src: 0.6 }, { dt: 1.4, src: 3.2 }, { dt: len * 0.45, src: 9.0 }, { dt: len * 0.72, src: 12.1 }]
-    : [{ dt: 0, src: 3.2 }, { dt: 0.59, src: 9.2 }, { dt: 1.24, src: 12.25 }],
 });
 
 /** Edit together: you paste a picture and size it while a collaborator types (f8); the README collab capture until it exists. */
@@ -242,28 +200,6 @@ export const takeZoteroImport = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'
   };
 };
 
-/** The library: a search across every PDF lists matching lines in each; one result opens the paper at the passage. */
-export const takeLibrary = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
-  const s = 'library';
-  const pop = b(s, 'popover', { x: 662, y: 45, width: 691, height: 507 });
-  const mk = b(s, 'mark', { x: 554, y: 127, width: 173, height: 25 });
-  const open = m(s, 'mOpen', 12.9), mark = m(s, 'mMark', 14.42);
-  const cut = Math.max(2.6, len - (mark - open + 0.6) - 1.0); // the results hold, then the pointer clicks one
-  return {
-    shot: s,
-    edit: [
-      { dt: 0, src: 1.45 }, // the search opens and types; matches in every PDF
-      { dt: cut, src: open - 0.6 }, // a result, clicked: the paper opens at the passage, the words marked
-    ],
-    cam: [
-      { dt: 0, c: HOME }, // from the bridge, which grows into the card at its normal framing
-      { dt: 0.55, c: z(pad(pop, 30, 20), 0.92, 1.35) },
-      { dt: cut, c: HOME, jump: true },
-      { dt: cut + (mark - open + 0.6) + 0.3, c: z(pad(mk, 300, 190), 0.9, 1.6) },
-    ],
-  };
-};
-
 /** On iPad, the same notes page: a new block becomes a page to write on, and the pen draws the Rabi curve (f10). */
 export const takeIpadPage = (len = 2.8): Pick<Seg, 'shot' | 'edit'> => {
   const s = 'f10-ipad-page';
@@ -293,7 +229,7 @@ export const takeAiDemo = (len: number, P: AiPace = AI_PACE): Pick<Seg, 'shot' |
   if (!has(s)) return { ...takeAsk(0.1, 2.8, 5.0), times: { send1: 2.8, cite1: 5.0, partB: 6.3, hl: 7.5, send2: 10.2, search: 10.35, answer: 11.8, done: 13.9, expand: len - 2.25 } };
   const typeStart = M('type_start', 3.88), typed = M('ask_typed', 4.71), sent = M('ask_sent', 5.75);
   const a1 = M('answer1_start', 6.59), a1done = M('answer1_done', 9.58), cite = M('cite1_click', 12.6);
-  const inView = M('claim_in_view', 15.18), hlClick = M('hl_click', 16.62);
+  const scroll = M('scroll_to_claim', 13.68), inView = M('claim_in_view', 15.18), hlClick = M('hl_click', 16.62);
   const type2 = M('type2_start', 18.38), typed2 = M('ask2_typed', 19.82), sent2 = M('ask2_sent', 20.89);
   const search = M('search_pill', 21.95), fetch = M('fetch_pill', 23.4), fetchDone = M('fetch_done', 23.73);
   const a2 = M('answer2_start', 24.34), a2done = M('answer2_done', 28.92), expanded = M('steps_expanded', 31.16), wheel2 = M('chat_wheel2', 31.78);
@@ -325,6 +261,8 @@ export const takeAiDemo = (len: number, P: AiPace = AI_PACE): Pick<Seg, 'shot' |
     { dt: tTyped, src: typed, rate: P.move }, // onto Send
     { dt: tA, src: a1 - 0.05, rate: P.stream }, // cut the model's wait; the answer streams
     { dt: tHover, src: cite - P.hover }, // the p. 2 chip's preview; the click; the PDF jumps to the passage
+    // the passage holds still until part B (the take scrolls on to the abstract 1.1 s after the click)
+    ...(P.passage > scroll - cite ? [{ dt: t.cite1 + (scroll - cite) - 0.05, src: scroll - 0.05, hold: true }] : []),
     { dt: t.partB, src: inView - 0.1, rate: P.move }, // part B: up on the abstract, the pointer goes to the yellow highlight
     { dt: tType2, src: type2 - 0.06 }, // its passage is in the chat; the question types in
     { dt: tTyped2, src: typed2, rate: P.move },

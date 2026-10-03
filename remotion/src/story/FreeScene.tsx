@@ -2,13 +2,13 @@ import React from 'react';
 import { useVideoConfig } from 'remotion';
 import { C, FONT, MONO, SHADOW } from '../brand';
 import { ease, pop, ramp, useT } from '../lib/anim';
-import { Mark } from '../scenes/Lockup';
+import { Mark } from './Mark';
 import { BrandMark } from './Brands';
 
 // Free, open source, self-hosted (Gamma README: AGPL-3.0; "docker run … ghcr.io/tim4431/gamma:latest").
 // A light terminal starts Gamma on your own machine; beside it, what that means.
 const CMD = 'docker run -d -p 9001:9001 \\\n    -v gamma-data:/data ghcr.io/tim4431/gamma'; // README's command, one line per flag group
-export type FreeText = { running: string; badges: { title: string; sub: string }[]; repo: string };
+export type FreeText = { running: string; badges: { title: string; sub: string }[]; repo: string; server: string };
 
 export const FreeScene: React.FC<{ from: number; to: number; text: FreeText; badgesAt: number[] }> = ({ from, to, text, badgesAt }) => {
   const t = useT();
@@ -26,7 +26,7 @@ export const FreeScene: React.FC<{ from: number; to: number; text: FreeText; bad
       <div style={{ position: 'absolute', left: W.x, top: W.y, width: W.w, height: W.h, borderRadius: 16, background: '#fff', boxShadow: `${SHADOW}, 0 0 0 1px ${C.edge}`, overflow: 'hidden' }}>
         <div style={{ height: 42, display: 'flex', alignItems: 'center', gap: 9, padding: '0 16px', background: '#f2f1ee', borderBottom: `1px solid ${C.edge}` }}>
           {['#ff5f57', '#febc2e', '#28c840'].map((c) => <div key={c} style={{ width: 12, height: 12, borderRadius: 6, background: c }} />)}
-          <span style={{ marginLeft: 12, fontSize: 17, color: '#6b6860', fontWeight: 500 }}>your server</span>
+          <span style={{ marginLeft: 12, fontSize: 17, color: '#6b6860', fontWeight: 500 }}>{text.server}</span>
         </div>
         <div style={{ padding: '26px 30px', fontFamily: MONO, fontSize: 25, lineHeight: 1.55, color: '#1f1f1d' }}>
           <div style={{ whiteSpace: 'pre' }}><span style={{ color: C.amber }}>$ </span>{CMD.slice(0, typed)}{!ran && <span style={{ display: 'inline-block', width: 12, height: 28, marginBottom: -5, background: '#1f1f1d', opacity: Math.floor(u * 3) % 2 ? 0.2 : 0.9 }} />}</div>

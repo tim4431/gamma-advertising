@@ -1,17 +1,20 @@
 r"""Generate the narration with edge-tts, check it fits the beat windows, and
-build the timeline VO track, word timings and ducking envelope for Remotion.
+build the timeline VO track, word timings and a loudness envelope for Remotion.
 
 Setup (a venv of this repo, not Gamma's):
     python -m venv .venv && .venv\Scripts\pip install edge-tts numpy imageio-ffmpeg
 List voices:   .venv\Scripts\edge-tts --list-voices | findstr /i "en-US zh-CN"
 
 Run:
-    .venv\Scripts\python tools/tts.py --lang en --voice en-US-AndrewNeural
-    .venv\Scripts\python tools/tts.py --lang zh --voice zh-CN-YunxiNeural --rate +0%
+    .venv\Scripts\python tools/tts.py --lang en --voice en-US-AndrewMultilingualNeural --rate +8% --lead 0 --gap 0.45 --tail 0.05 --out audio/vo/story-en
+    .venv\Scripts\python tools/tts.py --lang zh --voice zh-CN-YunxiNeural --rate +5% --lead 0 --gap 0.45 --tail 0.05 --out audio/vo/story-zh
 
-Reads beats/hero-47s.csv (columns t_in, t_out, vo_<lang>). A "|" in a line
-marks a caption break (not spoken): lines.json gives each piece its own timing,
-for captions that follow the voice. A VO line starts
+Reads beats/story-92s.csv (columns t_in, vo_<lang>; an optional t_<lang>
+column moves that language's line, where its words need another start). A "|"
+in a line marks a caption break (not spoken): lines.json gives each piece its
+own timing, for captions that follow the voice. Chinese captions drop the
+sentence punctuation (，、；： become a full-width space, 。 goes), as Chinese
+subtitles do; the voice still pauses on it. A VO line starts
 at its row's t_in minus --lead (default 0.25 s, so the key word lands just
 after the hit) and must end 0.30 s before the next VO line starts (or by
 film end). Writes to --out (default audio/vo/<lang>/):
@@ -35,8 +38,8 @@ ap.add_argument("--rate", default="+0%")
 ap.add_argument("--lead", type=float, default=0.25)
 ap.add_argument("--gap", type=float, default=0.30)
 ap.add_argument("--tail", type=float, default=0.15, help="silence after the last line")
-ap.add_argument("--beats", default="beats/hero-47s.csv")
-ap.add_argument("--end", type=float, default=47.0)
+ap.add_argument("--beats", default="beats/story-92s.csv")
+ap.add_argument("--end", type=float, default=92.0)
 ap.add_argument("--fps", type=int, default=30)
 ap.add_argument("--out", default="", help="output folder (default audio/vo/<lang>)")
 args = ap.parse_args()
@@ -48,7 +51,8 @@ out_dir = args.out or os.path.join("audio", "vo", args.lang); os.makedirs(os.pat
 
 rows = list(csv.DictReader(open(args.beats, encoding="utf-8")))
 col = f"vo_{args.lang}"
-lines = [(float(r["t_in"]), r[col].strip()) for r in rows if r[col].strip()]
+tcol = f"t_{args.lang}"
+lines = [(float((r.get(tcol) or "").strip() or r["t_in"]), r[col].strip()) for r in rows if (r.get(col) or "").strip()]
 windows = []
 for i, (t_in, text) in enumerate(lines):
     start = max(0.0, t_in - args.lead)
@@ -83,10 +87,27 @@ timeline = np.zeros(int(args.end * SR) + SR, dtype=np.float32)
 all_words, report, overrun = [], [], False
 line_info = []
 
+import re
+PUNCT = re.compile(r"[\s\W_]+", re.UNICODE)  # what the word boundaries leave out: spaces and punctuation
+def caption(text):
+    """The words as a caption shows them: Chinese without its sentence punctuation (subtitle style)."""
+    if args.lang != "zh": return text
+    text = re.sub(r"[，、；：]+", "\u3000", text)
+    return re.sub(r"[。]+", "", text).strip("\u3000 ")
+
 def chunks_of(text, words):
     """The caption pieces of a line ("|"-separated) with the times of their first and last spoken words."""
     if text.startswith("[") and "]" in text: text = text[text.index("]") + 1:].strip()
     parts = [p.strip() for p in text.split("|") if p.strip()]
+    if args.lang == "zh":  # no spaces between words: walk the boundaries' characters until each piece is covered
+        out, k = [], 0
+        for p in parts:
+            need, got, first = len(PUNCT.sub("", p)), 0, k
+            while k < len(words) and got < need:
+                got += len(PUNCT.sub("", words[k]["text"])); k += 1
+            ws = words[first:k] or words[-1:]
+            out.append({"text": caption(p), "startMs": ws[0]["startMs"], "endMs": ws[-1]["endMs"]})
+        return out
     counts = [len(p.split()) for p in parts]
     out, k = [], 0
     for p, n in zip(parts, counts):
@@ -109,7 +130,7 @@ for i, (start, end, text) in enumerate(windows):
         placed.append({"text": wd["text"], "startMs": max(0, round(off + wd["startMs"])), "endMs": round(off + wd["endMs"])})
     all_words.extend(placed)
     if placed:
-        line_info.append({"startMs": round(start * 1000), "endMs": round((start + dur) * 1000), "text": text.split("]", 1)[-1].replace("|", "").replace("  ", " ").strip() if text.startswith("[") else text.replace("|", "").replace("  ", " ").strip(), "chunks": chunks_of(text, placed)})
+        line_info.append({"startMs": round(start * 1000), "endMs": round((start + dur) * 1000), "text": caption(text.split("]", 1)[-1].replace("|", "").replace("  ", " ").strip() if text.startswith("[") else text.replace("|", "").replace("  ", " ").strip()), "chunks": chunks_of(text, placed)})
     report.append(f"| {i:02d} | {start:5.2f}–{end:5.2f} | {end - start:4.2f} | {dur:4.2f} | {slack:+.2f} | {verdict} | {text} |")
 
 peak = np.abs(timeline).max() or 1.0

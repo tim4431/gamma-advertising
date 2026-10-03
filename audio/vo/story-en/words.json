@@ -206,38 +206,38 @@
 },
 {
 "text": "Papers",
-"startMs": 17012,
-"endMs": 17556
+"startMs": 17014,
+"endMs": 17558
 },
 {
 "text": "notes",
-"startMs": 17800,
-"endMs": 18112
+"startMs": 17778,
+"endMs": 18322
 },
 {
 "text": "and",
-"startMs": 18112,
-"endMs": 18181
+"startMs": 18472,
+"endMs": 18646
 },
 {
 "text": "chat",
-"startMs": 18193,
-"endMs": 18459
+"startMs": 18658,
+"endMs": 18912
 },
 {
 "text": "sessions",
-"startMs": 18459,
-"endMs": 19084
+"startMs": 18912,
+"endMs": 19537
 },
 {
 "text": "all",
-"startMs": 19293,
-"endMs": 19489
+"startMs": 19803,
+"endMs": 20000
 },
 {
 "text": "linked",
-"startMs": 19501,
-"endMs": 19848
+"startMs": 20012,
+"endMs": 20336
 },
 {
 "text": "Paste",
@@ -271,48 +271,43 @@
 },
 {
 "text": "Gamma",
-"startMs": 23053,
-"endMs": 23412
+"startMs": 23055,
+"endMs": 23437
 },
 {
 "text": "downloads",
-"startMs": 23527,
-"endMs": 24002
+"startMs": 23541,
+"endMs": 24062
 },
 {
 "text": "the",
-"startMs": 24002,
-"endMs": 24071
+"startMs": 24074,
+"endMs": 24155
 },
 {
 "text": "PDF",
-"startMs": 24071,
-"endMs": 24812
+"startMs": 24155,
+"endMs": 24872
 },
 {
 "text": "and",
-"startMs": 25055,
-"endMs": 25125
+"startMs": 25219,
+"endMs": 25289
 },
 {
-"text": "fills",
-"startMs": 25136,
-"endMs": 25599
-},
-{
-"text": "in",
-"startMs": 25599,
-"endMs": 25634
+"text": "fetches",
+"startMs": 25289,
+"endMs": 25740
 },
 {
 "text": "the",
-"startMs": 25634,
-"endMs": 25692
+"startMs": 25752,
+"endMs": 25821
 },
 {
-"text": "details",
-"startMs": 25692,
-"endMs": 26375
+"text": "metadata",
+"startMs": 25821,
+"endMs": 26388
 },
 {
 "text": "Ask",
@@ -346,203 +341,203 @@
 },
 {
 "text": "The",
-"startMs": 33057,
-"endMs": 33127
+"startMs": 32807,
+"endMs": 32877
 },
 {
 "text": "answer",
-"startMs": 33138,
-"endMs": 33428
+"startMs": 32888,
+"endMs": 33178
 },
 {
 "text": "cites",
-"startMs": 33428,
-"endMs": 33786
+"startMs": 33178,
+"endMs": 33536
 },
 {
 "text": "the",
-"startMs": 33786,
-"endMs": 33856
+"startMs": 33536,
+"endMs": 33606
 },
 {
 "text": "page",
-"startMs": 33868,
-"endMs": 34342
+"startMs": 33618,
+"endMs": 34092
 },
 {
 "text": "Click",
-"startMs": 36259,
-"endMs": 36374
+"startMs": 37059,
+"endMs": 37174
 },
 {
 "text": "a",
-"startMs": 36374,
-"endMs": 36421
+"startMs": 37174,
+"endMs": 37221
 },
 {
 "text": "highlight",
-"startMs": 36421,
-"endMs": 36918
+"startMs": 37221,
+"endMs": 37718
 },
 {
 "text": "and",
-"startMs": 37266,
-"endMs": 37381
+"startMs": 38066,
+"endMs": 38181
 },
 {
 "text": "ask",
-"startMs": 37497,
-"endMs": 37729
+"startMs": 38297,
+"endMs": 38529
 },
 {
 "text": "about",
-"startMs": 37740,
-"endMs": 37949
+"startMs": 38540,
+"endMs": 38749
 },
 {
 "text": "the",
-"startMs": 37949,
-"endMs": 38018
+"startMs": 38749,
+"endMs": 38818
 },
 {
 "text": "papers",
-"startMs": 38030,
-"endMs": 38377
+"startMs": 38830,
+"endMs": 39177
 },
 {
 "text": "it",
-"startMs": 38388,
-"endMs": 38458
+"startMs": 39188,
+"endMs": 39258
 },
 {
 "text": "cites",
-"startMs": 38469,
-"endMs": 39083
+"startMs": 39269,
+"endMs": 39883
 },
 {
 "text": "Gamma",
-"startMs": 40109,
-"endMs": 40387
+"startMs": 41159,
+"endMs": 41437
 },
 {
 "text": "reads",
-"startMs": 40387,
-"endMs": 40665
+"startMs": 41437,
+"endMs": 41715
 },
 {
 "text": "them",
-"startMs": 40665,
-"endMs": 40897
+"startMs": 41715,
+"endMs": 41947
 },
 {
 "text": "and",
-"startMs": 41255,
-"endMs": 41394
+"startMs": 42305,
+"endMs": 42444
 },
 {
 "text": "answers",
-"startMs": 41394,
-"endMs": 41684
+"startMs": 42444,
+"endMs": 42734
 },
 {
 "text": "your",
-"startMs": 41684,
-"endMs": 41765
+"startMs": 42734,
+"endMs": 42815
 },
 {
 "text": "questions",
-"startMs": 41776,
-"endMs": 42413
+"startMs": 42826,
+"endMs": 43463
 },
 {
 "text": "Every",
-"startMs": 44812,
-"endMs": 45020
+"startMs": 45312,
+"endMs": 45520
 },
 {
 "text": "step",
-"startMs": 45032,
-"endMs": 45356
+"startMs": 45532,
+"endMs": 45856
 },
 {
 "text": "is",
-"startMs": 45483,
-"endMs": 45576
+"startMs": 45983,
+"endMs": 46076
 },
 {
 "text": "shown",
-"startMs": 45576,
-"endMs": 46027
+"startMs": 46076,
+"endMs": 46527
 },
 {
 "text": "and",
-"startMs": 46421,
-"endMs": 46479
+"startMs": 46921,
+"endMs": 46979
 },
 {
 "text": "you",
-"startMs": 46479,
-"endMs": 46548
+"startMs": 46979,
+"endMs": 47048
 },
 {
 "text": "never",
-"startMs": 46548,
-"endMs": 46780
+"startMs": 47048,
+"endMs": 47280
 },
 {
 "text": "leave",
-"startMs": 46791,
-"endMs": 46953
+"startMs": 47291,
+"endMs": 47453
 },
 {
 "text": "the",
-"startMs": 46953,
-"endMs": 47011
+"startMs": 47453,
+"endMs": 47511
 },
 {
 "text": "page",
-"startMs": 47011,
-"endMs": 47509
+"startMs": 47511,
+"endMs": 48009
 },
 {
 "text": "In",
-"startMs": 48256,
-"endMs": 48337
+"startMs": 48506,
+"endMs": 48587
 },
 {
 "text": "your",
-"startMs": 48337,
-"endMs": 48430
+"startMs": 48587,
+"endMs": 48680
 },
 {
 "text": "notes",
-"startMs": 48430,
-"endMs": 48962
+"startMs": 48680,
+"endMs": 49212
 },
 {
 "text": "equations",
-"startMs": 49170,
-"endMs": 49726
+"startMs": 49420,
+"endMs": 49976
 },
 {
 "text": "render",
-"startMs": 49726,
-"endMs": 50143
+"startMs": 49976,
+"endMs": 50393
 },
 {
 "text": "as",
-"startMs": 50293,
-"endMs": 50432
+"startMs": 50543,
+"endMs": 50682
 },
 {
 "text": "you",
-"startMs": 50432,
-"endMs": 50513
+"startMs": 50682,
+"endMs": 50763
 },
 {
 "text": "type",
-"startMs": 50513,
-"endMs": 50860
+"startMs": 50763,
+"endMs": 51110
 },
 {
 "text": "also",
@@ -601,282 +596,282 @@
 },
 {
 "text": "and",
-"startMs": 64910,
-"endMs": 64991
+"startMs": 63990,
+"endMs": 64071
 },
 {
 "text": "collaborate",
-"startMs": 64991,
-"endMs": 65674
+"startMs": 64071,
+"endMs": 64754
 },
 {
 "text": "with",
-"startMs": 65686,
-"endMs": 65848
+"startMs": 64766,
+"endMs": 64928
 },
 {
 "text": "others",
-"startMs": 65859,
-"endMs": 66218
+"startMs": 64939,
+"endMs": 65298
 },
 {
 "text": "in",
-"startMs": 66218,
-"endMs": 66322
+"startMs": 65298,
+"endMs": 65402
 },
 {
 "text": "real",
-"startMs": 66334,
-"endMs": 66542
+"startMs": 65414,
+"endMs": 65622
 },
 {
 "text": "time",
-"startMs": 66542,
-"endMs": 66924
+"startMs": 65622,
+"endMs": 66004
 },
 {
 "text": "It",
-"startMs": 70353,
-"endMs": 70446
+"startMs": 69433,
+"endMs": 69526
 },
 {
 "text": "works",
-"startMs": 70446,
-"endMs": 70608
+"startMs": 69526,
+"endMs": 69688
 },
 {
 "text": "with",
-"startMs": 70608,
-"endMs": 70701
+"startMs": 69688,
+"endMs": 69781
 },
 {
 "text": "the",
-"startMs": 70712,
-"endMs": 70816
+"startMs": 69792,
+"endMs": 69896
 },
 {
 "text": "apps",
-"startMs": 70828,
-"endMs": 71117
+"startMs": 69908,
+"endMs": 70197
 },
 {
 "text": "you",
-"startMs": 71117,
-"endMs": 71210
+"startMs": 70197,
+"endMs": 70290
 },
 {
 "text": "already",
-"startMs": 71210,
-"endMs": 71476
+"startMs": 70290,
+"endMs": 70556
 },
 {
 "text": "use",
-"startMs": 71476,
-"endMs": 71974
+"startMs": 70556,
+"endMs": 71054
 },
 {
 "text": "Bring",
-"startMs": 73111,
-"endMs": 73273
+"startMs": 72191,
+"endMs": 72353
 },
 {
 "text": "in",
-"startMs": 73273,
-"endMs": 73331
+"startMs": 72353,
+"endMs": 72411
 },
 {
 "text": "your",
-"startMs": 73343,
-"endMs": 73435
+"startMs": 72423,
+"endMs": 72515
 },
 {
 "text": "whole",
-"startMs": 73435,
-"endMs": 73921
+"startMs": 72515,
+"endMs": 73001
 },
 {
 "text": "Zotero",
-"startMs": 74118,
-"endMs": 74639
+"startMs": 73198,
+"endMs": 73719
 },
 {
 "text": "library",
-"startMs": 74639,
-"endMs": 75264
+"startMs": 73719,
+"endMs": 74344
 },
 {
 "text": "Collections",
-"startMs": 75763,
-"endMs": 76168
+"startMs": 74843,
+"endMs": 75248
 },
 {
 "text": "become",
-"startMs": 76168,
-"endMs": 76504
+"startMs": 75248,
+"endMs": 75584
 },
 {
 "text": "folders",
-"startMs": 76504,
-"endMs": 77256
+"startMs": 75584,
+"endMs": 76336
 },
 {
 "text": "and",
-"startMs": 77591,
-"endMs": 77742
+"startMs": 76671,
+"endMs": 76822
 },
 {
 "text": "tags",
-"startMs": 77742,
-"endMs": 78205
+"startMs": 76822,
+"endMs": 77285
 },
 {
 "text": "become",
-"startMs": 78216,
-"endMs": 78587
+"startMs": 77296,
+"endMs": 77667
 },
 {
 "text": "labels",
-"startMs": 78598,
-"endMs": 79142
+"startMs": 77678,
+"endMs": 78222
 },
 {
 "text": "With",
-"startMs": 79653,
-"endMs": 79768
+"startMs": 78733,
+"endMs": 78848
 },
 {
 "text": "Gamma",
-"startMs": 79768,
-"endMs": 80231
+"startMs": 78848,
+"endMs": 79311
 },
 {
 "text": "AI",
-"startMs": 80648,
-"endMs": 80961
+"startMs": 79728,
+"endMs": 80041
 },
 {
 "text": "agents",
-"startMs": 80961,
-"endMs": 81285
+"startMs": 80041,
+"endMs": 80365
 },
 {
 "text": "can",
-"startMs": 81285,
-"endMs": 81424
+"startMs": 80365,
+"endMs": 80504
 },
 {
 "text": "read",
-"startMs": 81435,
-"endMs": 81586
+"startMs": 80515,
+"endMs": 80666
 },
 {
 "text": "your",
-"startMs": 81586,
-"endMs": 81678
+"startMs": 80666,
+"endMs": 80758
 },
 {
 "text": "library",
-"startMs": 81678,
-"endMs": 82083
+"startMs": 80758,
+"endMs": 81163
 },
 {
 "text": "too",
-"startMs": 82106,
-"endMs": 82419
+"startMs": 81186,
+"endMs": 81499
 },
 {
 "text": "It's",
-"startMs": 85056,
-"endMs": 85172
+"startMs": 84136,
+"endMs": 84252
 },
 {
 "text": "free",
-"startMs": 85172,
-"endMs": 85670
+"startMs": 84252,
+"endMs": 84750
 },
 {
 "text": "and",
-"startMs": 85785,
-"endMs": 85982
+"startMs": 84865,
+"endMs": 85062
 },
 {
 "text": "open",
-"startMs": 85994,
-"endMs": 86295
+"startMs": 85074,
+"endMs": 85375
 },
 {
 "text": "source",
-"startMs": 86306,
-"endMs": 86862
+"startMs": 85386,
+"endMs": 85942
 },
 {
 "text": "and",
-"startMs": 87047,
-"endMs": 87139
+"startMs": 86127,
+"endMs": 86219
 },
 {
 "text": "you",
-"startMs": 87139,
-"endMs": 87209
+"startMs": 86219,
+"endMs": 86289
 },
 {
 "text": "can",
-"startMs": 87209,
-"endMs": 87301
+"startMs": 86289,
+"endMs": 86381
 },
 {
 "text": "host",
-"startMs": 87301,
-"endMs": 87568
+"startMs": 86381,
+"endMs": 86648
 },
 {
 "text": "it",
-"startMs": 87568,
-"endMs": 87602
+"startMs": 86648,
+"endMs": 86682
 },
 {
 "text": "yourself",
-"startMs": 87602,
-"endMs": 88123
+"startMs": 86682,
+"endMs": 87203
 },
 {
 "text": "Read",
-"startMs": 89560,
-"endMs": 89745
+"startMs": 87910,
+"endMs": 88095
 },
 {
 "text": "papers",
-"startMs": 89756,
-"endMs": 90312
+"startMs": 88106,
+"endMs": 88662
 },
 {
 "text": "keep",
-"startMs": 90520,
-"endMs": 90694
+"startMs": 88870,
+"endMs": 89044
 },
 {
 "text": "what",
-"startMs": 90694,
-"endMs": 90775
+"startMs": 89044,
+"endMs": 89125
 },
 {
 "text": "you",
-"startMs": 90786,
-"endMs": 90867
+"startMs": 89136,
+"endMs": 89217
 },
 {
 "text": "learn",
-"startMs": 90867,
-"endMs": 91168
+"startMs": 89217,
+"endMs": 89518
 },
 {
 "text": "Gamma",
-"startMs": 91700,
-"endMs": 92128
+"startMs": 90050,
+"endMs": 90478
 },
 {
 "text": "PDF",
-"startMs": 92313,
-"endMs": 92996
+"startMs": 90663,
+"endMs": 91346
 }
 ]

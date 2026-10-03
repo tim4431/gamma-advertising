@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "studio": "remotion studio",
-    "render:en": "remotion render Hero169-en ../out/hero-169-en.mp4 --codec h264 --crf 17",
+    "render:en": "remotion render Story169-en ../out/story-169-en.mp4 --codec h264 --crf 17",
+    "render:zh": "remotion render Story169-zh ../out/story-169-zh.mp4 --codec h264 --crf 17",
     "still": "remotion still",
     "typecheck": "tsc --noEmit"
   },

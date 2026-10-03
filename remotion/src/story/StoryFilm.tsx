@@ -16,7 +16,7 @@ import { McpScene } from './McpScene';
 import { Connections } from './Connections';
 import { FADE, Seg, XFADE, activeSeg, anchorsOf, camKeys, nextSeg, prevSeg } from './segments';
 import { CLAMP, ease, lerp, pop, ramp, useT } from '../lib/anim';
-import { storyEn } from '../strings/story-en';
+import { StoryText } from '../strings/story-en';
 import '../fonts';
 
 export type FilmSpec = {
@@ -36,23 +36,18 @@ export type FilmSpec = {
   scenes?: Record<string, React.FC<{ seg: Seg }>>;
   /** the narration: its track and its lines (tools/tts.py lines.json); the captions then follow the voice */
   vo?: Vo;
+  /** the words drawn on screen, in the film's language */
+  text: StoryText;
 };
 
 export type VoChunk = { text: string; startMs: number; endMs: number };
-export type Vo = { src: string; lines: { startMs: number; endMs: number; text: string; chunks: VoChunk[] }[] };
+export type Vo = { src: string; lines: { startMs: number; endMs: number; text: string; chunks: VoChunk[] }[]; gain?: number };
 
-const DUCK = 0.42; // the music under the voice, about -7.5 dB (the voice sits ~9 dB above it)
-/** 1 while the voice speaks (pauses under 1.6 s bridged, so the music does not pump between sentences), 0 elsewhere,
- *  with 0.25 s ramps. */
-const speaking = (vo: Vo, t: number) => {
-  const spans: [number, number][] = [];
-  for (const l of vo.lines) {
-    const a = l.startMs / 1000 - 0.12, b = l.endMs / 1000 + 0.2;
-    const last = spans[spans.length - 1];
-    if (last && a - last[1] < 1.6) last[1] = b; else spans.push([a, b]);
-  }
-  return spans.reduce((m, [a, b]) => Math.max(m, Math.min(ramp(t, a - 0.25, a, 0, 1), ramp(t, b, b + 0.35, 1, 0))), 0);
-};
+// The music holds one level the whole film, under the voice as between its lines (no ducking). With a voice it is the bed
+// (tools/music-bed.py: the track with a static dip where speech lives), a little lower, so the words read over the
+// chorus too; full in the music-only cut.
+const MUSIC = 0.9;
+const MUSIC_UNDER_VO = 0.42;
 
 /** Captions from the narration: each chunk from its first word until the next chunk (or a moment after its last word);
  *  none on the end card, which says it itself. */
@@ -72,15 +67,23 @@ export const voCues = (vo: Vo, until: number): Cue[] => {
 
 const Music: React.FC<{ fadeFrom: number; end: number; vo?: Vo }> = ({ fadeFrom, end, vo }) => {
   const { fps } = useVideoConfig();
+  const level = vo ? MUSIC_UNDER_VO : MUSIC;
+  const track = vo ? 'audio/music/track-bed.wav' : 'audio/music/track.mp3';
   return (
     <>
-      <Audio src={staticFile('audio/music/track.mp3')} endAt={Math.round(end * fps)} volume={(fr) => {
-        const duck = vo ? 1 - (1 - DUCK) * speaking(vo, fr / fps) : 1;
-        return 0.9 * duck * interpolate(fr, [fadeFrom * fps, end * fps], [1, 0], { ...CLAMP, easing: ease.in });
-      }} />
-      {vo && <Audio src={staticFile(vo.src)} volume={1.2} />}
+      {/* silent by the last frame: the fade ends on the film's end */}
+      <Audio src={staticFile(track)} endAt={Math.round(end * fps)} volume={(fr) => level * interpolate(fr, [fadeFrom * fps, end * fps - 1], [1, 0], { ...CLAMP, easing: ease.inOut })} />
+      {vo && <Audio src={staticFile(vo.src)} volume={vo.gain ?? 1.2} />}
     </>
   );
+};
+
+/** The picture fades out with the music: the end card dissolves into the paper ground on the last frames. */
+const FadeOut: React.FC<{ end: number }> = ({ end }) => {
+  const t = useT();
+  const k = ramp(t, end - 0.7, end - 1 / 30, 0, 1, ease.inOut);
+  if (k <= 0) return null;
+  return <AbsoluteFill style={{ background: C.paper, opacity: k, pointerEvents: 'none' }} />;
 };
 
 const CardShot: React.FC<{ s: Seg; ripples?: boolean }> = ({ s, ripples = true }) => {
@@ -171,10 +174,10 @@ const Scenes: React.FC<{ segs: Seg[]; scenes: Record<string, React.FC<{ seg: Seg
   return Scene ? <Scene seg={s} /> : null;
 };
 
-export const DEFAULT_SCENES: Record<string, React.FC<{ seg: Seg }>> = {
-  mcp: ({ seg }) => <McpScene from={seg.at} to={seg.end} text={storyEn.mcpScene} />,
-  connections: ({ seg }) => <Connections from={seg.at} to={seg.end} labels={storyEn.apps} formats={storyEn.formats} />,
-};
+export const defaultScenes = (T: StoryText): Record<string, React.FC<{ seg: Seg }>> => ({
+  mcp: ({ seg }) => <McpScene from={seg.at} to={seg.end} text={T.mcpScene} />,
+  connections: ({ seg }) => <Connections from={seg.at} to={seg.end} labels={T.apps} formats={T.formats} />,
+});
 
 /** A very short flash at each scene change: a warm white veil, 0.05 s in, 0.22 s out. */
 const Flash: React.FC<{ at: number[] }> = ({ at }) => {
@@ -186,27 +189,29 @@ const Flash: React.FC<{ at: number[] }> = ({ at }) => {
 
 /** The story film: abstract problems, the bridge, real footage segments, promises, end card. */
 export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
-  const T = storyEn;
+  const T = spec.text;
   const keys = React.useMemo(() => camKeys(spec.segs), [spec.segs]);
   const firstCard = spec.segs.find((s) => s.kind === 'card')?.at ?? spec.bridge.fade;
   // a shot whose action fills the lower frame moves its caption to the top
   // always at the bottom, where readers look; with a voice, the captions are what it says
+  const scenes = React.useMemo(() => ({ ...defaultScenes(T), ...(spec.scenes ?? {}) }), [T, spec.scenes]);
   const cues = React.useMemo(() => (spec.vo ? voCues(spec.vo, spec.fold) : spec.cues).map((c) => ({ ...c, top: false })), [spec.cues, spec.vo, spec.fold]);
   return (
     <AbsoluteFill style={{ backgroundColor: C.paper }}>
       <Ground dimFrom={spec.fold + 0.3} />
-      <LostAnswer T={spec.intro} />
+      <LostAnswer T={spec.intro} text={T.intro} />
       <Camera keys={keys}>
         <RealCard segs={spec.segs} firstAt={firstCard} />
       </Camera>
-      <Bridge T={spec.bridge} labels={T.columns} />
+      <Bridge T={spec.bridge} text={T.bridge} />
       <DeviceFlash segs={spec.segs} />
       <FullFrame segs={spec.segs} />
-      <Scenes segs={spec.segs} scenes={{ ...DEFAULT_SCENES, ...(spec.scenes ?? {}) }} />
+      <Scenes segs={spec.segs} scenes={scenes} />
       <Free pills={spec.pills} gather={spec.gather} fold={spec.fold} />
       <EndCard fold={spec.fold} line={spec.line} tagline={T.tagline} available={T.availableOn} platforms={T.platforms} url={T.url} repo={T.repo} music={T.music} />
       <Flash at={[spec.bridge.snap, ...spec.segs.slice(1).map((x) => x.at), spec.fold]} />
-      <Captions cues={cues} size={56} bottom={44} />
+      <Captions cues={cues} size={56} bottom={44} spacing={T.captionSpacing} />
+      <FadeOut end={spec.end} />
       <Music fadeFrom={spec.fadeFrom} end={spec.end} vo={spec.vo} />
     </AbsoluteFill>
   );

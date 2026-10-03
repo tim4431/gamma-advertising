@@ -37,7 +37,7 @@
  },
  {
   "startMs": 6900,
-  "endMs": 8361,
+  "endMs": 8386,
   "text": "Paste the answer into your notes.",
   "chunks": [
    {
@@ -97,19 +97,19 @@
  },
  {
   "startMs": 17050,
-  "endMs": 19869,
-  "text": "Papers, notes and chat sessions, all linked.",
+  "endMs": 20361,
+  "text": "Papers, notes, and chat sessions, all linked.",
   "chunks": [
    {
-    "text": "Papers, notes and chat sessions, all linked.",
-    "startMs": 17012,
-    "endMs": 19848
+    "text": "Papers, notes, and chat sessions, all linked.",
+    "startMs": 17014,
+    "endMs": 20336
    }
   ]
  },
  {
   "startMs": 21400,
-  "endMs": 22631,
+  "endMs": 22632,
   "text": "Paste a link to a paper.",
   "chunks": [
    {
@@ -121,13 +121,13 @@
  },
  {
   "startMs": 23100,
-  "endMs": 26397,
-  "text": "Gamma downloads the PDF, and fills in the details.",
+  "endMs": 26433,
+  "text": "Gamma downloads the PDF, and fetches the metadata.",
   "chunks": [
    {
-    "text": "Gamma downloads the PDF, and fills in the details.",
-    "startMs": 23053,
-    "endMs": 26375
+    "text": "Gamma downloads the PDF, and fetches the metadata.",
+    "startMs": 23055,
+    "endMs": 26388
    }
   ]
  },
@@ -144,62 +144,62 @@
   ]
  },
  {
-  "startMs": 33100,
-  "endMs": 34390,
+  "startMs": 32850,
+  "endMs": 34140,
   "text": "The answer cites the page.",
   "chunks": [
    {
     "text": "The answer cites the page.",
-    "startMs": 33057,
-    "endMs": 34342
+    "startMs": 32807,
+    "endMs": 34092
    }
   ]
  },
  {
-  "startMs": 36300,
-  "endMs": 39099,
+  "startMs": 37100,
+  "endMs": 39899,
   "text": "Click a highlight, and ask about the papers it cites.",
   "chunks": [
    {
     "text": "Click a highlight, and ask about the papers it cites.",
-    "startMs": 36259,
-    "endMs": 39083
+    "startMs": 37059,
+    "endMs": 39883
    }
   ]
  },
  {
-  "startMs": 40150,
-  "endMs": 42436,
+  "startMs": 41200,
+  "endMs": 43486,
   "text": "Gamma reads them, and answers your questions.",
   "chunks": [
    {
     "text": "Gamma reads them, and answers your questions.",
-    "startMs": 40109,
-    "endMs": 42413
+    "startMs": 41159,
+    "endMs": 43463
    }
   ]
  },
  {
-  "startMs": 44850,
-  "endMs": 47533,
+  "startMs": 45350,
+  "endMs": 48033,
   "text": "Every step is shown, and you never leave the page.",
   "chunks": [
    {
     "text": "Every step is shown, and you never leave the page.",
-    "startMs": 44812,
-    "endMs": 47509
+    "startMs": 45312,
+    "endMs": 48009
    }
   ]
  },
  {
-  "startMs": 48300,
-  "endMs": 50891,
+  "startMs": 48550,
+  "endMs": 51141,
   "text": "In your notes, equations render as you type,",
   "chunks": [
    {
     "text": "In your notes, equations render as you type,",
-    "startMs": 48256,
-    "endMs": 50860
+    "startMs": 48506,
+    "endMs": 51110
    }
   ]
  },
@@ -228,98 +228,98 @@
   ]
  },
  {
-  "startMs": 64950,
-  "endMs": 66958,
+  "startMs": 64030,
+  "endMs": 66038,
   "text": "and collaborate with others in real time.",
   "chunks": [
    {
     "text": "and collaborate with others in real time.",
-    "startMs": 64910,
-    "endMs": 66924
+    "startMs": 63990,
+    "endMs": 66004
    }
   ]
  },
  {
-  "startMs": 70400,
-  "endMs": 72011,
+  "startMs": 69480,
+  "endMs": 71091,
   "text": "It works with the apps you already use.",
   "chunks": [
    {
     "text": "It works with the apps you already use.",
-    "startMs": 70353,
-    "endMs": 71974
+    "startMs": 69433,
+    "endMs": 71054
    }
   ]
  },
  {
-  "startMs": 73150,
-  "endMs": 75298,
+  "startMs": 72230,
+  "endMs": 74378,
   "text": "Bring in your whole Zotero library.",
   "chunks": [
    {
     "text": "Bring in your whole Zotero library.",
-    "startMs": 73111,
-    "endMs": 75264
+    "startMs": 72191,
+    "endMs": 74344
    }
   ]
  },
  {
-  "startMs": 75800,
-  "endMs": 79166,
+  "startMs": 74880,
+  "endMs": 78246,
   "text": "Collections become folders, and tags become labels.",
   "chunks": [
    {
     "text": "Collections become folders, and tags become labels.",
-    "startMs": 75763,
-    "endMs": 79142
+    "startMs": 74843,
+    "endMs": 78222
    }
   ]
  },
  {
-  "startMs": 79700,
-  "endMs": 82455,
+  "startMs": 78780,
+  "endMs": 81535,
   "text": "With Gamma, AI agents can read your library, too.",
   "chunks": [
    {
     "text": "With Gamma, AI agents can read your library, too.",
-    "startMs": 79653,
-    "endMs": 82419
+    "startMs": 78733,
+    "endMs": 81499
    }
   ]
  },
  {
-  "startMs": 85100,
-  "endMs": 88135,
+  "startMs": 84180,
+  "endMs": 87215,
   "text": "It's free and open source, and you can host it yourself.",
   "chunks": [
    {
     "text": "It's free and open source, and you can host it yourself.",
-    "startMs": 85056,
-    "endMs": 88123
+    "startMs": 84136,
+    "endMs": 87203
    }
   ]
  },
  {
-  "startMs": 89600,
-  "endMs": 91216,
+  "startMs": 87950,
+  "endMs": 89565,
   "text": "Read papers, keep what you learn.",
   "chunks": [
    {
     "text": "Read papers, keep what you learn.",
-    "startMs": 89560,
-    "endMs": 91168
+    "startMs": 87910,
+    "endMs": 89518
    }
   ]
  },
  {
-  "startMs": 91750,
-  "endMs": 93044,
+  "startMs": 90100,
+  "endMs": 91394,
   "text": "Gamma PDF.",
   "chunks": [
    {
     "text": "Gamma PDF.",
-    "startMs": 91700,
-    "endMs": 92996
+    "startMs": 90050,
+    "endMs": 91346
    }
   ]
  }

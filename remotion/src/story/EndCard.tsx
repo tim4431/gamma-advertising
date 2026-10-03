@@ -2,7 +2,7 @@ import React from 'react';
 import { useVideoConfig } from 'remotion';
 import { C, FONT } from '../brand';
 import { ease, pop, ramp, useT } from '../lib/anim';
-import { Mark } from '../scenes/Lockup';
+import { Mark } from './Mark';
 import { BrandMark, PlatformMark } from './Brands';
 
 const WORD_W = 772; // measured: padding + "Gamma PDF" at 128 px; the row stays centred as the wordmark opens

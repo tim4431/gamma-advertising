@@ -2,7 +2,7 @@ import React from 'react';
 import { useVideoConfig } from 'remotion';
 import { C, FONT } from '../brand';
 import { ease, pop, ramp, useT } from '../lib/anim';
-import { Mark } from '../scenes/Lockup';
+import { Mark } from './Mark';
 import { BrandMark } from './Brands';
 import { rnd } from './kf';
 
@@ -15,6 +15,8 @@ export type McpText = {
   status: { search: string; papers: string; notes: string; done: string };
   calls: { search: string; papers: string; notes: string };
   answer: string; papers: { title: string; where: string }[]; chats: string[];
+  /** the sidebar's and Gamma's own labels */
+  newChat: string; searchChats: string; chatsLabel: string; readOnly: string;
 };
 
 const INK = '#0d0d0d', GREY = '#8f8f8f', LINE = '#e5e5e5', SIDE = '#f9f9f9';
@@ -87,12 +89,12 @@ export const McpScene: React.FC<{ from: number; to: number; text: McpText }> = (
         <div style={{ width: SIDE_W, flex: 'none', background: SIDE, borderRight: `1px solid ${LINE}`, padding: '16px 14px', boxSizing: 'border-box' }}>
           <div style={{ display: 'flex', gap: 8, marginBottom: 26 }}>{['#ff5f57', '#febc2e', '#28c840'].map((c) => <div key={c} style={{ width: 12, height: 12, borderRadius: 6, background: c }} />)}</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '9px 10px', borderRadius: 10, fontSize: 18, fontWeight: 500, color: INK }}>
-            <svg width={20} height={20} viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke={INK} strokeWidth={1.8} strokeLinejoin="round" /></svg>New chat
+            <svg width={20} height={20} viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke={INK} strokeWidth={1.8} strokeLinejoin="round" /></svg>{text.newChat}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '9px 10px', borderRadius: 10, fontSize: 18, fontWeight: 500, color: INK, marginBottom: 22 }}>
-            <svg width={20} height={20} viewBox="0 0 24 24"><circle cx={10.5} cy={10.5} r={6.5} fill="none" stroke={INK} strokeWidth={1.8} /><path d="M15.5 15.5L20 20" stroke={INK} strokeWidth={1.8} strokeLinecap="round" /></svg>Search chats
+            <svg width={20} height={20} viewBox="0 0 24 24"><circle cx={10.5} cy={10.5} r={6.5} fill="none" stroke={INK} strokeWidth={1.8} /><path d="M15.5 15.5L20 20" stroke={INK} strokeWidth={1.8} strokeLinecap="round" /></svg>{text.searchChats}
           </div>
-          <div style={{ fontSize: 15, color: GREY, padding: '0 10px 8px' }}>Chats</div>
+          <div style={{ fontSize: 15, color: GREY, padding: '0 10px 8px' }}>{text.chatsLabel}</div>
           {text.chats.map((c, i) => (
             <div key={c} style={{ padding: '8px 10px', borderRadius: 10, fontSize: 17, color: INK, background: i === 0 && sent ? '#ececec' : 'transparent', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{i === 0 && !sent ? '' : c}</div>
           ))}
@@ -166,7 +168,7 @@ export const McpScene: React.FC<{ from: number; to: number; text: McpText }> = (
           <Mark size={44} draw={1} />
           <div>
             <div style={{ fontSize: 24, fontWeight: 700, color: C.ink, letterSpacing: -0.3 }}>Gamma</div>
-            <div style={{ fontSize: 16, fontWeight: 600, color: C.muted }}>MCP · read-only</div>
+            <div style={{ fontSize: 16, fontWeight: 600, color: C.muted }}>{text.readOnly}</div>
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 56, padding: '0 24px', fontSize: 22, fontWeight: 600, color: C.ink, opacity: phase >= 0 ? 1 : 0 }}>

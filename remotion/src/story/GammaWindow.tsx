@@ -1,6 +1,6 @@
 import React from 'react';
 import { C, FONT } from '../brand';
-import { Mark } from '../scenes/Lockup';
+import { Mark } from './Mark';
 
 export const INNER = { w: 1440, h: 786 }; // content area the acts are drawn in; the frame scales it
 export const FULL = { x: 960, y: 548, w: 1440, h: 820 };
