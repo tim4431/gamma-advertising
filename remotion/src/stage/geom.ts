@@ -29,14 +29,19 @@ export const focus = (b: Box, fill = 0.72, zmax = 1.85, zmin = 1, dx = 0, dy = 0
 
 export const HOME: Cam = { x: W / 2, y: H / 2, z: 1 };
 
-/** Keep a camera from showing outside the card when zoomed in: at most 40 / 30 screen px of ground beside it, at any zoom. */
+/** Keep a camera from showing outside the card when zoomed in: at most 40 / 30 screen px of ground beside it, at any zoom
+ *  (below it up to 160 px: the captions' band, so a framing can lift the card's bottom edge above them). */
 export const contain = (c: Cam): Cam => {
-  const hw = W / 2 / c.z, hh = H / 2 / c.z, mx = 40 / c.z, my = 30 / c.z;
+  const hw = W / 2 / c.z, hh = H / 2 / c.z, mx = 40 / c.z, my = 30 / c.z, below = 160 / c.z;
   const minX = CARD.x - mx + hw, maxX = CARD.x + CARD.w + mx - hw;
-  const minY = CARD.y - my + hh, maxY = CARD.y + CARD.h + my - hh;
+  const minY = CARD.y - my + hh, maxY = CARD.y + CARD.h + below - hh;
   return {
     z: c.z,
     x: minX > maxX ? W / 2 : Math.min(maxX, Math.max(minX, c.x)),
     y: minY > maxY ? H / 2 : Math.min(maxY, Math.max(minY, c.y)),
   };
 };
+
+/** Lower a camera (raise the picture) until capture row `bottom` (CSS px) sits at or above screen row `screenY`: the
+ *  bottom captions start near y 930, and what is typed or read must stay clear of them. */
+export const clearCaption = (c: Cam, bottom: number, screenY = 920): Cam => ({ ...c, y: Math.max(c.y, CARD.y + bottom * K - (screenY - H / 2) / c.z) });

@@ -6,6 +6,7 @@ import { KF, css, kf, rnd } from './kf';
 import { S } from './times';
 import { storyEn } from '../strings/story-en';
 import { AppName, AppTile } from './Brands';
+import { TornPdf } from './Tear';
 
 // Today's tools as generic look-alikes (not Gamma's look and not the vendors' logos):
 // a reference manager (red), an AI chat app (dark sidebar of chats), a vault-style notes app
@@ -18,7 +19,7 @@ const NOTE_W = 600, NOTE_H = 300;
 const DRAGS = [S.CHUNK1, S.CHUNK2, S.CHUNK3];
 const OLD_CHATS = 3; // sessions that already exist before the first drag
 // where the four windows sit: before problem 3, and after the two notes apps arrive
-// (two rows with a clear gap between them for the broken links and their marks)
+// (two rows with a clear gap between them, where the torn paper sits before its pieces fly)
 const POS = {
   // the captions sit at the bottom (y > 930): the windows and the dock stay above them
   ref: [{ x: 470, y: 420, s: 1 }, { x: 520, y: 270, s: 0.6 }],
@@ -26,6 +27,8 @@ const POS = {
   vault: { x: 560, y: 690, s: 0.82 },
   docs: { x: 1360, y: 690, s: 0.82 },
 };
+// where the torn paper's four pieces land: inside each app's main pane (ref, chat, vault, docs)
+const TORN_TO = [{ x: 610, y: 300, r: -9 }, { x: 1450, y: 285, r: 8 }, { x: 650, y: 700, r: 6 }, { x: 1440, y: 700, r: -7 }];
 // the pile: a fanned stack (offsets from PILE) so every app's title bar still peeks out
 const STACK = {
   ref: { x: -90, y: -75, r: 6 },
@@ -61,13 +64,6 @@ const Frame: React.FC<{ w: number; h: number; dark?: boolean; children: React.Re
   <div style={{ position: 'absolute', left: -w / 2, top: -h / 2, width: w, height: h, background: dark ? '#1e1e1e' : '#fff', borderRadius: 12, overflow: 'hidden', boxShadow: `0 22px 50px rgba(0,0,0,${dark ? 0.3 : 0.18}), 0 0 0 1px ${dark ? '#3a3a3a' : '#d0d0d0'}` }}>{children}</div>
 );
 
-const Broken: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (s > 0 ? (
-  <g transform={`translate(${x} ${y}) scale(${0.5 + 0.5 * s})`} opacity={Math.min(1, s * 1.5)}>
-    <circle r={28} fill="#f6f4ef" stroke="#dc2626" strokeWidth={4} />
-    <path d="M -10 -10 L 10 10 M 10 -10 L -10 10" stroke="#dc2626" strokeWidth={5} strokeLinecap="round" />
-  </g>
-) : null);
-
 /** Act 1: each paper goes into a different chat; which chat was it? the notes live in other apps; it piles up. */
 export const Problems: React.FC = () => {
   const t = useT();
@@ -77,12 +73,12 @@ export const Problems: React.FC = () => {
   const shake = t > S.CRASH + 0.25 && t < S.CRASH + 0.75 ? Math.sin((t - S.CRASH) * 90) * 9 * (1 - (t - S.CRASH - 0.25) / 0.5) : 0;
   const squeeze = ramp(t, S.SNAP - 0.9, S.SNAP, 1, 0.86, ease.in);
   const back = { t: S.RESET - 0.05 }; // the two first apps step back for the notes apps
-  const step = (p: { x: number; y: number; s: number }): KF => ({ t: S.RESET + 0.45, ...p, e: ease.soft });
+  const step = (p: { x: number; y: number; s: number }): KF => ({ t: S.RESET + 0.32, ...p, e: ease.soft });
 
   const ref = kf(toPile([{ t: 0.05, x: POS.ref[0].x - 60, y: POS.ref[0].y + 40, s: 0.9, o: 0 }, { t: 0.55, ...POS.ref[0], o: 1, pop: true, stiff: 120, damp: 15 }, back, step(POS.ref[1])], STACK.ref), t, fps);
   const chat = kf(toPile([{ t: 0.3, x: POS.chat[0].x + 80, y: POS.chat[0].y + 40, s: 0.9, o: 0 }, { t: 0.85, ...POS.chat[0], o: 1, pop: true, stiff: 120, damp: 15 }, back, step(POS.chat[1])], STACK.chat), t, fps);
-  const vault = kf(toPile([{ t: S.RESET + 0.1, x: POS.vault.x, y: 1300, r: -4, s: POS.vault.s, o: 0 }, { t: S.RESET + 0.13, o: 1 }, { t: S.RESET + 0.7, ...POS.vault, r: -2, pop: true, stiff: 110, damp: 15 }], STACK.vault), t, fps);
-  const docs = kf(toPile([{ t: S.RESET + 0.3, x: POS.docs.x, y: 1300, r: 3, s: POS.docs.s, o: 0 }, { t: S.RESET + 0.33, o: 1 }, { t: S.RESET + 0.9, ...POS.docs, r: 2, pop: true, stiff: 110, damp: 15 }], STACK.docs), t, fps);
+  const vault = kf(toPile([{ t: S.RESET + 0.05, x: POS.vault.x, y: 1300, r: -4, s: POS.vault.s, o: 0 }, { t: S.RESET + 0.08, o: 1 }, { t: S.RESET + 0.48, ...POS.vault, r: -2, pop: true, stiff: 170, damp: 18 }], STACK.vault), t, fps);
+  const docs = kf(toPile([{ t: S.RESET + 0.15, x: POS.docs.x, y: 1300, r: 3, s: POS.docs.s, o: 0 }, { t: S.RESET + 0.18, o: 1 }, { t: S.RESET + 0.58, ...POS.docs, r: 2, pop: true, stiff: 170, damp: 18 }], STACK.docs), t, fps);
   const dock = ramp(t, 0, 0.4, 0, 1, ease.out) * ramp(t, S.RESET - 0.2, S.RESET + 0.2, 1, 0, ease.in);
 
   const sessions = DRAGS.filter((d) => t >= d + 0.45).length;
@@ -92,27 +88,8 @@ export const Problems: React.FC = () => {
   const current = sessions > 0 ? DRAGS[sessions - 1] : -1;
   const search = ramp(t, S.STAMP - 0.35, S.STAMP, 0, 1, ease.out);
   const qmarks = pop(t, S.STAMP + 0.25, fps, 200, 13);
-  const link = ramp(t, S.RESET + 0.95, S.RESET + 1.3, 0, 1, ease.out) * ramp(t, S.CRASH - 0.2, S.CRASH, 1, 0);
-  const snap = pop(t, S.RESET + 1.35, fps, 220, 13);
-
-  // broken links, chat -> each notes app, drawn behind the windows (the marks sit in the gap between the rows);
-  // the ends tuck a few px under the frames so they meet the edges even with the windows' tilt
-  type Pt = { x: number; y: number };
-  const chatBottom = { x: chat.x - 80 * chat.s, y: chat.y + (CHAT.h / 2) * chat.s - 6 };
-  const vTop = { x: vault.x + 120 * vault.s, y: vault.y - (NOTE_H / 2) * vault.s + 8 }, dTop = { x: docs.x - 40 * docs.s, y: docs.y - (NOTE_H / 2) * docs.s + 8 };
-  const mid = (a: Pt, b: Pt) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-  const toward = (a: Pt, b: Pt, u: number) => ({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u });
-
   return (
     <div style={{ position: 'absolute', inset: 0, fontFamily: FONT, transform: `translate(${shake}px, ${shake * 0.6}px) scale(${squeeze})`, transformOrigin: `${PILE.x}px ${PILE.y}px` }}>
-      {link > 0 && (
-        <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
-          {[vTop, dTop].map((p, i) => {
-            const e = toward(chatBottom, p, link); // drawn out of the chat toward each app
-            return <path key={i} d={`M ${chatBottom.x} ${chatBottom.y} L ${e.x} ${e.y}`} fill="none" stroke="#e8a020" strokeWidth={4} strokeLinecap="round" strokeDasharray="10 12" opacity={Math.min(1, link * 2)} />;
-          })}
-        </svg>
-      )}
       {ref.o > 0.01 && (
         <div style={{ position: 'absolute', left: 0, top: 0, ...css(ref) }}>
           <Frame w={REF.w} h={REF.h}>
@@ -226,12 +203,8 @@ export const Problems: React.FC = () => {
           </Frame>
         </div>
       )}
-      {link > 0 && (
-        <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' }}>
-          <Broken {...mid(chatBottom, vTop)} s={snap} />
-          <Broken {...mid(chatBottom, dTop)} s={pop(t, S.RESET + 1.5, fps, 220, 13)} />
-        </svg>
-      )}
+      {/* one paper, torn in four: a piece lands in each app */}
+      <TornPdf at={[960, 470]} from={S.RESET + 0.08} tear={S.RESET + 0.62} gone={S.CRASH - 0.15} to={TORN_TO} />
       {DRAGS.map((at, k) => {
         const row = [1, 4, 7][k];
         const R0 = POS.ref[0], C0 = POS.chat[0];

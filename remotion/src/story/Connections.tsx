@@ -19,8 +19,8 @@ export const Connections: React.FC<{ from: number; to: number; labels: ConnLabel
   const t = useT();
   const { fps } = useVideoConfig();
   if (t < from - 0.05 || t > to + 0.05) return null;
-  const out = ramp(t, to - 0.25, to, 0, 1, ease.in);
-  const hub = pop(t, from, fps, 150, 16);
+  const out = ramp(t, to - 0.2, to, 0, 1, ease.in);
+  const hub = pop(t, from, fps, 230, 19);
   // port: where a thread meets the hub's edge (dy from its centre), so two threads on one side don't share an end
   const nodes: Node[] = [
     { app: 'zotero', label: labels.zotero, x: 430, y: 290, both: true, port: -44 },
@@ -32,12 +32,12 @@ export const Connections: React.FC<{ from: number; to: number; labels: ConnLabel
     <div style={{ position: 'absolute', inset: 0, fontFamily: FONT, opacity: 1 - out }}>
       <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
         {nodes.map((n, i) => {
-          const draw = ramp(t, from + 0.3 + i * 0.12, from + 0.8 + i * 0.12, 0, 1, ease.out);
+          const draw = ramp(t, from + 0.12 + i * 0.05, from + 0.42 + i * 0.05, 0, 1, ease.out); // fast, then it all holds
           const dir = n.x < HUB.x ? -1 : 1;
           const a = { x: HUB.x + dir * (HUB_R + GAP), y: HUB.y + n.port }, b = { x: n.x - dir * (TILE_R + GAP), y: n.y };
           const d = `M ${a.x} ${a.y} C ${(a.x + b.x) / 2} ${a.y}, ${(a.x + b.x) / 2} ${b.y}, ${b.x} ${b.y}`;
           // dots travelling along the thread: both ways for two-way formats, inwards only for Notion; kept off the arrow heads
-          const phase = ((t - from) * 0.9 + i * 0.3) % 1;
+          const phase = ((t - from) * 1.1 + i * 0.3) % 1;
           const dots = (n.both ? [phase, 1 - ((phase + 0.5) % 1)] : [1 - phase]).map((p) => 0.08 + 0.84 * p);
           return (
             <g key={n.label} opacity={draw}>
@@ -53,7 +53,7 @@ export const Connections: React.FC<{ from: number; to: number; labels: ConnLabel
         })}
       </svg>
       {nodes.map((n, i) => {
-        const s = pop(t, from + 0.08 + i * 0.12, fps, 170, 15);
+        const s = pop(t, from + 0.04 + i * 0.05, fps, 240, 19);
         return (
           <div key={n.label} style={{ position: 'absolute', left: n.x - 140, top: n.y - TILE_R, width: 280, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, transformOrigin: `140px ${TILE_R}px`, transform: `scale(${0.7 + 0.3 * s})`, opacity: Math.min(1, s * 1.5) }}>
             <div style={{ width: 2 * TILE_R, height: 2 * TILE_R, borderRadius: 30, boxShadow: SHADOW, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><AppTile app={n.app} size={2 * TILE_R} /></div>
@@ -66,7 +66,7 @@ export const Connections: React.FC<{ from: number; to: number; labels: ConnLabel
       </div>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 742, display: 'flex', justifyContent: 'center', gap: 16 }}>
         {formats.map((f, i) => {
-          const s = pop(t, from + 0.85 + i * 0.08, fps, 180, 15);
+          const s = pop(t, from + 0.3 + i * 0.04, fps, 240, 19);
           return (
             <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12, height: 62, padding: '0 24px 0 16px', borderRadius: 31, background: C.white, boxShadow: `0 8px 20px rgba(30,30,28,0.10), 0 0 0 1px ${C.edge}`, fontSize: 28, fontWeight: 600, color: C.ink, transform: `translateY(${(1 - s) * 16}px)`, opacity: Math.min(1, s * 1.5), whiteSpace: 'nowrap' }}>
               <FormatIcon kind={f.kind} size={34} />

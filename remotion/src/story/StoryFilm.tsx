@@ -95,7 +95,7 @@ const DeviceFlash: React.FC<{ segs: Seg[] }> = ({ segs }) => {
   const r = ipad ? { w: 1180, h: 1180 * (fh / fw), bezel: 22, radius: 44 } : { w: 880 * (fw / fh), h: 880, bezel: 16, radius: 56 };
   // coming straight from the desktop card, the frame grows out of it (the page "moves to the iPad")
   const fromCard = prevSeg(segs, s)?.kind === 'card';
-  const m = fromCard ? Easing.inOut(Easing.cubic)(Math.min(1, (t - s.at) / 0.5)) : 1;
+  const m = fromCard ? Easing.inOut(Easing.cubic)(Math.min(1, (t - s.at) / 0.4)) : 1;
   const box = { x: lerp(CARD.x, 960 - r.w / 2, m), y: lerp(CARD.y, 500 - r.h / 2, m), w: lerp(CARD.w, r.w, m), h: lerp(CARD.h, r.h, m) };
   const out = tail ? ramp(t, s.end, s.end + FADE, 0, 1, ease.in) : 0;
   return (
@@ -128,7 +128,7 @@ const Scenes: React.FC<{ segs: Seg[]; scenes: Record<string, React.FC<{ seg: Seg
 };
 
 export const DEFAULT_SCENES: Record<string, React.FC<{ seg: Seg }>> = {
-  mcp: ({ seg }) => <McpScene from={seg.at} to={seg.end} tag={storyEn.ui.mcpTag} />,
+  mcp: ({ seg }) => <McpScene from={seg.at} to={seg.end} text={storyEn.mcpScene} />,
   connections: ({ seg }) => <Connections from={seg.at} to={seg.end} labels={storyEn.apps} formats={storyEn.formats} />,
 };
 

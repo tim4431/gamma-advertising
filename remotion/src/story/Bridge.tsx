@@ -42,23 +42,24 @@ export const Bridge: React.FC<{ T: BridgeTimes; labels: [string, string, string]
   const t = useT();
   const { fps } = useVideoConfig();
   if (t < T.snap - 0.05 || t > T.fade + 0.35) return null;
-  const inn = pop(t, T.snap - 0.05, fps, 150, 15);
+  const inn = pop(t, T.snap - 0.05, fps, 240, 20); // lands fast, then holds so the name can be read
   const grow = ramp(t, T.grow, T.fade, 0, 1, ease.soft); // into the real app's card
-  const fade = ramp(t, T.fade, T.fade + 0.3, 1, 0, ease.out);
+  const fade = ramp(t, T.fade, T.fade + 0.2, 1, 0, ease.out);
   const k = 0.25 + 0.75 * inn;
   const r = {
     x: lerp(BASE.x, CARD.x + CARD.w / 2, grow), y: lerp(BASE.y, CARD.y + CARD.h / 2, grow),
     w: lerp(BASE.w, CARD.w, grow) * k, h: lerp(BASE.h, CARD.h, grow) * k,
   };
-  const cols = ramp(t, T.snap + 0.2, T.snap + 0.7, 0, 1, ease.out);
-  const t1 = ramp(t, T.thread1, T.thread1 + 0.5, 0, 1, ease.out);
-  const t2 = ramp(t, T.thread2, T.thread2 + 0.5, 0, 1, ease.out);
-  const t3 = ramp(t, T.thread3, T.thread3 + 0.45, 0, 1, ease.out);
-  const note1 = pop(t, T.thread1 + 0.3, fps, 160, 15);
-  const answer = pop(t, T.thread2 - 0.25, fps, 150, 16);
-  const note2 = pop(t, T.thread3 + 0.3, fps, 160, 15);
+  const cols = ramp(t, T.snap + 0.08, T.snap + 0.33, 0, 1, ease.out);
+  // the three links draw quickly, one after another, then the linked window holds still
+  const t1 = ramp(t, T.thread1, T.thread1 + 0.28, 0, 1, ease.out);
+  const t2 = ramp(t, T.thread2, T.thread2 + 0.28, 0, 1, ease.out);
+  const t3 = ramp(t, T.thread3, T.thread3 + 0.28, 0, 1, ease.out);
+  const note1 = pop(t, T.thread1 + 0.16, fps, 240, 19);
+  const answer = pop(t, T.thread2 - 0.16, fps, 240, 19);
+  const note2 = pop(t, T.thread3 + 0.16, fps, 240, 19);
   const hlFull = lineBox(7);
-  const hl = { ...hlFull, w: hlFull.w * ramp(t, T.thread1 - 0.35, T.thread1, 0, 1, ease.out) };
+  const hl = { ...hlFull, w: hlFull.w * ramp(t, T.thread1 - 0.2, T.thread1, 0, 1, ease.out) };
   const cited = lineBox(12);
   const noteBullet = { x: (COLS.notes[0] + COLS.notes[1]) / 2 - 180 + 5, y: 150 + 12 }; // the Note's bullet dot
   const ansBottom = ANS.y + 1 + 16 + 3 * 22 + 34 + 6 + 1;
@@ -71,7 +72,7 @@ export const Bridge: React.FC<{ T: BridgeTimes; labels: [string, string, string]
         <Label x={COLS.notes[0]} text={labels[1]} o={cols} />
         <Label x={COLS.chat[0]} text={labels[2]} o={cols} />
         <Paper x={PAPER.x} y={PAPER.y} w={PAPER.w} h={PAPER.h} seed={11} figure lines={PAPER.lines} scale={0.6 + 0.4 * inn} />
-        {t >= T.thread1 - 0.35 && <div style={{ position: 'absolute', left: hl.x, top: hl.y, width: hl.w, height: hl.h, borderRadius: 3, background: C.highlight, mixBlendMode: 'multiply' }} />}
+        {t >= T.thread1 - 0.2 && <div style={{ position: 'absolute', left: hl.x, top: hl.y, width: hl.w, height: hl.h, borderRadius: 3, background: C.highlight, mixBlendMode: 'multiply' }} />}
         {t2 > 0 && <div style={{ position: 'absolute', left: cited.x - 5, top: cited.y - 5, width: cited.w + 10, height: cited.h + 10, boxSizing: 'border-box', borderRadius: 5, border: `2.5px solid ${C.amber}`, opacity: t2 }} />}
         {/* notes column */}
         <div style={{ position: 'absolute', left: COLS.notes[0] + 26, top: 64, opacity: cols }}>
@@ -80,7 +81,7 @@ export const Bridge: React.FC<{ T: BridgeTimes; labels: [string, string, string]
         </div>
         {note1 > 0 && <div style={{ position: 'absolute', inset: 0, opacity: Math.min(1, note1 * 1.4), transform: `scale(${0.85 + 0.15 * note1})`, transformOrigin: `${COLS.notes[0] + 40}px 170px` }}><Note x={(COLS.notes[0] + COLS.notes[1]) / 2} y={150} w={360} quote lines={2} /></div>}
         {note2 > 0 && (
-          <div style={{ position: 'absolute', left: EQ.x, top: EQ.y, width: EQ.w, height: EQ.h, boxSizing: 'border-box', borderRadius: 10, background: `rgba(232,160,32,${0.22 * (1 - ramp(t, T.thread3 + 0.4, T.thread3 + 1.2))})`, opacity: Math.min(1, note2 * 1.4), transform: `scale(${0.85 + 0.15 * note2})`, transformOrigin: 'left center' }}>
+          <div style={{ position: 'absolute', left: EQ.x, top: EQ.y, width: EQ.w, height: EQ.h, boxSizing: 'border-box', borderRadius: 10, background: `rgba(232,160,32,${0.22 * (1 - ramp(t, T.thread3 + 0.3, T.thread3 + 0.8))})`, opacity: Math.min(1, note2 * 1.4), transform: `scale(${0.85 + 0.15 * note2})`, transformOrigin: 'left center' }}>
             <div style={{ position: 'absolute', left: 30, top: 16, fontFamily: '"Cambria Math", "Times New Roman", serif', fontStyle: 'italic', fontSize: 30, color: C.ink }}>N(t) = N<sub style={{ fontSize: '0.6em' }}>0</sub> e<sup style={{ fontSize: '0.6em' }}>−Γt</sup></div>
           </div>
         )}

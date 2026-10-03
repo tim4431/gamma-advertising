@@ -4,38 +4,36 @@
  "height": 900,
  "scale": 2,
  "marks": {
-  "start": 0.086,
-  "drag_start": 1.543,
-  "drop": 2.477,
-  "figure_attached": 2.477,
-  "input_click": 3.857,
-  "type_start": 3.873,
-  "ask_typed": 5.71,
-  "ask_sent": 6.778,
-  "answer1_start": 8.01,
-  "answer1_done": 14.61,
-  "cite1_hover": 16.345,
-  "cite1_click": 17.494,
-  "cite1_jump": 17.594,
-  "scroll_to_claim": 18.574,
-  "claim_in_view": 20.263,
-  "select_start": 20.628,
-  "select_drag": 21.424,
-  "select_end": 22.689,
-  "passage_chip": 22.711,
-  "type2_start": 24.442,
-  "ask2_typed": 27.97,
-  "ask2_sent": 29.025,
-  "chat_wheel": 29.477,
-  "search_pill": 30.393,
-  "fetch_pill": 32.085,
-  "fetch_done": 32.361,
-  "steps_done": 32.361,
-  "answer2_start": 33.577,
-  "answer2_done": 45.028,
-  "steps_expanded": 47.146,
-  "chat_wheel2": 47.776,
-  "end": 50.166
+  "start": 0.092,
+  "drag_start": 1.563,
+  "drop": 2.506,
+  "figure_attached": 2.506,
+  "input_click": 3.882,
+  "type_start": 3.882,
+  "ask_typed": 4.707,
+  "ask_sent": 5.753,
+  "answer1_start": 6.586,
+  "answer1_done": 9.58,
+  "cite1_hover": 11.474,
+  "cite1_click": 12.603,
+  "cite1_jump": 12.708,
+  "scroll_to_claim": 13.677,
+  "claim_in_view": 15.181,
+  "hl_click": 16.615,
+  "passage_chip": 16.704,
+  "type2_start": 18.381,
+  "ask2_typed": 19.822,
+  "ask2_sent": 20.888,
+  "chat_wheel": 21.355,
+  "search_pill": 21.949,
+  "fetch_pill": 23.399,
+  "fetch_done": 23.731,
+  "steps_done": 23.731,
+  "answer2_start": 24.337,
+  "answer2_done": 28.915,
+  "steps_expanded": 31.155,
+  "chat_wheel2": 31.782,
+  "end": 34.32
  },
  "framing": {
   "pdf": {
@@ -93,7 +91,7 @@
    "height": 23.1
   },
   "claim": {
-   "x": 288.1,
+   "x": 288,
    "y": 421.8,
    "width": 453.3,
    "height": 47.7
@@ -113,60 +111,88 @@
   "steps_pill_live": {
    "x": 807.3,
    "y": 762.1,
-   "width": 599.7,
+   "width": 207.3,
    "height": 26
   },
   "pills": [
    {
-    "t": 30.391,
+    "t": 21.931,
     "live": true,
-    "label": "Searching papers for \u201cParallel implementation of high-fidelity multiqubit gates with neutral atoms\u201d\u2026"
+    "label": "Searching papers, 3 queries\u2026"
    },
    {
-    "t": 30.858,
+    "t": 22.616,
     "live": false,
-    "label": "1 step \u00b7 searched online"
+    "label": "3 steps \u00b7 searched online 3 times"
    },
    {
-    "t": 32.074,
+    "t": 23.397,
     "live": true,
-    "label": "Fetching arxiv:1908.06101\u2026"
+    "label": "Fetching 3 documents\u2026"
    },
    {
-    "t": 32.327,
+    "t": 23.697,
     "live": false,
-    "label": "2 steps \u00b7 searched online, fetched 1 document"
+    "label": "6 steps \u00b7 searched online 3 times, fetched 3 documents"
    }
   ],
   "answer2": {
    "x": 803.3,
-   "y": 505.1,
+   "y": 464.1,
    "width": 628.8,
-   "height": 297.4
+   "height": 338.6
   },
   "steps_pill": {
    "x": 807.3,
-   "y": 537.1,
-   "width": 322.8,
+   "y": 496.1,
+   "width": 376.5,
    "height": 26
+  },
+  "answer2_text": {
+   "x": 807.3,
+   "y": 530.1,
+   "width": 620.8,
+   "height": 216.6
+  },
+  "table": {
+   "x": 807.3,
+   "y": 562.5,
+   "width": 620.8,
+   "height": 129.4
   },
   "steps_expanded": {
    "x": 807.3,
-   "y": 500.1,
+   "y": 391.1,
    "width": 620.8,
-   "height": 63
+   "height": 131
   },
   "answer2_expanded": {
    "x": 803.3,
-   "y": 468.1,
+   "y": 359.1,
    "width": 628.8,
-   "height": 334.4
+   "height": 443.6
   }
  },
  "verified": {
+  "highlight": {
+   "id": "ZKjv40tdl3EA",
+   "selected": "hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135",
+   "page": "1",
+   "color": "rgba(255, 226, 143, 0.65)",
+   "tipLeft": 0,
+   "notesOpened": false,
+   "chips": [],
+   "block": "ZKjv40tdl3EA",
+   "blockText": "",
+   "inFirstView": false
+  },
   "figureChips": {
    "images": 1,
    "passages": 0
+  },
+  "typing": {
+   "msPerKey1": 29.927,
+   "msPerKey2": 31.306
   },
   "cite1": {
    "page": 2,
@@ -177,82 +203,272 @@
    "notice": [],
    "markPage": "2"
   },
+  "hlClick": {
+   "target": [
+    473,
+    446
+   ],
+   "onHighlight": true,
+   "chipsBefore": 0,
+   "chipsAfter": 1,
+   "selectionAfter": "",
+   "notesOpen": false,
+   "pdfMoved": false
+  },
   "chatWheel": {
    "px": 0
   },
   "follows": 1,
+  "table": {
+   "head": [
+    "Paper",
+    "What it showed"
+   ],
+   "rows": [
+    [
+     "ref. 3 Jaksch 2000",
+     "Proposed fast two-qubit gates via the Rydberg dipole\u2013dipole interaction"
+    ],
+    [
+     "ref. 4 Urban 2009",
+     "Observed Rydberg blockade between two atoms over 10 \u00b5m apart"
+    ],
+    [
+     "ref. 5 Levine 2019",
+     "Ran controlled-phase gates in parallel, fidelity \u2265 97.4%"
+    ]
+   ],
+   "rowHeights": [
+    30,
+    33,
+    33,
+    33
+   ],
+   "chips": 3,
+   "overflow": false
+  },
+  "inView": {
+   "answer2": true,
+   "table": true,
+   "text": true,
+   "expanded": true
+  },
   "stepChips": [
+   "Searched papers for \u201cFast quantum gates for neutral atoms\u201d \u2014 8 results",
+   "Searched papers for \u201cObservation of Rydberg blockade between two atoms\u201d \u2014 8 results",
    "Searched papers for \u201cParallel implementation of high-fidelity multiqubit gates wi\u201d \u2014 8 results",
+   "Fetched \u201chttps://arxiv.org/pdf/quant-ph/0004038\u201d\narXiv preprint",
+   "Fetched \u201chttps://arxiv.org/pdf/0805.0758\u201d\narXiv preprint",
    "Fetched \u201chttps://arxiv.org/pdf/1908.06101\u201d\narXiv preprint"
   ],
   "chatWheel2": {
-   "px": 37
+   "px": 105
   },
   "toolCalls": [
    {
     "tool": "search_papers",
     "args": {
-     "query": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms"
+     "query": "Fast quantum gates for neutral atoms",
+     "kind": "article"
+    },
+    "error": false,
+    "summary": "Searched papers for \u201cFast quantum gates for neutral atoms\u201d \u2014 8 results",
+    "ms": 497,
+    "resultChars": 4086
+   },
+   {
+    "tool": "search_papers",
+    "args": {
+     "query": "Observation of Rydberg blockade between two atoms",
+     "kind": "article"
+    },
+    "error": false,
+    "summary": "Searched papers for \u201cObservation of Rydberg blockade between two atoms\u201d \u2014 8 results",
+    "ms": 636,
+    "resultChars": 3831
+   },
+   {
+    "tool": "search_papers",
+    "args": {
+     "query": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms",
+     "kind": "article"
     },
     "error": false,
     "summary": "Searched papers for \u201cParallel implementation of high-fidelity multiqubit gates wi\u201d \u2014 8 results",
-    "ms": 471,
+    "ms": 687,
+    "resultChars": 4085
+   },
+   {
+    "tool": "fetch_paper",
+    "args": {
+     "source": "arXiv:quant-ph/0004038",
+     "title": "Fast quantum gates for neutral atoms"
+    },
+    "error": false,
+    "summary": "Fetched \u201chttps://arxiv.org/pdf/quant-ph/0004038\u201d",
+    "url": "https://arxiv.org/pdf/quant-ph/0004038",
+    "version": "preprint",
+    "ms": 149,
     "resultChars": 4086
    },
    {
     "tool": "fetch_paper",
     "args": {
-     "source": "arxiv:1908.06101",
+     "source": "arXiv:0805.0758",
+     "title": "Observation of Rydberg blockade between two atoms"
+    },
+    "error": false,
+    "summary": "Fetched \u201chttps://arxiv.org/pdf/0805.0758\u201d",
+    "url": "https://arxiv.org/pdf/0805.0758",
+    "version": "preprint",
+    "ms": 279,
+    "resultChars": 4086
+   },
+   {
+    "tool": "fetch_paper",
+    "args": {
+     "source": "arXiv:1908.06101",
      "title": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms"
     },
     "error": false,
     "summary": "Fetched \u201chttps://arxiv.org/pdf/1908.06101\u201d",
     "url": "https://arxiv.org/pdf/1908.06101",
     "version": "preprint",
-    "ms": 254,
+    "ms": 303,
     "resultChars": 4086
    }
   ],
   "tools": {
    "order": [
     "search_papers",
+    "search_papers",
+    "search_papers",
+    "fetch_paper",
+    "fetch_paper",
     "fetch_paper"
    ],
-   "search_papers": {
-    "args": {
-     "query": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms"
+   "search_papers": [
+    {
+     "args": {
+      "query": "Fast quantum gates for neutral atoms",
+      "kind": "article"
+     },
+     "error": false,
+     "summary": "Searched papers for \u201cFast quantum gates for neutral atoms\u201d \u2014 8 results",
+     "results": 8,
+     "resultChars": 4086
     },
-    "error": false,
-    "summary": "Searched papers for \u201cParallel implementation of high-fidelity multiqubit gates wi\u201d \u2014 8 results",
-    "results": 8,
-    "listsReference": true,
-    "resultChars": 4086
-   },
-   "fetch_paper": {
-    "args": {
-     "source": "arxiv:1908.06101",
-     "title": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms"
+    {
+     "args": {
+      "query": "Observation of Rydberg blockade between two atoms",
+      "kind": "article"
+     },
+     "error": false,
+     "summary": "Searched papers for \u201cObservation of Rydberg blockade between two atoms\u201d \u2014 8 results",
+     "results": 8,
+     "resultChars": 3831
     },
-    "error": false,
-    "summary": "Fetched \u201chttps://arxiv.org/pdf/1908.06101\u201d",
-    "url": "https://arxiv.org/pdf/1908.06101",
-    "version": "preprint",
-    "ms": 254,
-    "resultChars": 4086,
-    "titleOnPdf": true,
-    "grounding": {
-     "two long-lived hyperfine states": true,
-     "one atom per optical tweezer": true,
-     "entangled through Rydberg states": true,
-     "controlled-phase gate of two global pulses": true,
-     "run in parallel on several atom pairs": true,
-     "fidelity of at least 97.4%": true
+    {
+     "args": {
+      "query": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms",
+      "kind": "article"
+     },
+     "error": false,
+     "summary": "Searched papers for \u201cParallel implementation of high-fidelity multiqubit gates wi\u201d \u2014 8 results",
+     "results": 8,
+     "resultChars": 4085
     }
-   }
+   ],
+   "fetch_paper": [
+    {
+     "args": {
+      "source": "arXiv:quant-ph/0004038",
+      "title": "Fast quantum gates for neutral atoms"
+     },
+     "error": false,
+     "summary": "Fetched \u201chttps://arxiv.org/pdf/quant-ph/0004038\u201d",
+     "url": "https://arxiv.org/pdf/quant-ph/0004038",
+     "version": "preprint",
+     "ms": 149,
+     "resultChars": 4086
+    },
+    {
+     "args": {
+      "source": "arXiv:0805.0758",
+      "title": "Observation of Rydberg blockade between two atoms"
+     },
+     "error": false,
+     "summary": "Fetched \u201chttps://arxiv.org/pdf/0805.0758\u201d",
+     "url": "https://arxiv.org/pdf/0805.0758",
+     "version": "preprint",
+     "ms": 279,
+     "resultChars": 4086
+    },
+    {
+     "args": {
+      "source": "arXiv:1908.06101",
+      "title": "Parallel implementation of high-fidelity multiqubit gates with neutral atoms"
+     },
+     "error": false,
+     "summary": "Fetched \u201chttps://arxiv.org/pdf/1908.06101\u201d",
+     "url": "https://arxiv.org/pdf/1908.06101",
+     "version": "preprint",
+     "ms": 303,
+     "resultChars": 4086
+    }
+   ],
+   "papers": [
+    {
+     "ref": 3,
+     "paper": "Jaksch 2000",
+     "arxiv": "quant-ph/0004038",
+     "listed": true,
+     "year": true,
+     "fetched": true,
+     "url": "https://arxiv.org/pdf/quant-ph/0004038",
+     "version": "preprint",
+     "titleOnPdf": true,
+     "grounding": {
+      "proposed fast two-qubit gates": true,
+      "via the Rydberg dipole\u2013dipole interaction": true
+     }
+    },
+    {
+     "ref": 4,
+     "paper": "Urban 2009",
+     "arxiv": "0805.0758",
+     "listed": true,
+     "year": true,
+     "fetched": true,
+     "url": "https://arxiv.org/pdf/0805.0758",
+     "version": "preprint",
+     "titleOnPdf": true,
+     "grounding": {
+      "observed Rydberg blockade": true,
+      "between two atoms over 10 \u00b5m apart": true
+     }
+    },
+    {
+     "ref": 5,
+     "paper": "Levine 2019",
+     "arxiv": "1908.06101",
+     "listed": true,
+     "year": true,
+     "fetched": true,
+     "url": "https://arxiv.org/pdf/1908.06101",
+     "version": "preprint",
+     "titleOnPdf": true,
+     "grounding": {
+      "controlled-phase gates": true,
+      "run in parallel": true,
+      "fidelity \u2265 97.4%": true
+     }
+    }
+   ]
   },
   "answers": [
    "Panel c: the two-atom parity oscillations of stationary and transported pairs lie on top of each other, so \u201cmovement does not observably affect entanglement or coherence\u201d [p. 2](/?page=fy0-h_BqOHcH&pdf_page=2&quote=movement%20does%20not%20observably%20affect%20entanglement%20or%20coherence). Panel d: the Bell-state fidelity stays flat for moves slower than 200 \u03bcs and drops at higher speeds, where atom loss sets in.",
-   "Reference 5 is Levine et al., \u201cParallel implementation of high-fidelity multiqubit gates with neutral atoms\u201d, Phys. Rev. Lett. 123, 170503 (2019) [p. 6](/?page=fy0-h_BqOHcH&pdf_page=6&quote=Levine%2C%20H.%20et%20al.%20Parallel%20implementation%20of%20high-fidelity%20multiqubit%20gates%20with%20neutral%20atoms).\n\nI read its arXiv version (arXiv:1908.06101): each qubit is stored in two long-lived hyperfine states of a single neutral atom held in an optical tweezer, and qubits are entangled by exciting them to strongly interacting Rydberg states. Its controlled-phase gate takes just two global laser pulses, runs in parallel on several atom pairs and reaches a fidelity of at least 97.4%."
+   "I read all three; they go from proposal to working gates:\n\n| Paper | What it showed |\n|---|---|\n| [ref. 3](/?page=fy0-h_BqOHcH&pdf_page=6&quote=Jaksch%2C%20D.%20et%20al.%20Fast%20quantum%20gates%20for%20neutral%20atoms) Jaksch 2000 | Proposed fast two-qubit gates via the Rydberg dipole\u2013dipole interaction |\n| [ref. 4](/?page=fy0-h_BqOHcH&pdf_page=6&quote=Urban%2C%20E.%20et%20al.%20Observation%20of%20Rydberg%20blockade%20between%20two%20atoms) Urban 2009 | Observed Rydberg blockade between two atoms over 10 \u00b5m apart |\n| [ref. 5](/?page=fy0-h_BqOHcH&pdf_page=6&quote=Levine%2C%20H.%20et%20al.%20Parallel%20implementation%20of%20high-fidelity%20multiqubit%20gates%20with%20neutral%20atoms) Levine 2019 | Ran controlled-phase gates in parallel, fidelity \u2265 97.4% |\n\nSo the clause rests on a proposal (2000), blockade seen between two atoms (2009) and parallel high-fidelity gates (2019)."
   ],
   "citations": {
    "answer1": [
@@ -266,6 +482,20 @@
    ],
    "answer2": [
     {
+     "href": "/?page=fy0-h_BqOHcH&pdf_page=6&quote=Jaksch%2C%20D.%20et%20al.%20Fast%20quantum%20gates%20for%20neutral%20atoms",
+     "pageId": "fy0-h_BqOHcH",
+     "page": 6,
+     "quote": "Jaksch, D. et al. Fast quantum gates for neutral atoms",
+     "exact": true
+    },
+    {
+     "href": "/?page=fy0-h_BqOHcH&pdf_page=6&quote=Urban%2C%20E.%20et%20al.%20Observation%20of%20Rydberg%20blockade%20between%20two%20atoms",
+     "pageId": "fy0-h_BqOHcH",
+     "page": 6,
+     "quote": "Urban, E. et al. Observation of Rydberg blockade between two atoms",
+     "exact": true
+    },
+    {
      "href": "/?page=fy0-h_BqOHcH&pdf_page=6&quote=Levine%2C%20H.%20et%20al.%20Parallel%20implementation%20of%20high-fidelity%20multiqubit%20gates%20with%20neutral%20atoms",
      "pageId": "fy0-h_BqOHcH",
      "page": 6,
@@ -275,13 +505,13 @@
    ]
   },
   "cite2": {
-   "href": "/?page=fy0-h_BqOHcH&pdf_page=6&quote=Levine%2C%20H.%20et%20al.%20Parallel%20implementation%20of%20high-fidelity%20multiqubit%20gates%20with%20neutral%20atoms",
+   "href": "/?page=fy0-h_BqOHcH&pdf_page=6&quote=Jaksch%2C%20D.%20et%20al.%20Fast%20quantum%20gates%20for%20neutral%20atoms",
    "markPage": "6",
    "marked": true,
    "notice": []
   },
   "passage": {
-   "selected": "hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135",
+   "from": "a click on the highlight",
    "chipText": "hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135",
    "chipNote": "\u00b7 p. 1",
    "sent": [
@@ -299,7 +529,7 @@
     "delegate_reads": false
    },
    {
-    "prompt": "Read reference 5 and explain how it stores qubits.",
+    "prompt": "Read refs 3\u20135 and compare what each one showed.",
     "images": 0,
     "selections": 1,
     "web_search": "allow",
@@ -309,98 +539,113 @@
   ],
   "savedQuestions": [
    "What do panels c and d show?",
-   "Read reference 5 and explain how it stores qubits.\n\n> hyperfine states are\nused for robust quantum information storage, and excitation into Rydberg states is\nused for entanglement generation3\u20135"
+   "Read refs 3\u20135 and compare what each one showed.\n\n> hyperfine states are\nused for robust quantum information storage, and excitation into Rydberg states is\nused for entanglement generation3\u20135"
   ],
   "figureSent": true,
   "modelLog": [
    {
-    "at": 1790920071301,
+    "at": 1790985335385,
     "stream": true,
     "tools": 14,
     "images": 1,
     "toolTurns": 0,
-    "question": "  p.20: Article ( ) 8 Global purity Fully mixed a b c Extended Data Fig. 9 | Raw many-bo   p.21: Single-site entropy Sublattice Rydberg density b c Numerics, PXP model, L=24 PBC User question: What do panels c and d show?",
+    "asked": "What do panels c and d show?",
+    "selected": false,
     "kind": "answer:figure"
    },
    {
-    "at": 1790920093800,
+    "at": 1790985350683,
     "stream": true,
     "tools": 14,
     "images": 0,
     "toolTurns": 0,
-    "question": "used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135 \"\"\"",
-    "kind": "call:search_papers"
+    "asked": "Read refs 3\u20135 and compare what each one showed.",
+    "selected": true,
+    "kind": "call:search_papers\u00d73"
    },
    {
-    "at": 1790920095274,
+    "at": 1790985352046,
     "stream": true,
     "tools": 14,
     "images": 0,
-    "toolTurns": 1,
-    "question": "used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135 \"\"\"",
-    "searchFound": true,
-    "kind": "call:fetch_paper"
-   },
-   {
-    "at": 1790920096761,
-    "stream": true,
-    "tools": 14,
-    "images": 0,
-    "toolTurns": 2,
-    "question": "used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3\u20135 \"\"\"",
-    "grounding": {
-     "two long-lived hyperfine states": true,
-     "one atom per optical tweezer": true,
-     "entangled through Rydberg states": true,
-     "controlled-phase gate of two global pulses": true,
-     "run in parallel on several atom pairs": true,
-     "fidelity of at least 97.4%": true
+    "toolTurns": 3,
+    "asked": "Read refs 3\u20135 and compare what each one showed.",
+    "selected": true,
+    "searchFound": {
+     "3": true,
+     "4": true,
+     "5": true
     },
-    "fetchedChars": 6334,
-    "kind": "answer:reference"
+    "kind": "call:fetch_paper\u00d73"
+   },
+   {
+    "at": 1790985353152,
+    "stream": true,
+    "tools": 14,
+    "images": 0,
+    "toolTurns": 6,
+    "asked": "Read refs 3\u20135 and compare what each one showed.",
+    "selected": true,
+    "grounding": {
+     "3": {
+      "proposed fast two-qubit gates": true,
+      "via the Rydberg dipole\u2013dipole interaction": true
+     },
+     "4": {
+      "observed Rydberg blockade": true,
+      "between two atoms over 10 \u00b5m apart": true
+     },
+     "5": {
+      "controlled-phase gates": true,
+      "run in parallel": true,
+      "fidelity \u2265 97.4%": true
+     }
+    },
+    "titles": {
+     "3": true,
+     "4": true,
+     "5": true
+    },
+    "fetchedChars": {
+     "3": 6201,
+     "4": 6260,
+     "5": 6213
+    },
+    "years": {
+     "3": true,
+     "4": true,
+     "5": true
+    },
+    "kind": "answer:refs"
    }
   ],
   "model": "scripted",
   "connection": {
    "protocol": "openai",
    "model": "demo-model",
-   "test": "ok, 24 ms",
+   "test": "ok, 43 ms",
    "endpoint": "tools/record/mock/ai-demo-model.mjs (local, scripted words)"
   },
   "capture": {
    "quality": 85,
-   "frames": 1745,
-   "fps": 34.8,
-   "maxGap": 0.271,
-   "minWindowFps": 23.2,
-   "worstGap": 0.271,
-   "worstMotionGap": 0,
+   "frames": 1204,
+   "fps": 35.1,
+   "maxGap": 0.103,
+   "minWindowFps": 27.7,
+   "worstGap": 0.103,
+   "worstMotionGap": 0.103,
    "gapsOver100ms": [
     {
-     "t": 17.778,
-     "gap": 0.165,
-     "changedPx": 698,
+     "t": 32.152,
+     "gap": 0.103,
+     "changedPx": 284140,
      "box": [
-      74,
-      8,
-      1418,
-      846
+      807,
+      80,
+      1424,
+      814
      ],
-     "during": "still"
-    },
-    {
-     "t": 19.993,
-     "gap": 0.269,
-     "changedPx": 0,
-     "box": null,
-     "during": "still"
-    },
-    {
-     "t": 27.97,
-     "gap": 0.271,
-     "changedPx": 0,
-     "box": null,
-     "during": "still"
+     "during": "input"
     }
    ],
    "windows": [
@@ -408,190 +653,183 @@
      "from": "start",
      "to": "drag_start",
      "frames": 63,
-     "fps": 42.7,
-     "maxGap": 0.067
+     "fps": 42.2,
+     "maxGap": 0.049
     },
     {
      "from": "drag_start",
      "to": "drop",
-     "frames": 40,
-     "fps": 43.3,
-     "maxGap": 0.064
+     "frames": 39,
+     "fps": 41.7,
+     "maxGap": 0.057
     },
     {
      "from": "figure_attached",
      "to": "input_click",
      "frames": 59,
-     "fps": 42.5,
-     "maxGap": 0.064
+     "fps": 43.4,
+     "maxGap": 0.056
     },
     {
      "from": "type_start",
      "to": "ask_typed",
-     "frames": 79,
-     "fps": 43,
-     "maxGap": 0.063
+     "frames": 37,
+     "fps": 44.2,
+     "maxGap": 0.055
     },
     {
      "from": "ask_typed",
      "to": "ask_sent",
-     "frames": 49,
-     "fps": 47.3,
-     "maxGap": 0.047
+     "frames": 44,
+     "fps": 42.2,
+     "maxGap": 0.049
     },
     {
      "from": "ask_sent",
      "to": "answer1_start",
-     "frames": 50,
-     "fps": 39.3,
-     "maxGap": 0.053
+     "frames": 34,
+     "fps": 40.7,
+     "maxGap": 0.055
     },
     {
      "from": "answer1_start",
      "to": "answer1_done",
-     "frames": 269,
-     "fps": 41,
-     "maxGap": 0.068
+     "frames": 115,
+     "fps": 38.7,
+     "maxGap": 0.069
     },
     {
      "from": "answer1_done",
      "to": "cite1_hover",
-     "frames": 64,
-     "fps": 36.5,
-     "maxGap": 0.07
+     "frames": 70,
+     "fps": 36.9,
+     "maxGap": 0.084
     },
     {
      "from": "cite1_hover",
      "to": "cite1_click",
-     "frames": 42,
-     "fps": 37.6,
-     "maxGap": 0.065
+     "frames": 44,
+     "fps": 39.3,
+     "maxGap": 0.064
     },
     {
      "from": "cite1_click",
      "to": "cite1_jump",
-     "frames": 3,
-     "fps": 26.3,
-     "maxGap": 0.066
+     "frames": 4,
+     "fps": 36.4,
+     "maxGap": 0.038
     },
     {
      "from": "cite1_jump",
      "to": "scroll_to_claim",
-     "frames": 29,
-     "fps": 28.9,
-     "maxGap": 0.165
+     "frames": 33,
+     "fps": 33.8,
+     "maxGap": 0.085
     },
     {
      "from": "scroll_to_claim",
      "to": "claim_in_view",
-     "frames": 50,
-     "fps": 33,
-     "maxGap": 0.269
+     "frames": 51,
+     "fps": 33.5,
+     "maxGap": 0.086
     },
     {
      "from": "claim_in_view",
-     "to": "select_start",
-     "frames": 12,
-     "fps": 23.2,
-     "maxGap": 0.269
+     "to": "hl_click",
+     "frames": 47,
+     "fps": 33.2,
+     "maxGap": 0.07
     },
     {
-     "from": "select_start",
-     "to": "select_drag",
-     "frames": 28,
-     "fps": 34.1,
-     "maxGap": 0.068
-    },
-    {
-     "from": "select_drag",
-     "to": "select_end",
-     "frames": 43,
-     "fps": 33.9,
-     "maxGap": 0.08
+     "from": "hl_click",
+     "to": "passage_chip",
+     "frames": 3,
+     "fps": 30.3,
+     "maxGap": 0.066
     },
     {
      "from": "passage_chip",
      "to": "type2_start",
-     "frames": 55,
-     "fps": 32.1,
-     "maxGap": 0.096
+     "frames": 56,
+     "fps": 33.9,
+     "maxGap": 0.072
     },
     {
      "from": "type2_start",
      "to": "ask2_typed",
-     "frames": 98,
-     "fps": 27.6,
-     "maxGap": 0.096
+     "frames": 45,
+     "fps": 30.6,
+     "maxGap": 0.084
     },
     {
      "from": "ask2_typed",
      "to": "ask2_sent",
-     "frames": 28,
-     "fps": 26.8,
-     "maxGap": 0.271
+     "frames": 34,
+     "fps": 32,
+     "maxGap": 0.081
     },
     {
      "from": "ask2_sent",
      "to": "chat_wheel",
-     "frames": 14,
-     "fps": 30.5,
-     "maxGap": 0.069
+     "frames": 13,
+     "fps": 27.7,
+     "maxGap": 0.096
     },
     {
      "from": "chat_wheel",
      "to": "search_pill",
-     "frames": 32,
-     "fps": 34.9,
-     "maxGap": 0.067
+     "frames": 17,
+     "fps": 29.1,
+     "maxGap": 0.088
     },
     {
      "from": "search_pill",
      "to": "fetch_pill",
-     "frames": 57,
-     "fps": 33.9,
-     "maxGap": 0.071
+     "frames": 48,
+     "fps": 32.7,
+     "maxGap": 0.083
     },
     {
      "from": "fetch_pill",
      "to": "fetch_done",
-     "frames": 8,
-     "fps": 31.6,
-     "maxGap": 0.083
+     "frames": 10,
+     "fps": 33.3,
+     "maxGap": 0.064
     },
     {
      "from": "steps_done",
      "to": "answer2_start",
-     "frames": 40,
-     "fps": 32.5,
-     "maxGap": 0.087
+     "frames": 20,
+     "fps": 31.6,
+     "maxGap": 0.068
     },
     {
      "from": "answer2_start",
      "to": "answer2_done",
-     "frames": 369,
-     "fps": 32.2,
-     "maxGap": 0.089
+     "frames": 154,
+     "fps": 33.8,
+     "maxGap": 0.073
     },
     {
      "from": "answer2_done",
      "to": "steps_expanded",
-     "frames": 68,
-     "fps": 32,
-     "maxGap": 0.084
+     "frames": 73,
+     "fps": 33.1,
+     "maxGap": 0.076
     },
     {
      "from": "steps_expanded",
      "to": "chat_wheel2",
-     "frames": 21,
-     "fps": 33.3,
-     "maxGap": 0.065
+     "frames": 18,
+     "fps": 27.9,
+     "maxGap": 0.086
     },
     {
      "from": "chat_wheel2",
      "to": "end",
      "frames": 73,
-     "fps": 30.4,
-     "maxGap": 0.091
+     "fps": 28.2,
+     "maxGap": 0.103
     }
    ]
   },
@@ -599,17 +837,21 @@
    "figure": true,
    "answer1Cites": true,
    "cite1Jump": true,
+   "highlight": true,
+   "hlClick": true,
    "passage": true,
    "questions": true,
-   "searchRan": true,
-   "fetchRan": true,
+   "searchBatch": true,
+   "fetchBatch": true,
    "toolOrder": true,
+   "pills": true,
    "grounded": true,
    "answer2Cites": true,
+   "answer2Table": true,
+   "answer2InView": true,
    "cite2Jump": true,
-   "answer2Names": true,
-   "pills": true,
    "expanded": true,
+   "stepsQuick": true,
    "smooth": true,
    "modelGrounding": true
   },
@@ -618,27 +860,45 @@
  "clicks": [
   {
    "mark": "input_click",
-   "t": 3.857,
+   "t": 3.882,
    "x": 900,
    "y": 840.5
   },
   {
+   "mark": "ask_sent",
+   "t": 5.753,
+   "x": 1412,
+   "y": 872.5
+  },
+  {
    "mark": "cite1_click",
-   "t": 17.494,
+   "t": 12.603,
    "x": 1338,
    "y": 466.5
   },
   {
-   "mark": "select_drag",
-   "t": 21.424,
-   "x": 638,
-   "y": 428.5
+   "mark": "hl_click",
+   "t": 16.615,
+   "x": 473,
+   "y": 446.5
+  },
+  {
+   "mark": "type2_start",
+   "t": 18.381,
+   "x": 900,
+   "y": 840.5
+  },
+  {
+   "mark": "ask2_sent",
+   "t": 20.888,
+   "x": 1412,
+   "y": 872.5
   },
   {
    "mark": "steps_expanded",
-   "t": 47.146,
-   "x": 969,
-   "y": 550.5
+   "t": 31.155,
+   "x": 996,
+   "y": 509.5
   }
  ]
 }

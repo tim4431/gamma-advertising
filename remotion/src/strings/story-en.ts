@@ -12,7 +12,7 @@ export const storyEn = {
   columns: ['Paper', 'Notes', 'AI'] as [string, string, string],
   // act 2: until the reference shot is recorded, the figure shot stands in
   figure: { ask: 'Ask about any figure.', cites: 'Answers cite the page.', back: 'One click back to the source.' },
-  reference: { ask: 'Ask about a paper it cites.', cites: 'It finds the paper and reads it.', back: 'Every step shown. You never leave the page.' },
+  reference: { ask: 'Click a highlight. Ask about the papers it cites.', cites: 'It finds all three, reads them and compares.', back: 'Every step shown. You never leave the page.' },
   // act 3: notes
   highlight: 'Annotate your PDF.',
   math: 'A formula editor that keeps up.',
@@ -22,7 +22,18 @@ export const storyEn = {
   ipadPage: 'On iPad: add a page, draw on it.',
   connections: 'Works with Zotero, Obsidian, Logseq and Notion.',
   pen: 'Write with a pen, on iPad.',
-  mcp: 'Your library in Codex\nand Claude Code, over MCP.',
+  mcp: 'Your library in ChatGPT, Claude\nor Codex, over MCP.',
+  // the MCP scene: ChatGPT with Gamma as its connector (user guide: any MCP client can search and read papers,
+  // notes, highlights and PDF text); the four papers are the film's paper and the three it cites (refs 3-5)
+  mcpScene: {
+    prompt: 'Which of my papers use Rydberg gates? Check my notes too.',
+    placeholder: 'Ask anything', connector: 'Gamma', app: 'ChatGPT',
+    status: { search: 'Searching your library…', papers: 'Reading 4 papers…', notes: 'Reading your notes…', done: '4 papers · 3 notes' },
+    calls: { search: 'search_library “Rydberg gates”', papers: 'read_page ×4', notes: 'read_block ×3' },
+    answer: 'Four of your papers use Rydberg gates, and three of your notes discuss them:',
+    papers: [{ title: 'Bluvstein 2022', where: 'Nature' }, { title: 'Levine 2019', where: 'PRL' }, { title: 'Jaksch 2000', where: 'PRL' }, { title: 'Urban 2009', where: 'Nat. Phys.' }],
+    chats: ['Rydberg gates in my library', 'Surface code thresholds', 'Tweezer array loading', 'Raman pulse calibration', 'Blockade radius estimate'],
+  },
   tagline: 'Read papers. Keep what you learn.',
   url: 'gammapdf.com',
   availableOn: 'Available on',
@@ -38,7 +49,7 @@ export const storyEn = {
   // little labels drawn inside the animation (the intro's apps carry their real icons and names)
   ui: {
     aiChat: 'ChatGPT', notesApp: 'Obsidian', docsApp: 'Notion', refApp: 'Zotero', chatSearch: 'transport paper…',
-    newChat: 'New chat', mcpTag: 'Codex · Gamma plugin (MCP)',
+    newChat: 'New chat',
   },
 };
 export type StoryStrings = typeof storyEn;

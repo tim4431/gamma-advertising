@@ -32,7 +32,9 @@ text (Settings → Appearance), as `record-notes.mjs` already does.
 
 The film gives each recorded action a fixed number of beats (0.923 s). The
 recorder must finish the action inside that budget at real speed, or the
-action is shortened (fewer characters typed, shorter prompt), never sped up.
+action is shortened (fewer characters typed, shorter prompt). Since v8 the
+edit may play pointer moves at up to 1.3× and streamed AI text at up to 2.2×
+(an anchor's `rate`); typing plays at 1×.
 
 | Shot | What happens | Budget | Marks (s from capture start) | Start from |
 |---|---|---|---|---|
@@ -44,6 +46,7 @@ action is shortened (fewer characters typed, shorter prompt), never sped up.
 | F5 search-3000 (clip only) | Paper open. Ctrl+F, type `3000`; "3,000-qubit" is marked across a line break; Enter steps once. Then Ctrl+P, type `quntum computng` → label match → open. | clip | `find_open`, `find_typed`, `match`, `step`, `palette_open`, `palette_match` | `record-search.mjs` |
 | F7 collab (clip) | Two browser contexts in one shared workspace page; cursors and edits live. | clip | `peer_join`, `peer_types`, `merge` | `record-collab.mjs` |
 | F8 mcp (clip) | Claude Code with the Gamma plugin: `@Gamma, in the Rydberg arrays paper, how is the blockade radius measured?` → answer with the page reference. Capture a real transcript and replay it through the Remotion Terminal actor if driving Claude Code in Playwright is awkward. | clip | `prompt_sent`, `answer_done` | new |
+| **F11 ai-demo** (v8) | Part A as F3. Part B: off camera the abstract clause citing refs 3–5 is made a yellow highlight; in the take the PDF scrolls up to it, one plain click puts its quote in the chat ("PDF passage"), the user types **"Read refs 3–5 and compare what each one showed."** (30 ms per key). The agent (scripted words, Gamma's real tools) runs three `search_papers` at once ("Searching papers, 3 queries…"), then three `fetch_paper` ("Fetching 3 documents…"), and answers with a three-row table citing each reference on p. 6; the steps pill is expanded. | 17 s slot, see `takeAiDemo` | `drag_start` … `ask_sent`, `answer1_start/done`, `cite1_click`, `claim_in_view`, `hl_click`, `passage_chip`, `type2_start`, `ask2_typed`, `ask2_sent`, `search_pill`, `fetch_pill`, `answer2_start/done`, `steps_expanded`, `chat_wheel2` | `tools/record/f11-ai-demo.mjs --mock` |
 | F9 translate (clip) | Translate a page in place with the free Microsoft service; figures untouched. | clip | `translate_click`, `page_redrawn` | new |
 
 Not footage (built in Remotion from README text): the `docker run`

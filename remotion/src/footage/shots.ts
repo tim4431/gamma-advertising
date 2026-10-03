@@ -11,12 +11,13 @@ export const frameBox = (shot: string, name: string, fallback: Box): Box => SHOT
 
 /**
  * Edit list for one shot. Each anchor says: at film time `at`, show the capture
- * at `src`; from there the capture plays at 1×, never faster. When the capture
- * reaches the next anchor's `src` early, it holds on that frame (a pause before
- * the beat); when it is late, the next anchor cuts forward (a cut wait). `hold`
- * freezes on `src` until the next anchor.
+ * at `src`; from there the capture plays at 1× (or at `rate`, for a stretch
+ * where only text streams in). When the capture reaches the next anchor's `src`
+ * early, it holds on that frame (a pause before the beat); when it is late, the
+ * next anchor cuts forward (a cut wait). `hold` freezes on `src` until the next
+ * anchor.
  */
-export type Anchor = { at: number; src: number; hold?: boolean };
+export type Anchor = { at: number; src: number; hold?: boolean; rate?: number };
 
 export const srcAt = (anchors: Anchor[], t: number) => {
   let i = 0;
@@ -24,7 +25,7 @@ export const srcAt = (anchors: Anchor[], t: number) => {
   const a = anchors[i];
   if (t < a.at) return a.src;
   if (a.hold) return a.src;
-  let s = a.src + (t - a.at);
+  let s = a.src + (t - a.at) * (a.rate ?? 1);
   const next = anchors[i + 1];
   if (next && s > next.src && next.src > a.src) s = next.src;
   return s;

@@ -3,11 +3,11 @@
 // and its caption. Shared by the 47 s cut and the _full cut.
 import { Anchor, frameBox, has, mark } from '../footage/shots';
 import { Key } from '../stage/Camera';
-import { Box, Cam, HOME, focus, pad, union } from '../stage/geom';
+import { Box, Cam, HOME, clearCaption, focus, pad, union } from '../stage/geom';
 import { Easing } from 'remotion';
 
 export type SegKind = 'card' | 'ipad' | 'phone' | 'full' | 'scene';
-export type Edit = { dt: number; src: number; hold?: boolean };
+export type Edit = { dt: number; src: number; hold?: boolean; rate?: number };
 export type Shot = { dt: number; c: Cam; jump?: boolean };
 export type Seg = {
   kind: SegKind; shot: string; at: number; end: number;
@@ -16,14 +16,14 @@ export type Seg = {
   glide?: boolean;
 };
 
-export const anchorsOf = (s: Seg): Anchor[] => s.edit.map((e) => ({ at: s.at + e.dt, src: e.src, hold: e.hold }));
+export const anchorsOf = (s: Seg): Anchor[] => s.edit.map((e) => ({ at: s.at + e.dt, src: e.src, hold: e.hold, rate: e.rate }));
 export const activeSeg = (segs: Seg[], t: number, kinds: SegKind[]) => segs.find((s) => kinds.includes(s.kind) && t >= s.at && t < s.end) ?? null;
 
-const MOVE = 0.6; // a camera move: short and decisive, cubic in-out; between moves the camera holds still
+const MOVE = 0.45; // a camera move: quick and decisive, cubic in-out; between moves the camera holds still
 const cubic = Easing.inOut(Easing.cubic);
 
-export const XFADE = 0.5; // card-to-card transition: an eased camera move with a crossfade
-export const FADE = 0.35; // a card fading in or out next to a scene or a device
+export const XFADE = 0.4; // card-to-card transition: an eased camera move with a crossfade
+export const FADE = 0.3; // a card fading in or out next to a scene or a device
 
 export const prevSeg = (segs: Seg[], s: Seg) => segs.find((p) => Math.abs(p.end - s.at) < 1e-3) ?? null;
 export const nextSeg = (segs: Seg[], s: Seg) => segs.find((p) => Math.abs(p.at - s.end) < 1e-3) ?? null;
@@ -179,7 +179,11 @@ export const takeCollabPicture = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam
       { dt: 0, src: m(s, 'paste', 1.5) - 0.5 },
       { dt: Math.min(1.2, len * 0.33), src: m(s, 'resize_start', 3.5) - 0.15 }, // cut the commit click
     ],
-    cam: [{ dt: 0, c: z(union(b(s, 'presence', { x: 22, y: 106, width: 1326, height: 20 }), b(s, 'picture_pasted', { x: 270, y: 400, width: 900, height: 465 }), b(s, 'peer_block', { x: 30, y: 200, width: 900, height: 60 })), 0.92, 1.3) }],
+    // the presence bar, the peer's line and the whole picture, all above the caption
+    cam: [{ dt: 0, c: (() => {
+      const pic = b(s, 'picture_pasted', { x: 270, y: 400, width: 900, height: 465 });
+      return clearCaption(z(union(b(s, 'presence', { x: 22, y: 106, width: 1326, height: 20 }), pic, b(s, 'peer_block', { x: 30, y: 200, width: 900, height: 60 })), 0.92, 1.1), pic.y + pic.height + 8);
+    })() }],
   };
 };
 
@@ -196,41 +200,79 @@ export const takeIpadPage = (): Pick<Seg, 'shot' | 'edit'> => {
   };
 };
 
-// ---- the AI demo (f11): figure → cited answer → back to the source; then a cited paper read by the agent ----
-// `B` = film-time offsets inside the slot (seconds from the slot start), set by real.ts from the music.
-export type AiBeats = { send1: number; cite1: number; partB: number; chip: number; send2: number; fetch: number; expand: number };
-export const takeAiDemo = (B: AiBeats): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
+// ---- the AI demo (f11): figure → cited answer → back to the source; then a highlight's three cited papers, compared ----
+// Built from the take's marks, so a re-record (another model's timing) still cuts on the same moments. Pointer moves play
+// a little fast (1.2–1.3×), the answers' streaming at 2.2×; the stops (the passage, the pills, the table) hold.
+export type AiTimes = { send1: number; cite1: number; partB: number; hl: number; send2: number; search: number; answer: number; done: number; expand: number };
+export const takeAiDemo = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> & { times: AiTimes } => {
   const s = 'f11-ai-demo';
-  if (!has(s)) return takeAsk(0.1, B.send1, B.cite1); // the README capture stands in until f11 is recorded
-  const chat = b(s, 'chat', { x: 794, y: 47, width: 646, height: 853 });
+  const M = (n: string, fb: number) => m(s, n, fb);
+  if (!has(s)) return { ...takeAsk(0.1, 2.8, 5.0), times: { send1: 2.8, cite1: 5.0, partB: 6.3, hl: 7.5, send2: 10.2, search: 10.35, answer: 11.8, done: 13.9, expand: len - 2.25 } };
+  const typeStart = M('type_start', 3.88), typed = M('ask_typed', 4.71), sent = M('ask_sent', 5.75);
+  const a1 = M('answer1_start', 6.59), a1done = M('answer1_done', 9.58), cite = M('cite1_click', 12.6);
+  const inView = M('claim_in_view', 15.18), hlClick = M('hl_click', 16.62);
+  const type2 = M('type2_start', 18.38), typed2 = M('ask2_typed', 19.82), sent2 = M('ask2_sent', 20.89);
+  const search = M('search_pill', 21.95), fetch = M('fetch_pill', 23.4), fetchDone = M('fetch_done', 23.73);
+  const a2 = M('answer2_start', 24.34), a2done = M('answer2_done', 28.92), expanded = M('steps_expanded', 31.16), wheel2 = M('chat_wheel2', 31.78);
+  // film times inside the slot
+  const t = {} as AiTimes;
+  const tType = 1.15; // the figure has dropped into the chat; the question types at its own speed
+  const tTyped = tType + (typed - (typeStart - 0.06));
+  t.send1 = tTyped + (sent - typed) / 1.3;
+  const tA = t.send1 + 0.12;
+  const tAdone = tA + (a1done - a1 + 0.05) / 2.2;
+  const tHover = tAdone + 0.16; // the p. 2 chip, hovered: its quote shows
+  t.cite1 = tHover + 0.55;
+  t.partB = t.cite1 + 1.25; // the passage holds, zoomed
+  t.hl = t.partB + (hlClick - inView + 0.1) / 1.25;
+  const tType2 = t.hl + 0.37;
+  const tTyped2 = tType2 + (typed2 - (type2 - 0.06));
+  t.send2 = tTyped2 + (sent2 - typed2) / 1.3;
+  t.search = t.send2 + 0.13;
+  const tFetch = t.search + 0.75;
+  t.answer = tFetch + 0.7;
+  t.done = t.answer + (a2done - a2 + 0.05) / 2.2;
+  t.expand = Math.max(t.done + 0.6, len - 2.25);
+  const edit: Edit[] = [
+    { dt: 0, src: M('drag_start', 1.56) - 0.13, rate: 1.2 }, // part A: Ctrl+drag the figure into the chat
+    { dt: tType, src: typeStart - 0.06 }, // the question types in
+    { dt: tTyped, src: typed, rate: 1.3 }, // onto Send
+    { dt: tA, src: a1 - 0.05, rate: 2.2 }, // cut the model's wait; the answer streams
+    { dt: tHover, src: cite - 0.55 }, // the p. 2 chip's preview; the click; the PDF jumps to the passage
+    { dt: t.partB, src: inView - 0.1, rate: 1.25 }, // part B: up on the abstract, the pointer goes to the yellow highlight
+    { dt: tType2, src: type2 - 0.06 }, // its passage is in the chat; the question types in
+    { dt: tTyped2, src: typed2, rate: 1.3 },
+    { dt: t.search, src: search - 0.04 }, // "Searching papers, 3 queries…", held so it can be read
+    { dt: t.search + 0.3, src: search + 0.26, hold: true },
+    { dt: tFetch, src: fetch - 0.06 }, // "Fetching 3 documents…"
+    { dt: tFetch + 0.3, src: Math.min(fetch + 0.24, fetchDone - 0.05), hold: true },
+    { dt: t.answer, src: a2 - 0.05, rate: 2.2 }, // the comparison streams
+    { dt: t.done, src: a2done, hold: true }, // the table, held
+    { dt: t.expand, src: expanded - 0.3 }, // the steps pill, clicked: every call
+    { dt: t.expand + 0.9, src: wheel2 - 0.03, rate: 1.3 }, // the chat brings the table back up under them
+    { dt: t.expand + 1.3, src: wheel2 + 0.6, hold: true },
+  ];
   const fig = b(s, 'figure', { x: 406, y: 335, width: 339, height: 174 });
   const passage = b(s, 'cited_passage', { x: 405, y: 127, width: 307, height: 23 });
   const claim = b(s, 'claim', { x: 288, y: 422, width: 453, height: 48 });
+  const chip = b(s, 'passage_chip', { x: 810, y: 774, width: 615, height: 47 });
+  const chatLow: Box = { x: 796, y: 430, width: 644, height: 470 }; // the question, the pills, the answer as it streams
+  const c0 = b(s, 'composer', { x: 803, y: 761, width: 629, height: 131 });
+  const composer = c0.y + c0.height + 6; // the message box's bottom edge
+  const chatEnd = union(b(s, 'steps_expanded', { x: 807, y: 391, width: 621, height: 131 }), b(s, 'answer2_expanded', { x: 803, y: 359, width: 629, height: 444 }));
   return {
     shot: s,
-    // the capture is 80 s (the real search took 30 s); each anchor is a cut on the music, captures play at 1×
-    edit: [
-      { dt: 0, src: m(s, 'drag_start', 1.54) - 0.11 }, // part A: Ctrl+drag the figure into the chat
-      { dt: 1.1, src: m(s, 'ask_typed', 5.71) - (B.send1 - 0.12 - 1.1) }, // the short question types in
-      { dt: B.send1 - 0.12, src: m(s, 'ask_sent', 6.72) - 0.12 }, // sent on the beat
-      { dt: B.send1 + 0.18, src: m(s, 'answer1_start', 8.01) + 0.4 }, // cut the model's wait; the answer streams
-      { dt: B.cite1 - 0.65, src: m(s, 'cite1_click', 17.6) - 0.65 }, // hover the p. 2 chip: its quote; the click on the beat
-      { dt: B.partB, src: m(s, 'passage_chip', 22.71) - (B.chip - B.partB) }, // part B: select the clause citing ref. 5 …
-      { dt: B.chip + 0.1, src: m(s, 'ask2_typed', 27.97) - (B.send2 - 0.25 - B.chip - 0.1) }, // … it lands in the chat; the question types in
-      { dt: B.send2 - 0.25, src: m(s, 'ask2_sent', 28.86) - 0.25 }, // sent
-      // the real tools are fast (the pills show for 0.3–0.5 s): each pill is held a moment so it can be read
-      { dt: B.send2 + 0.2, src: m(s, 'search_pill', 30.39) - 0.05 }, // "Searching papers for …"
-      { dt: B.send2 + 0.55, src: m(s, 'search_pill', 30.39) + 0.3, hold: true },
-      { dt: B.fetch - 0.3, src: m(s, 'fetch_pill', 32.09) - 0.25 }, // "1 step · searched online", then "Fetching arxiv:1908.06101…"
-      { dt: B.fetch + 0.15, src: m(s, 'fetch_pill', 32.09) + 0.2, hold: true },
-      { dt: B.fetch + 0.5, src: m(s, 'answer2_start', 33.58) - 0.05 }, // cut the reading: the explanation streams
-      { dt: B.expand - 0.25, src: m(s, 'steps_expanded', 47.15) - 0.25 }, // every step, expanded
-    ],
+    edit,
     cam: [
-      { dt: 0, c: z(union(fig, { x: 794, y: 300, width: 646, height: 600 }), 0.95, 1.25) },
-      { dt: B.cite1 + 0.6, c: z(pad(passage, 90, 70), 0.75, 2.2) }, // after the click: onto the cited passage
-      { dt: B.partB, c: z({ x: 280, y: 400, width: 1160, height: 500 }, 0.95, 1.3), jump: true }, // the clause and the chat, together
+      { dt: 0, c: HOME }, // from the bridge, which grows into the card at its normal framing
+      // the figure and the chat, its composer clear of the caption (the question types there)
+      { dt: 0.5, c: clearCaption(z(union(fig, { x: 794, y: 300, width: 646, height: 600 }), 0.95, 1.25), composer) },
+      { dt: t.cite1 + 0.5, c: z(pad(passage, 90, 70), 0.75, 2.2) }, // after the click: onto the cited passage
+      { dt: t.partB, c: clearCaption(z(pad(union(claim, chip), 30, 40), 0.95, 1.3), composer), jump: true }, // the highlight and the chat, together
+      { dt: t.send2 + 0.45, c: clearCaption(z(chatLow, 0.95, 1.5), composer - 40) }, // onto the chat: the agent's steps, then its answer
+      { dt: t.expand + 1.3, c: clearCaption(z(pad(chatEnd, 10, 10), 0.95, 1.5), chatEnd.y + chatEnd.height + 8) },
     ],
+    times: t,
   };
 };
 

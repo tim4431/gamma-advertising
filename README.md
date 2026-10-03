@@ -4,15 +4,16 @@
 
 | Music | On screen |
 |---|---|
-| 0–8 s | Abstract: today's apps (light Zotero, ChatGPT, Obsidian, Notion tiles): every paper goes into a new chat; which chat was it in?; the notes live in other apps, links broken; it all piles up. |
-| 8–11 s | Abstract, from the intro's big hit: the pile snaps into one Gamma window, paper, notes and AI linked by threads; it grows into the real app. |
-| 11–13 s | Real: annotate your PDF. |
-| 13–28 s | Real, `f11-ai-demo`: ask about a figure, the answer cites p. 2, one click back to the source; then select a claim citing reference 5 and ask the AI to read it: "Searching papers…", "Fetching arxiv:1908.06101…", the explanation, every step expanded. |
+| 0–8 s | Abstract: today's apps (light Zotero, ChatGPT, Obsidian, Notion tiles): every paper goes into a new chat; which chat was it in?; one paper tears in four, a piece landing in each app; it all piles up. |
+| 8–11 s | Abstract, from the intro's big hit: the pile lands as one Gamma window and holds ("Meet Gamma PDF"); paper, notes and AI link up; it grows into the real app. |
+| 11–28 s | Real, `f11-ai-demo`: ask about a figure, the answer cites p. 2, one click back to the source; then a click on a highlighted claim citing refs 3–5 and "Read refs 3–5 and compare what each one showed": "Searching papers, 3 queries…", "Fetching 3 documents…", a comparison table citing each reference, every step expanded. |
 | 28–33 s | Real, `f12-notes-flow`: the formula editor (autocomplete, live preview) runs into AI-native note editing (approval card, the equation lands). |
-| 33–44 s | The same page on iPad: `/page`, the pen draws the Rabi curve; edit together; Gamma with Zotero, Obsidian, Logseq (both ways) and Notion (import) and the formats; Codex (light) reading the library over MCP. |
+| 33–44 s | The same page on iPad: `/page`, the pen draws the Rabi curve; edit together; Gamma with Zotero, Obsidian, Logseq (both ways) and Notion (import) and the formats; ChatGPT (light desktop UI) asking Gamma over MCP while Gamma searches the library and reads papers and notes. |
 | 44–47 s | End card: Gamma PDF, the tagline, Available on Windows · macOS · Linux, gammapdf.com and github.com/tim4431/Gamma, the music credit. |
 
-**The AI shots (`f11-ai-demo`, `f12-notes-flow`) were recorded with a scripted model** (`tools/record/mock/*.mjs`): Gamma's own tools ran for real (the live paper search, the arXiv fetch, the note edit with its approval card); only the model's words were written in advance, grounded in the papers' text. The model chip reads "demo-model" / "scripted-notes". Before publishing, re-record them with a real model:
+Pacing: animations are quick (camera moves 0.45 s, card crossfades 0.4 s) and hold still at each stop so the words can be read. The AI answers in `f11-ai-demo` play at up to 2× where only text streams in (an anchor's `rate`).
+
+**The AI shots (`f11-ai-demo`, `f12-notes-flow`) were recorded with a scripted model** (`tools/record/mock/*.mjs`): Gamma's own tools ran for real (three live paper searches and three arXiv fetches run as batches, the note edit with its approval card); only the model's words were written in advance, each claim checked against the text Gamma fetched for that paper. The model chip reads "demo-model" / "scripted-notes". Before publishing, re-record them with a real model:
 
 ```
 GAMMA_E2E_DIST='D:/Codes/Github/gamma/artifacts/readme-media/dist' GAMMA_AI_KIND=anthropic GAMMA_AI_KEY=<key> node tools/record/f11-ai-demo.mjs
@@ -25,6 +26,8 @@ The long version (whole track) was dropped; it is in the history at tag `v3`.
 App and platform marks are the ones Gamma itself ships (`tools/gen-brands.py`: Simple Icons, CC0; Zotero's app icon; gammapdf.com's download-button paths).
 
 Captions always sit at the bottom; each scene change gets a 0.27 s warm-white flash over the crossfade.
+
+The MCP scene is drawn, not recorded: the user guide says any MCP client can search and read the library (Codex and Claude Code have the plugin); ChatGPT reaches it as a custom MCP connector.
 
 Clicks in the recordings get an amber ripple (positions found by `tools/find-clicks.py`, which locates the capture's arrow cursor at each click mark). Segments, takes and camera framings: `remotion/src/story/segments.ts`; the 47 s cut's timing: `remotion/src/story/real.ts`.
 

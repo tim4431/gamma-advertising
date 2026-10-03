@@ -9,14 +9,29 @@
 // sends it. The answer streams with a p. 2 citation on a verbatim caption
 // quote; hovering the chip previews the quote, clicking it jumps the PDF to
 // the highlighted passage.
-// Part B, a cited paper. The PDF scrolls to page 1's abstract; a drag
-// selects the clause "hyperfine states are used for robust quantum
+// Part B, three cited papers compared. Off camera, before the capture, the
+// abstract's clause "hyperfine states are used for robust quantum
 // information storage, and excitation into Rydberg states is used for
-// entanglement generation³⁻⁵" (a "PDF passage" chip in the chat); the user
-// asks "Read reference 5 and explain how it stores qubits." The agent
-// searches the registries (search_papers) and reads arXiv 1908.06101
-// (fetch_paper) while the steps pill names each step; the answer names the
-// paper and explains it. A click on the steps pill expands every call.
+// entanglement generation³⁻⁵" became a yellow highlight (selected, then the
+// selection toolbar's first colour, as f1-highlight.mjs does; the selection,
+// its chat chip and the Notes panel cleared again). In the take the PDF
+// scrolls up to page 1's abstract and a plain click on the highlight puts
+// its quote in the chat (the "PDF passage" chip); the user asks "Read refs
+// 3–5 and compare what each one showed." The agent searches the registries
+// for the three titles in one batch ("Searching papers, 3 queries…"), reads
+// the three arXiv copies the searches listed in another ("Fetching 3
+// documents…"), and answers with a short table, one row per paper, each
+// citing its reference entry on p. 6. A click on the steps pill expands
+// every call.
+// The scripted searches are narrowed to published articles (all three are
+// journal papers), which asks OpenAlex and Crossref and skips arXiv's own
+// search API (on this machine it answers 429 or hangs to its 20 s
+// timeout); OpenAlex's records carry the arXiv copy's id, and the PDFs come
+// from arxiv.org. The take is refused (no timing.json) unless every check
+// below holds: the highlight was there before the take and the click on it
+// made the chip; both batches ran without error; each paper's title is in
+// its own fetched text and every claim the table makes about it matches
+// that text; each row cites its p. 6 entry exactly; the capture is smooth.
 //
 // Runs Gamma's isolated e2e backend (harness Server: free port, throwaway
 // data dir, registry lookups on so search_papers reaches Crossref / arXiv /
@@ -36,13 +51,14 @@
 //
 //   GAMMA_E2E_DIST=D:\Codes\Github\gamma\artifacts\readme-media\dist node tools/record/f11-ai-demo.mjs --mock
 // Options: --inspect (set up, screenshot, stop before the take), F11_OUT
-// (another output folder), F11_DEBUG (a folder for the saved chat, the p. 6
-// jump and an unverified timing), F11_CPS (the scripted model's characters per
-// second, default 50), F11_MODEL_ID (the scripted model's id, default
-// demo-model), F11_QUALITY (the frames' JPEG quality, default 85: at 90 the
-// text-dense frames of Part B take long enough to encode and send that the
-// screencast falls under 30 fps), F11_TRACE (with F11_DEBUG: a Chrome trace
-// of the take).
+// (another output folder), F11_DEBUG (a folder for the saved chat, the
+// fetched papers' texts, the p. 6 jump and an unverified timing), F11_CPS
+// (the scripted model's characters per second, default 120), F11_MODEL_ID
+// (the scripted model's id, default demo-model), F11_QUALITY (the frames'
+// JPEG quality, default 85: at 90 the text-dense frames of Part B take long
+// enough to encode and send that the screencast falls under 30 fps),
+// F11_LAYER=dot (only the 1 px keep-alive, not the full-window one),
+// F11_TRACE (with F11_DEBUG: a Chrome trace of the take).
 // Writes footage/f11-ai-demo/{frames/, final.png, contact.png, timing.json};
 // timing.json last, once the take is verified (failure.png on failure).
 import fs from 'node:fs';
@@ -55,7 +71,7 @@ import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 import { chromium, VIEW, RETINA, addCursor, openChat, CURATED } from '../../../gamma/tools/readme-media/runtime.mjs';
 import { Server, Account } from '../../../gamma/frontend/tests/e2e/harness.mjs';
-import { REFERENCE, QUOTES, GROUNDING, folded } from './mock/ai-demo-model.mjs';
+import { REFS, QUOTES, GROUNDING, TITLES, YEARS, ASKS_REFS, folded } from './mock/ai-demo-model.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '../..');
@@ -72,14 +88,16 @@ if (!process.env.GAMMA_E2E_DIST) throw new Error('Set GAMMA_E2E_DIST to the priv
 
 const pageId = CURATED.atoms;
 const QUESTION1 = 'What do panels c and d show?';
-const QUESTION2 = 'Read reference 5 and explain how it stores qubits.';
+const QUESTION2 = 'Read refs 3–5 and compare what each one showed.';
+if (!ASKS_REFS.test(QUESTION2)) throw new Error('The scripted model does not recognise QUESTION2');
 // The abstract's clause (f6-reference.mjs): from "hyperfine" to the end of
 // its superscript citation "3–5", over three lines.
 const PASSAGE = { from: 'hyperfine states are', line2: 'used for robust quantum information storage',
   line3: 'used for entanglement generation', sup: /^\s*3\s*[–-]\s*5\s*$/ };
 const PASSAGE_RE = /^hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation\s*3\s*[–-]\s*5$/;
-const TYPE_MS = 52;          // typing cadence (ms per key, jittered)
+const TYPE_MS = 30;          // typing cadence (ms per key, jittered 0.85-1.15)
 const QUALITY = Number(process.env.F11_QUALITY || 85); // the frames' JPEG quality
+const FULL_LAYER = process.env.F11_LAYER !== 'dot';    // the full-window keep-alive (f12-notes-flow.mjs)
 const SASH_X = 790;          // the README capture's split: PDF left, chat right
 const round = (v) => Math.round(v * 1000) / 1000;
 const plain = (b) => b && { x: +b.x.toFixed(1), y: +b.y.toFixed(1), width: +b.width.toFixed(1), height: +b.height.toFixed(1) };
@@ -108,7 +126,7 @@ if (!MOCK) {
 // recorder's event loop. Resolves {port, proc, log()}.
 function startMockModel() {
   const proc = spawn(process.execPath, [path.join(HERE, 'mock/ai-demo-model.mjs'), '--page', pageId,
-    '--cps', process.env.F11_CPS || '50', '--model', process.env.F11_MODEL_ID || 'demo-model'], { stdio: ['ignore', 'pipe', 'inherit'] });
+    '--cps', process.env.F11_CPS || '120', '--model', process.env.F11_MODEL_ID || 'demo-model'], { stdio: ['ignore', 'pipe', 'inherit'] });
   return new Promise((resolve, reject) => {
     let out = '';
     proc.on('error', reject);
@@ -118,7 +136,8 @@ function startMockModel() {
       const m = out.match(/\{"port":(\d+)\}/);
       if (m) {
         const port = Number(m[1]);
-        resolve({ port, proc, log: async () => (await fetch(`http://127.0.0.1:${port}/__log`)).json() });
+        resolve({ port, proc, log: async () => (await fetch(`http://127.0.0.1:${port}/__log`)).json(),
+          results: async () => (await fetch(`http://127.0.0.1:${port}/__results`)).json() });
       }
     });
   });
@@ -176,6 +195,13 @@ async function launchBrowser() {
 //   frames coming without a visible change. (The compositor still skips
 //   frames now and then while nothing on screen changes; the take's gap
 //   check below compares the frames on either side of each gap.)
+// - f12-notes-flow.mjs's full-window keep-alive besides the dot (`full`):
+//   while a small region redraws on every key or streamed token, the
+//   screencast samples at that cadence and then drops frames for ~0.13 s at
+//   a time and ~0.27 s after the last key. A white layer at opacity
+//   0.001-0.002 over the whole window damages every frame at 60 Hz, so the
+//   whole window is what it samples. It lightens the darkest text by under
+//   half a level: invisible.
 // - The frames stay in memory until the capture stops: no 30 MB/s of new
 //   files for the system to scan and index while the browser encodes the
 //   next frames. (Spills to disk past 3 GB.)
@@ -191,11 +217,20 @@ ws.onopen = () => send('Page.startScreencast', { format: 'jpeg', quality, maxWid
 ws.onerror = e => { if (stopping) return; error = String(e.message || e.type); if (id <= 1) parentPort.postMessage({ error }); };
 ws.onmessage = ({ data }) => {
   if (stopping) return;
+  // A frame is acknowledged before its 5 MB of JSON are parsed, so the
+  // browser can go on to the next one meanwhile (its sessionId is the last
+  // field: base64 holds no quote).
+  let acked = false;
+  if (typeof data === 'string' && data.startsWith('{"method":"Page.screencastFrame"')) {
+    const k = data.lastIndexOf('"sessionId":');
+    const sessionId = k > 0 ? parseInt(data.slice(k + 12, k + 32), 10) : NaN;
+    if (Number.isFinite(sessionId)) { send('Page.screencastFrameAck', { sessionId }); acked = true; }
+  }
   const m = JSON.parse(data);
   if (m.error) error = m.error.message;
   if (m.id === 1) parentPort.postMessage({ error });
   if (m.method !== 'Page.screencastFrame') return;
-  send('Page.screencastFrameAck', { sessionId: m.params.sessionId });
+  if (!acked) send('Page.screencastFrameAck', { sessionId: m.params.sessionId });
   const file = String(frames.length).padStart(6, '0') + '.jpg';
   frames.push({ t: (m.params.metadata.timestamp * 1000 - t0) / 1000, file });
   const jpeg = Buffer.from(m.params.data, 'base64');
@@ -212,17 +247,23 @@ parentPort.on('message', async () => {
   parentPort.postMessage({ frames, error });
 });
 `;
-async function startCapture(page, dir, { quality = 90 } = {}) {
+async function startCapture(page, dir, { quality = 90, full = false } = {}) {
   const port = page.context().browser().__cdpPort;
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
-  await page.evaluate(() => {
+  await page.evaluate((full) => {
     const d = document.createElement('div');
     d.id = '__keepalive';
     d.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;background:#000;opacity:.004;pointer-events:none;z-index:2147483647';
     document.body.appendChild(d);
     d.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-0.5px)' }], { duration: 400, iterations: Infinity, direction: 'alternate' });
-  });
+    if (!full) return;
+    const w = document.createElement('div');
+    w.id = '__keepalive_full';
+    w.style.cssText = 'position:fixed;inset:0;background:#fff;opacity:.001;pointer-events:none;z-index:2147483646';
+    document.body.appendChild(w);
+    w.animate([{ opacity: 0.001 }, { opacity: 0.002 }], { duration: 400, iterations: Infinity, direction: 'alternate' });
+  }, full);
   const session = await page.context().newCDPSession(page);
   const { targetInfo } = await session.send('Target.getTargetInfo');
   await session.detach();
@@ -244,7 +285,7 @@ async function startCapture(page, dir, { quality = 90 } = {}) {
     worker.postMessage('stop');
     const { frames, error } = await done;
     await worker.terminate();
-    await page.evaluate(() => document.getElementById('__keepalive')?.remove()).catch(() => {});
+    await page.evaluate(() => { for (const id of ['__keepalive', '__keepalive_full']) document.getElementById(id)?.remove(); }).catch(() => {});
     if (error) throw new Error(error);
     if (frames.length < 2) throw new Error('The screencast delivered no frames');
     fs.writeFileSync(path.join(dir, 'frames.json'), JSON.stringify({ ...size, scale: VIEW.scale, frames }));
@@ -348,6 +389,178 @@ try {
   const input = page.locator('.chatInput');
   await input.waitFor();
   if (await page.locator('.chatSetup').count()) throw new Error('The chat shows the setup card: no AI connection is visible to it');
+
+  // The capture clock (0 until the capture runs) and the pointer helpers.
+  let pointer = [700, 640];
+  let t0wall = 0;
+  const at = () => (capture ? round(capture.clock()) : 0);
+  const toClock = (ms) => round((ms - t0wall) / 1000);
+  // When the pointer moved, the wheel turned or a key went down (capture
+  // clock): a gap in the frames around one of them is a stutter.
+  const inputs = [];
+  // Time-paced pointer samples, 16 ms apart, eased (record-ink.mjs): smooth
+  // on any machine. `snap` places each sample.
+  async function motion(points, duration, ease = true, snap = (p) => p) {
+    const start = performance.now();
+    const n = Math.max(1, Math.ceil(duration / 16));
+    const lens = points.slice(1).map((q, i) => Math.hypot(q[0] - points[i][0], q[1] - points[i][1]));
+    const total = lens.reduce((a, b) => a + b, 0) || 1;
+    for (let i = 1; i <= n; i++) {
+      let u = i / n;
+      if (ease) u = u * u * (3 - 2 * u);
+      let d = u * total, j = 0;
+      while (j < lens.length - 1 && d > lens[j]) d -= lens[j++];
+      const f = lens[j] ? Math.min(1, d / lens[j]) : 1;
+      pointer = snap(points[j].map((v, k) => v + (points[j + 1][k] - v) * f));
+      await page.mouse.move(...pointer);
+      if (capture) inputs.push(at());
+      const remaining = start + duration * i / n - performance.now();
+      if (remaining > 0) await page.waitForTimeout(remaining);
+    }
+  }
+  const glide = (to, ms = 500) => motion([pointer, to], ms);
+  const center = (b) => [b.x + b.width / 2, b.y + b.height / 2];
+  async function when(fn, what, timeout = 8000) {
+    const start = performance.now();
+    while (performance.now() - start < timeout) {
+      if (await fn()) return at();
+      await page.waitForTimeout(16);
+    }
+    throw new Error(`Timed out waiting for ${what}`);
+  }
+  const press = async () => { await page.mouse.down(); await page.waitForTimeout(70); await page.mouse.up(); };
+  const hold = (s) => page.waitForTimeout(s * 1000);
+  const union = (bs) => {
+    bs = bs.filter((b) => b && b.width > 0);
+    if (!bs.length) return null;
+    const x = Math.min(...bs.map((b) => b.x)), y = Math.min(...bs.map((b) => b.y));
+    return { x, y, width: Math.max(...bs.map((b) => b.x + b.width)) - x, height: Math.max(...bs.map((b) => b.y + b.height)) - y };
+  };
+  // The PDF's scroller, and the scrollTop that puts the clause's first line
+  // at 44% of the PDF's height.
+  const planClauseScroll = () => page.evaluate((from) => {
+    const span = [...document.querySelectorAll('[data-page="1"] .textLayer span')].find((s) => !s.childElementCount && s.textContent.includes(from));
+    if (!span) return null;
+    let sc = span.parentElement;
+    while (sc && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+    if (!sc) return null;
+    const sr = sc.getBoundingClientRect(), r = span.getBoundingClientRect();
+    const to = Math.max(0, sc.scrollTop + (r.top - sr.top) - sr.height * 0.44);
+    sc.setAttribute('data-f11-scroller', '');
+    return { from: sc.scrollTop, to };
+  }, PASSAGE.from);
+  const viewerBox = () => page.locator('.pdfViewer').first().boundingBox();
+
+  // ---- off camera: the clause becomes a yellow highlight ---------------------
+  // As f1-highlight.mjs makes one: a drag selects the clause (f6-reference's
+  // path: right along its first line, down onto the second, then down-left
+  // to the period after "3–5"), then the selection toolbar's first colour.
+  const hlBefore = await page.locator('[data-hl-id]').evaluateAll((es) => [...new Set(es.map((e) => e.dataset.hlId))]);
+  const setupPlan = await planClauseScroll();
+  if (!setupPlan) throw new Error('The PDF scroller or the abstract clause was not found');
+  await page.evaluate((to) => { document.querySelector('[data-f11-scroller]').scrollTop = to; }, setupPlan.to);
+  await page.waitForTimeout(900);
+  await page.locator('[data-page="1"] .textLayer span').first().waitFor();
+  const geo = await page.evaluate((P) => {
+    const spans = [...document.querySelectorAll('[data-page="1"] .textLayer span')].filter((s) => !s.childElementCount);
+    const bx = (el) => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height }; };
+    const charBox = (el, i) => { const r = document.createRange(); r.setStart(el.firstChild, i); r.setEnd(el.firstChild, i + 1); return bx(r); };
+    const a = spans.find((s) => s.textContent.includes(P.from));
+    const b = spans.find((s) => s.textContent.includes(P.line2));
+    const ci = spans.findIndex((s) => s.textContent.includes(P.line3));
+    const si = ci >= 0 ? spans.findIndex((s, i) => i > ci && i < ci + 4 && new RegExp(P.sup).test(s.textContent)) : -1;
+    const sup = spans[si], next = spans[si + 1];
+    if (!a || !b || !sup || !next || !next.textContent.startsWith('.')) return null;
+    return { first: charBox(a, a.textContent.indexOf(P.from)), sup: bx(sup), dot: charBox(next, 0), rest: bx(next),
+      lineA: bx(a), lineB: bx(b), lineC: bx(spans[ci]) };
+  }, { ...PASSAGE, sup: PASSAGE.sup.source });
+  if (!geo) throw new Error('The abstract clause was not found in the text layer');
+  {
+    const v = await viewerBox();
+    for (const k of ['first', 'dot']) if (geo[k].y < v.y || geo[k].y + geo[k].height > v.y + v.height) throw new Error('The clause is not in view for the highlight');
+  }
+  const P0 = [geo.first.x + Math.min(1.5, geo.first.width * 0.3), geo.first.y + geo.first.height / 2];
+  const P1 = [geo.lineA.x + geo.lineA.width - 6, geo.lineA.y + geo.lineA.height / 2];
+  const P2 = [Math.min(P1[0], geo.lineB.x + geo.lineB.width) - 8, geo.lineB.y + geo.lineB.height / 2];
+  // The end: inside the period after "3–5", before its middle, on whole
+  // pixels (the input lands on integer CSS px; a point a fraction left of the
+  // period falls between spans, and pdf.js then selects to the page's end).
+  let endX = Math.floor(geo.dot.x + geo.dot.width * 0.45);
+  if (endX <= geo.dot.x) endX = Math.ceil(geo.dot.x + 0.01);
+  const endY = Math.round(geo.rest.y + geo.rest.height / 2);
+  // The point must hit the span that starts with the period.
+  for (let i = 0; i < 3; i++) {
+    const hit = await page.evaluate(([x, y]) => document.elementsFromPoint(x, y).some((el) => el.matches?.('.textLayer span') && el.textContent.startsWith('.') && !el.childElementCount), [endX, endY]);
+    if (hit) break;
+    endX += 1;
+  }
+  const P3 = [endX, endY];
+  // Every sample keeps to the nearest of the clause's three lines: a sample
+  // between lines lands on no glyph and pdf.js flashes a selection elsewhere.
+  const bands = [geo.lineA, geo.lineB, geo.lineC].map((b) => ({ y0: b.y + 2, y1: b.y + b.height - 2, x0: b.x + 1, x1: b.x + b.width - 1 }));
+  bands[2].x1 = geo.rest.x + geo.rest.width - 1;
+  const onLine = ([x, y]) => {
+    const band = bands.reduce((best, b) => {
+      const d = y < b.y0 ? b.y0 - y : y > b.y1 ? y - b.y1 : 0;
+      return d < best.d ? { b, d } : best;
+    }, { b: null, d: Infinity }).b;
+    return [Math.min(band.x1, Math.max(band.x0, x)), Math.min(band.y1, Math.max(band.y0, y))];
+  };
+  await glide(P0, 250);
+  await page.waitForTimeout(120);
+  await page.mouse.down();
+  await motion([P0, P1, P2, P3], 700, true, onLine);
+  await page.waitForTimeout(60);
+  await page.mouse.up();
+  const selected = (await page.evaluate(() => window.getSelection()?.toString() || '')).replace(/\s+/g, ' ').trim();
+  if (!PASSAGE_RE.test(selected)) throw new Error(`The drag selected ${JSON.stringify(selected)}`);
+  const colorBtn = page.locator('.plainTip .colorBtn').first();
+  await colorBtn.waitFor();
+  await page.waitForTimeout(250);
+  await glide(center(await colorBtn.boundingBox()), 250);
+  await page.waitForTimeout(80);
+  await press();
+  const newHl = () => page.locator('[data-page="1"] [data-hl-id]').evaluateAll((es, before) =>
+    es.map((e) => e.dataset.hlId).find((id) => !before.includes(id)) || null, hlBefore);
+  await when(newHl, 'the yellow highlight', 8000);
+  const hlId = await newHl();
+  const hlSel = `[data-hl-id="${hlId}"]`;
+  await page.waitForTimeout(500);
+  verified.highlight = { id: hlId, selected,
+    page: await page.locator(hlSel).first().evaluate((el) => el.closest('[data-page]')?.getAttribute('data-page')),
+    color: await page.locator(hlSel).first().evaluate((el) => getComputedStyle(el).backgroundColor),
+    tipLeft: await page.locator('.plainTip').count(),
+    notesOpened: await notesClose.isVisible(),
+    chips: await page.locator('.chatSelChip').evaluateAll((es) => es.map((e) => e.className.replace('chatSelChip', '').trim() + ': '
+      + (e.querySelector('.chatSelChipLabel')?.textContent || '').trim())) };
+  // Then back to the take's start: no selection, no chip in the composer,
+  // the Notes panel closed.
+  await page.evaluate(() => window.getSelection()?.removeAllRanges());
+  if (await notesClose.isVisible()) await notesClose.click();
+  for (let i = 0; i < 8; i++) {
+    const close = page.locator('.chatSelChip .chatSelChipClose').first();
+    if (!await close.count()) break;
+    await close.click();
+    await page.waitForTimeout(200);
+  }
+  await page.mouse.move(...(pointer = [700, 640]));
+  await page.waitForTimeout(400);
+  if (await page.locator('.chatSelChip, .chatImgPreview').count()) throw new Error('The composer still shows a chip after the highlight was made');
+  if (await notesClose.isVisible()) throw new Error('The Notes panel is open after the highlight was made');
+  if (await page.evaluate(() => (window.getSelection()?.toString() || '').trim())) throw new Error('A selection is left after the highlight was made');
+  // The highlight is saved, with its block in the (closed) notes.
+  {
+    const find = (node) => node?.properties?.highlight_id === hlId ? node : (node?.children || []).map(find).find(Boolean);
+    let saved;
+    for (let i = 0; i < 20 && !saved; i++) {
+      if (i) await page.waitForTimeout(250);
+      saved = find((await account.api(`/api/blocks/${pageId}/subtree`)).block);
+    }
+    verified.highlight.block = saved?.id || null;
+    verified.highlight.blockText = String(saved?.content || '').slice(0, 300);
+  }
+  if (!verified.highlight.block) throw new Error('No saved block carries the new highlight');
+
   // The README capture's split (record-native-agentic.mjs): the sash to x = 790.
   const sash = page.locator('[role="separator"][data-panel-group-direction="horizontal"]').first();
   const sb = await sash.boundingBox();
@@ -383,13 +596,25 @@ try {
   const box = { x: sheet.x + sheet.width * 0.515, y: sheet.y + sheet.width * 0.365, width: sheet.width * 0.43, height: sheet.width * 0.22 };
   framing.figure = plain(box);
   if (box.y < framing.pdf.y || box.y + box.height > framing.pdf.y + framing.pdf.height) throw new Error('Fig. 1c,d is not in the first view');
+  // The highlight waits on page 1, out of the first view.
+  const hlInView = () => page.evaluate((sel) => {
+    const v = document.querySelector('.pdfViewer').getBoundingClientRect();
+    return [...document.querySelectorAll(sel)].some((e) => {
+      const b = e.getBoundingClientRect();
+      return b.width > 0 && b.height > 0 && b.bottom > v.top && b.top < v.bottom && b.right > v.left && b.left < v.right;
+    });
+  }, hlSel);
+  verified.highlight.inFirstView = await hlInView();
+  if (verified.highlight.inFirstView) throw new Error('The highlight shows in the first view');
+  if (await page.locator('.chatSelChip, .chatImgPreview').count()) throw new Error('The composer shows a chip at the start');
+  if (await notesClose.isVisible()) throw new Error('The Notes panel is open at the start');
   if (INSPECT) {
     await page.screenshot({ path: path.join(OUT, 'inspect.png') });
-    console.log(JSON.stringify({ framing, sheet }, null, 1));
+    console.log(JSON.stringify({ framing, sheet, highlight: verified.highlight }, null, 1));
     throw Object.assign(new Error('inspect'), { inspect: true });
   }
 
-  let pointer = [box.x - 140, box.y + box.height + 150];
+  pointer = [box.x - 140, box.y + box.height + 150];
   await page.mouse.move(...pointer);
   await page.waitForTimeout(1000);
 
@@ -423,46 +648,9 @@ try {
   const TRACE = process.env.F11_TRACE && DEBUG;
   if (TRACE) await browser.startTracing(page, { path: path.join(DEBUG, 'trace.json'), screenshots: false,
     categories: ['gpu.capture', 'media', 'viz', 'toplevel', 'devtools.timeline', 'cc'] });
-  capture = await startCapture(page, path.join(OUT, 'frames'), { quality: QUALITY });
+  capture = await startCapture(page, path.join(OUT, 'frames'), { quality: QUALITY, full: FULL_LAYER });
   if (TRACE) await page.evaluate(() => performance.mark('f11-capture-start'));
-  const t0wall = Date.now() - capture.clock() * 1000;
-  const at = () => round(capture.clock());
-  const toClock = (ms) => round((ms - t0wall) / 1000);
-  // When the pointer moved, the wheel turned or a key went down (capture
-  // clock): a gap in the frames around one of them is a stutter.
-  const inputs = [];
-  // Time-paced pointer samples, 16 ms apart, eased (record-ink.mjs): smooth
-  // on any machine. `snap` places each sample.
-  async function motion(points, duration, ease = true, snap = (p) => p) {
-    const start = performance.now();
-    const n = Math.max(1, Math.ceil(duration / 16));
-    const lens = points.slice(1).map((q, i) => Math.hypot(q[0] - points[i][0], q[1] - points[i][1]));
-    const total = lens.reduce((a, b) => a + b, 0) || 1;
-    for (let i = 1; i <= n; i++) {
-      let u = i / n;
-      if (ease) u = u * u * (3 - 2 * u);
-      let d = u * total, j = 0;
-      while (j < lens.length - 1 && d > lens[j]) d -= lens[j++];
-      const f = lens[j] ? Math.min(1, d / lens[j]) : 1;
-      pointer = snap(points[j].map((v, k) => v + (points[j + 1][k] - v) * f));
-      await page.mouse.move(...pointer);
-      inputs.push(at());
-      const remaining = start + duration * i / n - performance.now();
-      if (remaining > 0) await page.waitForTimeout(remaining);
-    }
-  }
-  const glide = (to, ms = 500) => motion([pointer, to], ms);
-  const center = (b) => [b.x + b.width / 2, b.y + b.height / 2];
-  async function when(fn, what, timeout = 8000) {
-    const start = performance.now();
-    while (performance.now() - start < timeout) {
-      if (await fn()) return at();
-      await page.waitForTimeout(16);
-    }
-    throw new Error(`Timed out waiting for ${what}`);
-  }
-  const press = async () => { await page.mouse.down(); await page.waitForTimeout(70); await page.mouse.up(); };
-  const hold = (s) => page.waitForTimeout(s * 1000);
+  t0wall = Date.now() - capture.clock() * 1000;
   // A wheel scroll of the chat transcript under the pointer, eased, in
   // 16 ms steps: by `dy` px, or down to its end. The chat follows a reply
   // only while it is scrolled to the end (ChatDock: any upward scroll, even
@@ -488,14 +676,23 @@ try {
   }
   let seed = 3;
   const jitter = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // Smooth, fast typing: TYPE_MS per key with a gentle jitter, on a schedule
+  // from the first key (a slow round trip for one key does not push the
+  // rest back), a few ms more after a space.
+  const typing = [];
   async function typeText(text) {
+    const start = performance.now();
+    let due = 0;
     for (const ch of text) {
       await page.keyboard.type(ch);
       inputs.push(at());
-      await page.waitForTimeout(TYPE_MS * (0.6 + 0.8 * jitter()) + (ch === ' ' ? 25 : 0));
+      typing.push(round(performance.now() - start) / 1000);
+      due += TYPE_MS * (0.85 + 0.3 * jitter()) + (ch === ' ' ? 4 : 0);
+      const wait = start + due - performance.now();
+      if (wait > 1) await page.waitForTimeout(wait);
     }
+    return round((performance.now() - start) / text.length);
   }
-  // Waits for the streaming reply (the last AI row) to finish.
   // Waits for the streaming reply (the last AI row) to finish. `follow`:
   // the pointer rests on the chat and wheels it down whenever the reply
   // grows past its end (the chat itself stops following when a live row it
@@ -566,7 +763,7 @@ try {
   marks.input_click = at();
   if (!await input.evaluate((el) => el === document.activeElement)) throw new Error('The message box did not take the focus');
   marks.type_start = at();
-  await typeText(QUESTION1);
+  verified.typing = { msPerKey1: await typeText(QUESTION1) };
   marks.ask_typed = at();
   if (await input.inputValue() !== QUESTION1) throw new Error(`The message box holds ${JSON.stringify(await input.inputValue())}`);
   await hold(0.3);
@@ -616,18 +813,7 @@ try {
   await hold(0.6);
 
   // 6. Up to page 1's abstract: an eased scroll of the PDF, the pointer on it.
-  const scrollPlan = await page.evaluate((from) => {
-    const span = [...document.querySelectorAll('[data-page="1"] .textLayer span')].find((s) => !s.childElementCount && s.textContent.includes(from));
-    if (!span) return null;
-    let sc = span.parentElement;
-    while (sc && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
-    if (!sc) return null;
-    const sr = sc.getBoundingClientRect(), r = span.getBoundingClientRect();
-    // The clause's first line at 44% of the PDF's height.
-    const to = Math.max(0, sc.scrollTop + (r.top - sr.top) - sr.height * 0.44);
-    sc.setAttribute('data-f11-scroller', '');
-    return { from: sc.scrollTop, to };
-  }, PASSAGE.from);
+  const scrollPlan = await planClauseScroll();
   if (!scrollPlan) throw new Error('The PDF scroller or the abstract clause was not found');
   marks.scroll_to_claim = at();
   await page.evaluate(({ to, ms }) => {
@@ -650,71 +836,38 @@ try {
   await when(() => page.evaluate(() => window.__f11scroll === true), 'the scroll to the abstract', 5000);
   marks.claim_in_view = at();
   await page.locator('[data-page="1"] .textLayer span').first().waitFor();
-  await hold(0.5);
+  const hlEls = page.locator(hlSel);
+  await when(async () => (await hlEls.count()) > 0 && await hlEls.first().isVisible(), 'the highlight on page 1', 5000);
+  await hold(0.4);
 
-  // 7. Drag-select the clause (f6-reference.mjs): right along its first
-  // line, down onto the second, then down-left to the period after "3–5".
-  const geo = await page.evaluate((P) => {
-    const spans = [...document.querySelectorAll('[data-page="1"] .textLayer span')].filter((s) => !s.childElementCount);
-    const bx = (el) => { const b = el.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height }; };
-    const charBox = (el, i) => { const r = document.createRange(); r.setStart(el.firstChild, i); r.setEnd(el.firstChild, i + 1); return bx(r); };
-    const a = spans.find((s) => s.textContent.includes(P.from));
-    const b = spans.find((s) => s.textContent.includes(P.line2));
-    const ci = spans.findIndex((s) => s.textContent.includes(P.line3));
-    const si = ci >= 0 ? spans.findIndex((s, i) => i > ci && i < ci + 4 && new RegExp(P.sup).test(s.textContent)) : -1;
-    const sup = spans[si], next = spans[si + 1];
-    if (!a || !b || !sup || !next || !next.textContent.startsWith('.')) return null;
-    return { first: charBox(a, a.textContent.indexOf(P.from)), sup: bx(sup), dot: charBox(next, 0), rest: bx(next),
-      lineA: bx(a), lineB: bx(b), lineC: bx(spans[ci]) };
-  }, { ...PASSAGE, sup: PASSAGE.sup.source });
-  if (!geo) throw new Error('The abstract clause was not found in the text layer');
-  for (const k of ['first', 'dot']) if (geo[k].y < framing.pdf.y || geo[k].y + geo[k].height > framing.pdf.y + framing.pdf.height) throw new Error('The clause is not in view after the scroll');
-  const P0 = [geo.first.x + Math.min(1.5, geo.first.width * 0.3), geo.first.y + geo.first.height / 2];
-  const P1 = [geo.lineA.x + geo.lineA.width - 6, geo.lineA.y + geo.lineA.height / 2];
-  const P2 = [Math.min(P1[0], geo.lineB.x + geo.lineB.width) - 8, geo.lineB.y + geo.lineB.height / 2];
-  // The end: inside the period after "3–5", before its middle, on whole
-  // pixels (the input lands on integer CSS px; a point a fraction left of the
-  // period falls between spans, and pdf.js then selects to the page's end).
-  let endX = Math.floor(geo.dot.x + geo.dot.width * 0.45);
-  if (endX <= geo.dot.x) endX = Math.ceil(geo.dot.x + 0.01);
-  const endY = Math.round(geo.rest.y + geo.rest.height / 2);
-  // The point must hit the span that starts with the period.
-  for (let i = 0; i < 3; i++) {
-    const hit = await page.evaluate(([x, y]) => document.elementsFromPoint(x, y).some((el) => el.matches?.('.textLayer span') && el.textContent.startsWith('.') && !el.childElementCount), [endX, endY]);
-    if (hit) break;
-    endX += 1;
+  // 7. A plain click on the yellow highlight: Gamma puts its quote in the
+  // chat as the "PDF passage" chip (App.jsx addHighlightToChat).
+  const hlRects = await hlEls.evaluateAll((es) => es.map((e) => { const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height }; }).filter((b) => b.width > 1));
+  framing.claim = plain(union(hlRects));
+  if (framing.claim.y < framing.pdf.y || framing.claim.y + framing.claim.height > framing.pdf.y + framing.pdf.height) throw new Error('The highlight is not in view after the scroll');
+  // On the clause's longest line, a little left of its middle, where the
+  // highlight (not the text layer) takes the click.
+  const line = hlRects.reduce((a, b) => (b.width > a.width ? b : a));
+  const onHl = ([x, y]) => page.evaluate(({ x, y, id }) => document.elementFromPoint(x, y)?.closest?.('[data-hl-id]')?.getAttribute('data-hl-id') === id, { x, y, id: hlId });
+  let target = null;
+  for (const f of [0.42, 0.34, 0.5, 0.6, 0.25, 0.7]) {
+    const p = [Math.round(line.x + line.width * f), Math.round(line.y + line.height / 2)];
+    if (await onHl(p)) { target = p; break; }
   }
-  const P3 = [endX, endY];
-  marks.select_start = at();
-  await glide(P0, 600);
-  await hold(0.18);
-  await page.mouse.down();
-  marks.select_drag = at();
-  // Every sample keeps to the nearest of the clause's three lines: a sample
-  // between lines lands on no glyph and pdf.js flashes a selection elsewhere.
-  const bands = [geo.lineA, geo.lineB, geo.lineC].map((b) => ({ y0: b.y + 2, y1: b.y + b.height - 2, x0: b.x + 1, x1: b.x + b.width - 1 }));
-  bands[2].x1 = geo.rest.x + geo.rest.width - 1;
-  const onLine = ([x, y]) => {
-    const band = bands.reduce((best, b) => {
-      const d = y < b.y0 ? b.y0 - y : y > b.y1 ? y - b.y1 : 0;
-      return d < best.d ? { b, d } : best;
-    }, { b: null, d: Infinity }).b;
-    return [Math.min(band.x1, Math.max(band.x0, x)), Math.min(band.y1, Math.max(band.y0, y))];
-  };
-  await motion([P0, P1, P2, P3], 1100, true, onLine);
-  await hold(0.06);
-  await page.mouse.up();
-  marks.select_end = at();
-  const selected = (await page.evaluate(() => window.getSelection()?.toString() || '')).replace(/\s+/g, ' ').trim();
-  if (!PASSAGE_RE.test(selected)) throw new Error(`The drag selected ${JSON.stringify(selected)}`);
-  framing.claim = plain(await page.evaluate(() => {
-    const rs = [...window.getSelection().getRangeAt(0).getClientRects()].filter((r) => r.width > 1);
-    const x = Math.min(...rs.map((r) => r.left)), y = Math.min(...rs.map((r) => r.top));
-    return { x, y, width: Math.max(...rs.map((r) => r.right)) - x, height: Math.max(...rs.map((r) => r.bottom)) - y };
-  }));
+  if (!target) throw new Error('No point on the highlight takes a click');
+  await glide(target, 700);
+  await hold(0.25);
+  if (!await onHl(target)) throw new Error('The pointer is not on the highlight');
   const passageChip = page.locator('.chatSelChip').filter({ has: page.locator('.chatSelChipLabel', { hasText: 'PDF passage' }) }).first();
+  const chipsBefore = await page.locator('.chatSelChip').count();
+  marks.hl_click = at();
+  await press();
   marks.passage_chip = await when(() => passageChip.isVisible(), 'the PDF passage chip');
   framing.passage_chip = plain(await passageChip.boundingBox());
+  verified.hlClick = { target, onHighlight: true, chipsBefore, chipsAfter: await page.locator('.chatSelChip').count(),
+    selectionAfter: (await page.evaluate(() => window.getSelection()?.toString() || '')).trim(),
+    notesOpen: await notesClose.isVisible(), pdfMoved: Math.abs((await hlEls.first().boundingBox()).y - hlRects[0].y) > 1 };
+  if (verified.hlClick.notesOpen) throw new Error('Clicking the highlight opened the Notes panel');
   await hold(0.7);
 
   // 8. The second question; Send.
@@ -725,7 +878,7 @@ try {
   if (!await input.evaluate((el) => el === document.activeElement)) throw new Error('The message box did not take the focus');
   if (!await passageChip.isVisible()) throw new Error('Clicking into the chat dropped the passage chip');
   marks.type2_start = at();
-  await typeText(QUESTION2);
+  verified.typing.msPerKey2 = await typeText(QUESTION2);
   marks.ask2_typed = at();
   if (await input.inputValue() !== QUESTION2) throw new Error(`The message box holds ${JSON.stringify(await input.inputValue())}`);
   const chipText = (await passageChip.locator('.chatSelChipText').innerText()).replace(/\s+/g, ' ').trim();
@@ -778,6 +931,28 @@ try {
   framing.answer2 = plain(await reply2.boundingBox());
   const stepsPill = reply2.locator('.chatSteps').first();
   framing.steps_pill = plain(await stepsPill.boundingBox());
+  // The finished answer: its text and its table, all in the chat's view.
+  const bubble2 = reply2.locator('.chatBubble.ai').first();
+  framing.answer2_text = plain(await bubble2.evaluate((el) => {
+    const md = el.querySelector('p, table, ul, ol')?.parentElement || el;
+    const b = md.getBoundingClientRect();
+    return { x: b.x, y: b.y, width: b.width, height: b.height };
+  }));
+  const table2 = bubble2.locator('table').first();
+  if (await table2.count()) {
+    framing.table = plain(await table2.boundingBox());
+    verified.table = await table2.evaluate((t) => ({
+      head: [...t.querySelectorAll('th')].map((x) => x.innerText.trim()),
+      rows: [...t.querySelectorAll('tbody tr')].map((tr) => [...tr.querySelectorAll('td')].map((td) => td.innerText.replace(/\s+/g, ' ').trim())),
+      rowHeights: [...t.querySelectorAll('tr')].map((tr) => Math.round(tr.getBoundingClientRect().height)),
+      chips: t.querySelectorAll('a.chatCite.gammaLink-citation').length,
+      overflow: t.scrollWidth > t.clientWidth + 1 }));
+  }
+  {
+    const tbA = await transcript.boundingBox();
+    const inView = (b) => !!b && b.y >= tbA.y - 1 && b.y + b.height <= tbA.y + tbA.height + 1;
+    verified.inView = { answer2: inView(framing.answer2), table: inView(framing.table), text: inView(framing.answer2_text) };
+  }
   await hold(1.0);
 
   // 11. Expand the steps pill: every call with its arguments and output.
@@ -792,16 +967,23 @@ try {
   framing.steps_expanded = plain(await reply2.locator('.chatStepsWrap').first().boundingBox());
   framing.answer2_expanded = plain(await reply2.boundingBox());
   verified.stepChips = await reply2.locator('.chatToolActionHead').allInnerTexts();
-  // The expanded steps push the answer down: a wheel brings its end back.
+  // The expanded steps push the answer down: a wheel brings its end back,
+  // as far as the steps' top stays in view.
   const tb2 = await transcript.boundingBox();
   const below = framing.answer2_expanded.y + framing.answer2_expanded.height - (tb2.y + tb2.height);
   if (below > 0) {
+    const dy = Math.ceil(Math.min(below + 16, framing.steps_expanded.y - tb2.y - 8));
     await hold(0.1);
     marks.chat_wheel2 = at();
-    verified.chatWheel2 = { px: await wheelChat(Math.ceil(below + 16), 450) };
+    verified.chatWheel2 = { px: dy > 1 ? await wheelChat(dy, 450) : 0 };
     await hold(0.25);
     framing.steps_expanded = plain(await reply2.locator('.chatStepsWrap').first().boundingBox());
     framing.answer2_expanded = plain(await reply2.boundingBox());
+  }
+  {
+    const tbE = await transcript.boundingBox();
+    verified.inView.expanded = framing.steps_expanded.y >= tbE.y - 1
+      && framing.answer2_expanded.y + framing.answer2_expanded.height <= tbE.y + tbE.height + 1;
   }
   await hold(1.2);
   marks.end = at();
@@ -825,19 +1007,40 @@ try {
   const actions = ais[1]?.actions || [];
   const calls = actions.map((a) => ({ tool: a.tool || a.kind, args: a.args, error: !!a.error, summary: a.summary,
     url: a.url, version: a.version, ms: a.ms, resultChars: (a.result || '').length }));
-  const searchCall = actions.find((a) => a.tool === 'search_papers');
-  const fetchCall = actions.find((a) => a.tool === 'fetch_paper');
-  const fetchedText = fetchCall?.result || '';
-  const searchResults = Number((searchCall?.summary || '').match(/(\d+) results?/)?.[1] || 0);
+  const searchCalls = actions.filter((a) => a.tool === 'search_papers');
+  const fetchCalls = actions.filter((a) => a.tool === 'fetch_paper');
+  const resultsOf = (a) => Number((a?.summary || '').match(/(\d+) results?/)?.[1] || 0);
+  // What the searches listed (each record a line: title link, authors,
+  // year, venue, ids), as saved with the chat (the first 4000 chars each).
+  const listed = searchCalls.map((a) => a.result || '').join('\n');
   verified.toolCalls = calls;
   verified.tools = {
     order: actions.map((a) => a.tool),
-    search_papers: searchCall && { args: searchCall.args, error: !!searchCall.error, summary: searchCall.summary, results: searchResults,
-      listsReference: (searchCall.result || '').includes(REFERENCE.arxiv), resultChars: (searchCall.result || '').length },
-    fetch_paper: fetchCall && { args: fetchCall.args, error: !!fetchCall.error, summary: fetchCall.summary, url: fetchCall.url, version: fetchCall.version,
-      ms: fetchCall.ms, resultChars: fetchedText.length, titleOnPdf: /Parallel implementation of high-fidelity multi-?\s?qubit gates/i.test(fetchedText),
-      grounding: Object.fromEntries(Object.entries(GROUNDING).map(([k, re]) => [k, re.test(folded(fetchedText))])) },
+    search_papers: searchCalls.map((a) => ({ args: a.args, error: !!a.error, summary: a.summary, results: resultsOf(a), resultChars: (a.result || '').length })),
+    fetch_paper: fetchCalls.map((a) => ({ args: a.args, error: !!a.error, summary: a.summary, url: a.url, version: a.version, ms: a.ms,
+      resultChars: (a.result || '').length })),
+    // Per reference: listed by a search (its arXiv id, its year), fetched,
+    // its title in its own text, and every claim the answer makes about it
+    // found in that text (whitespace folded).
+    papers: REFS.map((r) => {
+      const call = fetchCalls.find((a) => String(a.args?.source || '').toLowerCase() === `arxiv:${r.arxiv}`.toLowerCase());
+      const text = folded(call?.result || '');
+      return { ref: r.n, paper: `${r.author} ${r.year}`, arxiv: r.arxiv,
+        listed: listed.toLowerCase().includes(`arxiv:${r.arxiv}`.toLowerCase()), year: YEARS[r.n].test(listed),
+        fetched: !!call && !call.error && (call.url || '').includes(r.arxiv), url: call?.url, version: call?.version,
+        titleOnPdf: TITLES[r.n].test(text),
+        grounding: Object.fromEntries(Object.entries(GROUNDING[r.n]).map(([k, re]) => [k, re.test(text)])) };
+    }),
   };
+  // The texts the scripted model was sent, in full, for reading.
+  if (DEBUG && mock) {
+    const dir = path.join(DEBUG, 'tool-results');
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+    for (const [i, x] of (await mock.results()).entries()) {
+      fs.writeFileSync(path.join(dir, `${i}-${x.tool}${x.ref ? `-ref${x.ref}` : ''}.txt`), `${JSON.stringify(x.args)}\n\n${x.result}`);
+    }
+  }
   const cites1 = citationsIn(ais[0]?.text), cites2 = citationsIn(ais[1]?.text);
   verified.answers = [ais[0]?.text || '', ais[1]?.text || ''];
   verified.citations = { answer1: cites1, answer2: cites2 };
@@ -854,7 +1057,7 @@ try {
       marked: (await page.locator('.pdfCitationMark').count()) > 0, notice: await page.locator('.pdfCitationNotice').allTextContents() };
     if (DEBUG) await page.screenshot({ path: path.join(DEBUG, 'cite2.png') });
   }
-  verified.passage = { selected, chipText, chipNote,
+  verified.passage = { from: 'a click on the highlight', chipText, chipNote,
     sent: (requests[1]?.selections || []).map((s) => s.text.replace(/\s+/g, ' ')),
     saved: (users[1]?.text || '').includes('robust quantum information storage') };
   verified.requests = requests.map((r) => ({ prompt: r.prompt, images: r.images, selections: r.selections.length,
@@ -923,24 +1126,40 @@ print(json.dumps(out))
   const frameAt = (t) => round(frames.find((f) => f.t >= t - 0.0005)?.t ?? t);
   for (const k of Object.keys(marks)) marks[k] = k === 'end' ? round(marks[k]) : frameAt(marks[k]);
 
+  const papers = verified.tools.papers;
+  const refQuotes = REFS.map((r) => QUOTES[`ref${r.n}`].text);
   const checks = {
     figure: verified.figureSent,
     answer1Cites: cites1.length >= 1 && cites1.every((c) => c.pageId === pageId && c.page === 2 && c.exact),
     cite1Jump: verified.cite1.markPage === '2' && !verified.cite1.notice.length,
+    // Made off camera on page 1, saved with its block, out of the first view.
+    highlight: verified.highlight.page === '1' && !!verified.highlight.block && verified.highlight.inFirstView === false
+      && PASSAGE_RE.test(verified.highlight.selected),
+    // One plain click on it: no chip before, no text selected, the Notes
+    // panel still closed, the PDF still.
+    hlClick: verified.hlClick.onHighlight && verified.hlClick.chipsBefore === 0 && !verified.hlClick.selectionAfter
+      && !verified.hlClick.notesOpen && !verified.hlClick.pdfMoved,
     passage: PASSAGE_RE.test(chipText.replace(/\s+/g, ' ')) && verified.passage.sent.some((s) => PASSAGE_RE.test(s)) && verified.passage.saved,
     questions: (users[0]?.text || '').startsWith(QUESTION1) && (users[1]?.text || '').startsWith(QUESTION2),
-    searchRan: !!searchCall && !searchCall.error && searchResults > 0 && verified.tools.search_papers.listsReference,
-    fetchRan: !!fetchCall && !fetchCall.error && /1908\.06101/.test(fetchCall.url || fetchCall.summary || '') && verified.tools.fetch_paper.titleOnPdf,
-    toolOrder: verified.tools.order.join(',') === 'search_papers,fetch_paper',
-    grounded: !!fetchCall && Object.values(verified.tools.fetch_paper.grounding).every(Boolean),
-    answer2Cites: cites2.length >= 1 && cites2.every((c) => c.pageId === pageId && c.page === 6 && c.exact),
+    searchBatch: searchCalls.length === 3 && searchCalls.every((a) => !a.error && resultsOf(a) > 0) && papers.every((p) => p.listed),
+    fetchBatch: fetchCalls.length === 3 && fetchCalls.every((a) => !a.error) && papers.every((p) => p.fetched && p.titleOnPdf),
+    toolOrder: verified.tools.order.join(',') === 'search_papers,search_papers,search_papers,fetch_paper,fetch_paper,fetch_paper',
+    pills: !!marks.search_pill && !!marks.fetch_pill && framing.pills.some((p) => p.live && p.label === 'Searching papers, 3 queries…')
+      && framing.pills.some((p) => p.live && p.label === 'Fetching 3 documents…'),
+    grounded: papers.every((p) => p.year && Object.values(p.grounding).every(Boolean)),
+    answer2Cites: cites2.length === 3 && cites2.every((c) => c.pageId === pageId && c.page === 6 && c.exact)
+      && cites2.map((c) => c.quote).join('|') === refQuotes.join('|'),
+    answer2Table: verified.table?.rows.length === 3 && verified.table.chips === 3 && !verified.table.overflow
+      && REFS.every((r, i) => (verified.table.rows[i]?.[0] || '').endsWith(`${r.author} ${r.year}`)),
+    answer2InView: !!verified.inView?.table && !!verified.inView?.text && !!verified.inView?.expanded,
     cite2Jump: verified.cite2?.markPage === '6' && verified.cite2?.marked && !verified.cite2?.notice.length,
-    answer2Names: /Levine/.test(ais[1]?.text || '') && /1908\.06101/.test(ais[1]?.text || ''),
-    pills: !!marks.search_pill && !!marks.fetch_pill && framing.pills.some((p) => /^Fetching arxiv:1908\.06101/.test(p.label)),
-    expanded: verified.stepChips.length === 2,
+    expanded: actions.length === 6 && verified.stepChips.length >= actions.length,
+    // A registry that stalls would leave the pill running for seconds on end.
+    stepsQuick: marks.steps_done - marks.ask2_sent <= 10,
     smooth: all.fps >= 30 && verified.capture.worstMotionGap <= 0.15,
   };
-  if (mock) checks.modelGrounding = verified.modelLog.some((e) => e.kind === 'answer:reference' && Object.values(e.grounding || {}).every(Boolean));
+  if (mock) checks.modelGrounding = verified.modelLog.some((e) => e.kind === 'answer:refs'
+    && REFS.every((r) => e.titles?.[r.n] && e.years?.[r.n] && Object.values(e.grounding?.[r.n] || {}).every(Boolean)));
   verified.checks = checks;
   if (problems.length) verified.problems = problems;
   verified.ok = Object.values(checks).every(Boolean) && !problems.length;
@@ -948,9 +1167,9 @@ print(json.dumps(out))
   // The contact sheet: one frame per beat (tools/frames-sheet.py).
   const beats = [marks.start + 0.3, (marks.drag_start + marks.drop) / 2, marks.figure_attached + 0.3, marks.ask_typed,
     (marks.answer1_start + marks.answer1_done) / 2, marks.answer1_done + 0.3, marks.cite1_hover + 0.4, marks.cite1_jump + 0.4,
-    marks.scroll_to_claim + 0.65, marks.passage_chip + 0.3, marks.ask2_typed, (marks.search_pill ?? marks.ask2_sent) + 0.3,
-    (marks.fetch_pill ?? marks.ask2_sent) + 0.03, (marks.answer2_start + marks.answer2_done) / 2, marks.answer2_done + 0.3,
-    marks.end - 0.05].filter(Number.isFinite);
+    marks.scroll_to_claim + 0.65, marks.hl_click - 0.05, marks.passage_chip + 0.3, marks.ask2_typed,
+    (marks.search_pill ?? marks.ask2_sent) + 0.15, (marks.fetch_pill ?? marks.ask2_sent) + 0.03, (marks.answer2_start + marks.answer2_done) / 2,
+    marks.answer2_done + 0.3, marks.steps_expanded + 0.4, marks.end - 0.05].filter(Number.isFinite);
   execFileSync(path.join(PROJECT, '.venv/Scripts/python.exe'), [path.join(PROJECT, 'tools/frames-sheet.py'), path.join(OUT, 'frames'),
     '--times', beats.map((t) => t.toFixed(3)).join(','), '--out', path.join(OUT, 'contact.png')], { stdio: 'inherit' });
 
