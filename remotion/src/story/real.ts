@@ -1,79 +1,76 @@
-// The 47 s cut: beats on the music grid and the real-footage segments.
-import { beat, EIGHTH, FADE_FROM, END } from '../timeline';
-import { has } from '../footage/shots';
+// The story cut, 1:33.6: the narration leads (beats/story-93s.csv), the cuts sit on the music's beats.
+import React from 'react';
+import { beat, STORY_END, STORY_FADE_FROM } from '../timeline';
 import { Cue } from '../text/Captions';
-import { FilmSpec, Vo } from './StoryFilm';
-import { Seg, takeAiDemo, takeAiNotes, takeCollabPicture, takeIpadPage, takeMath, takeNotesFlow } from './segments';
+import { FilmSpec, Vo, voCues } from './StoryFilm';
+import { AI_PACE, Seg, takeAiDemo, takeAiNotes, takeCollabPicture, takeIpadPage, takeMath, takeNotesFlow, takePasteNature, takeZoteroImport } from './segments';
+import { FreeScene } from './FreeScene';
 import { storyEn } from '../strings/story-en';
 import voStory from '../data/vo-story-en.json';
 
 export const R = {
-  // bridge (abstract), from the intro's big hit: the pile lands as one window and holds ("Meet Gamma PDF"); the three
-  // links draw quickly on the next beat and its sixteenths, the linked window holds, then it grows into the real app
-  SNAP: beat(8), THREAD1: beat(9), THREAD2: beat(9) + EIGHTH / 2, THREAD3: beat(9) + EIGHTH, GROW: beat(11) - 0.38, REAL: beat(11), // 11.03, phrase A
-  // the AI 11.03–28.11: a figure, its cited answer, one click back; then a highlight's cited papers, searched, read and
-  // compared (its moments come from the take: segments.ts takeAiDemo)
-  AI: beat(11),
-  // notes 28.11: the formula editor, then AI-native editing (slide 29.49, send 30.41, card 31.34, allow 32.26)
-  NOTES: beat(29) + EIGHTH, N_PASTE: beat(31), N_SEND: beat(32), N_CARD: beat(33), N_ALLOW: beat(34), // the card stays up a full beat
-  // the iPad on phrase C 33.18; together 35.95; connections 38.72 (two beats); ChatGPT over MCP 40.57
-  IPAD: beat(35), COLLAB: beat(38), CONNECT: beat(41), MCP: beat(43),
-  FOLD: beat(47), LOCKUP: beat(48), // 44.26 the break: everything folds into the mark
+  // the lost answer (LostAnswer.tsx), to the narration's words and the music: the answer is pasted on the 8.27 hit
+  INTRO: { rain: 0.3, read: 4.35, snips: [4.75, 5.05, 5.35], ask: 5.6, sent: 6.4, paste: 6.85, copy: 7.15, land: beat(8),
+    week: 9.35, flip: 10.05, search: 11.95, broke: 12.95, fall: 13.55, snap: beat(15) },
+  // the pile lands as one Gamma window (14.72) and holds under "Meet Gamma PDF."; its links draw as the voice names
+  // papers, notes and chat sessions; it grows into the real app on the beat (20.26)
+  SNAP: beat(15), THREAD1: 17.0, THREAD2: 17.8, THREAD3: 18.2,
+  PASTE: beat(21), // 20.26: a paper added by its link, its details filled in
+  AI: beat(30), // 28.57: a figure, its cited answer, one click back; then a highlight's cited papers, read and answered
+  // notes 47.95, as the chorus comes in: the formula editor, then AI-native editing
+  NOTES: beat(51), N_PASTE: beat(51) + 3.0, N_SEND: beat(51) + 5.0, N_CARD: beat(51) + 6.8, N_ALLOW: beat(51) + 8.6,
+  IPAD: beat(63), // 59.05
+  COLLAB: beat(69), // 64.57
+  CONNECT: beat(75), // 70.10: the apps Gamma works with
+  ZOTERO: beat(78), // 72.87: a Zotero library comes in
+  MCP: beat(85), // 79.33
+  FREE: beat(91), // 84.87
+  FOLD: beat(95), LOCKUP: beat(96), // 88.56 the end card; the tagline 89.49; the music fades 91.9 → 93.6
 };
 
 const T = storyEn;
-const A = has('f11-ai-demo') || has('f6-reference') ? T.reference : T.figure;
-const ai = takeAiDemo(R.NOTES - R.AI);
-const at = (x: number) => R.AI + x; // a moment of the AI take, in film time
+const ai = takeAiDemo(R.NOTES - R.AI, { ...AI_PACE, passage: 1.1, search: 0.7, fetch: 0.6 });
 const notes = takeNotesFlow(R.IPAD - R.NOTES, { paste: R.N_PASTE - R.NOTES, send: R.N_SEND - R.NOTES, approval: R.N_CARD - R.NOTES, allow: R.N_ALLOW - R.NOTES });
 
 export const SEGS: Seg[] = [
-  { kind: 'card', at: R.AI, end: R.NOTES, glide: true, shot: ai.shot, edit: ai.edit, cam: ai.cam },
+  { kind: 'card', at: R.PASTE, end: R.AI, glide: true, ...takePasteNature(R.AI - R.PASTE) },
+  { kind: 'card', at: R.AI, end: R.NOTES, shot: ai.shot, edit: ai.edit, cam: ai.cam },
   ...(notes
     ? [{ kind: 'card', at: R.NOTES, end: R.IPAD, ...notes } as Seg]
     : [{ kind: 'card', at: R.NOTES, end: R.N_PASTE, ...takeMath(R.N_PASTE - R.NOTES) } as Seg, { kind: 'card', at: R.N_PASTE, end: R.IPAD, ...takeAiNotes() } as Seg]),
-  { kind: 'ipad', at: R.IPAD, end: R.COLLAB, ...takeIpadPage() },
+  { kind: 'ipad', at: R.IPAD, end: R.COLLAB, ...takeIpadPage(R.COLLAB - R.IPAD) },
   { kind: 'card', at: R.COLLAB, end: R.CONNECT, ...takeCollabPicture(R.CONNECT - R.COLLAB) },
-  { kind: 'scene', shot: 'connections', at: R.CONNECT, end: R.MCP, edit: [] },
-  { kind: 'scene', shot: 'mcp', at: R.MCP, end: R.FOLD, edit: [] },
+  { kind: 'scene', shot: 'connections', at: R.CONNECT, end: R.ZOTERO, edit: [] },
+  { kind: 'card', at: R.ZOTERO, end: R.MCP, ...takeZoteroImport(R.MCP - R.ZOTERO) },
+  { kind: 'scene', shot: 'mcp', at: R.MCP, end: R.FREE, edit: [] },
+  { kind: 'scene', shot: 'free', at: R.FREE, end: R.FOLD, edit: [] },
 ];
 
-export const CUES: Cue[] = [
-  { from: 0.6, to: 2.9, text: T.problems.paste },
-  { from: 3.1, to: 5.3, text: T.problems.check },
-  { from: 5.55, to: 7.0, text: T.problems.notes }, // the paper tears; a piece lands in each app
-  { from: 7.15, to: 8.15, text: T.problems.familiar },
-  { from: 8.4, to: 9.3, text: T.meet }, // the window has landed and holds
-  { from: 9.45, to: 10.95, text: T.linked },
-  { from: 11.15, to: at(ai.times.send1) - 0.05, text: T.figure.ask },
-  { from: at(ai.times.send1) + 0.1, to: at(ai.times.cite1) - 0.35, text: T.figure.cites },
-  { from: at(ai.times.cite1) - 0.2, to: at(ai.times.partB) - 0.15, text: T.figure.back },
-  { from: at(ai.times.partB) + 0.1, to: at(ai.times.send2) - 0.1, text: A.ask },
-  { from: at(ai.times.send2) + 0.08, to: at(ai.times.expand) - 0.1, text: A.cites }, // through the table's hold
-  { from: at(ai.times.expand) + 0.05, to: R.NOTES - 0.15, text: A.back }, // the steps, expanded
-  { from: R.NOTES + 0.12, to: 29.35, text: T.math },
-  { from: 29.55, to: 33.05, text: T.aiEdit },
-  { from: 33.6, to: 35.85, text: T.ipadPage }, // after the card has become the iPad
-  { from: 36.1, to: 38.6, text: T.collabPicture },
-  { from: 38.85, to: 40.45, text: T.connections },
-  { from: 40.7, to: 44.15, text: T.mcp },
-];
+// the narration (tools/tts.py on beats/story-93s.csv, en-US-AndrewMultilingualNeural); its lines become the captions
+const VO = (voStory as { lines?: Vo['lines'] }).lines ?? [];
+const vo: Vo | undefined = VO.length ? { src: 'audio/vo/story-en/vo.wav', lines: VO } : undefined;
+// the music-only cut shows the same words at the same times
+export const CUES: Cue[] = vo ? voCues(vo, R.FOLD) : [];
 
-// the narration (tools/tts.py on beats/story-47s.csv, en-US-AndrewMultilingualNeural); its lines become the captions
-const VO = (voStory as { lines?: Vo['lines'] }).lines;
+// the free scene's badges come in with the words "free", "open source", "host it yourself"
+const scenes: FilmSpec['scenes'] = {
+  free: ({ seg }) => React.createElement(FreeScene, { from: seg.at, to: seg.end, text: T.free, badgesAt: [0.3, 1.12, 2.43] }),
+};
 
 export const SPEC: FilmSpec = {
   segs: SEGS,
   cues: CUES,
-  bridge: { snap: R.SNAP, thread1: R.THREAD1, thread2: R.THREAD2, thread3: R.THREAD3, grow: R.GROW, fade: R.REAL },
+  intro: R.INTRO,
+  bridge: { snap: R.SNAP, thread1: R.THREAD1, thread2: R.THREAD2, thread3: R.THREAD3, grow: R.PASTE - 0.38, fade: R.PASTE },
   pills: [],
   gather: R.FOLD,
   fold: R.FOLD,
   line: R.LOCKUP,
-  fadeFrom: FADE_FROM,
-  end: END,
-  vo: VO?.length ? { src: 'audio/vo/story-en/vo.wav', lines: VO } : undefined,
+  fadeFrom: STORY_FADE_FROM,
+  end: STORY_END,
+  scenes,
+  vo,
 };
 
-/** The same cut without the voice: music only, the written captions. */
+/** The same cut without the voice: music only, the same captions. */
 export const SPEC_MUSIC: FilmSpec = { ...SPEC, vo: undefined };

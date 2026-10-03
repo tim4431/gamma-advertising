@@ -34,6 +34,12 @@ export const storyEn = {
     papers: [{ title: 'Bluvstein 2022', where: 'Nature' }, { title: 'Levine 2019', where: 'PRL' }, { title: 'Jaksch 2000', where: 'PRL' }, { title: 'Urban 2009', where: 'Nat. Phys.' }],
     chats: ['Rydberg gates in my library', 'Surface code thresholds', 'Tweezer array loading', 'Raman pulse calibration', 'Blockade radius estimate'],
   },
+  // the free / open-source scene (README: AGPL-3.0, docker run … ghcr.io/tim4431/gamma)
+  free: {
+    running: 'Gamma is running at localhost:9001',
+    badges: [{ title: 'Free', sub: 'to download and to run' }, { title: 'Open source', sub: 'AGPL-3.0, on GitHub' }, { title: 'Self-hosted', sub: 'your server, your data' }],
+    repo: 'github.com/tim4431/Gamma',
+  },
   tagline: 'Read papers. Keep what you learn.',
   url: 'gammapdf.com',
   availableOn: 'Available on',

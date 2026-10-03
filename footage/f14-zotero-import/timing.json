@@ -1,0 +1,136 @@
+{
+  "fps": 30,
+  "width": 1440,
+  "height": 900,
+  "scale": 2,
+  "marks": {
+    "start": 0.053,
+    "menu_open": 1.846,
+    "import_dialog": 3.04,
+    "next": 5.53,
+    "choose": 7.609,
+    "file_set": 7.637,
+    "review_ready": 8.309,
+    "import_click": 11.518,
+    "import_done": 13.363,
+    "done_click": 15.659,
+    "library": 16.576,
+    "end": 20.135
+  },
+  "framing": {
+    "view_button": {
+      "x": 1398,
+      "y": 6,
+      "width": 32,
+      "height": 32
+    },
+    "import_item": {
+      "x": 1252,
+      "y": 128,
+      "width": 159,
+      "height": 15.5
+    },
+    "dialog": {
+      "x": 350,
+      "y": 165.8,
+      "width": 740,
+      "height": 568.5
+    },
+    "next": {
+      "x": 985,
+      "y": 681.3,
+      "width": 84,
+      "height": 32
+    },
+    "choose": {
+      "x": 953.5,
+      "y": 781.4,
+      "width": 115.5,
+      "height": 32
+    },
+    "review_dialog": {
+      "x": 160,
+      "y": 83.5,
+      "width": 1120,
+      "height": 732.9
+    },
+    "review_tree": {
+      "x": 728,
+      "y": 292.5,
+      "width": 535,
+      "height": 370.5
+    },
+    "import_button": {
+      "x": 1133.6,
+      "y": 767.5,
+      "width": 129.4,
+      "height": 32
+    },
+    "complete_dialog": {
+      "x": 160,
+      "y": 129.3,
+      "width": 1120,
+      "height": 641.5
+    },
+    "folder_row": {
+      "x": 57,
+      "y": 204,
+      "width": 1120,
+      "height": 17
+    }
+  },
+  "verified": {
+    "pages_before": 3,
+    "pages_after": 13,
+    "added": 10,
+    "titles": [
+      "An Introduction to Quantum Error Correction and Fault-Tolerant Quantum Computation",
+      "Parallel implementation of high-fidelity multiqubit gates with neutral atoms",
+      "Fast quantum gates for neutral atoms",
+      "Observation of Rydberg blockade between two atoms",
+      "Quantum information with Rydberg atoms",
+      "Logical quantum processor based on reconfigurable atom arrays",
+      "Probing many-body dynamics on a 51-atom quantum simulator",
+      "Quantum phases of matter on a 256-atom programmable quantum simulator",
+      "Fault-tolerant quantum computation with high threshold in two dimensions",
+      "Topological quantum memory",
+      "Quantum Computing in the NISQ era and beyond"
+    ],
+    "folders": "\"<!doctype html>\\r\\n<html lang=\\\"en\\\">\\r\\n  <head>\\r\\n    <meta charset=\\\"UTF-8\\\" />\\r\\n    <!-- No browser zoom: the app has its own pinch-zoom on the PDF, and a\\r\\n         zoomed-in page puts the toolbars out of reach. -->\\r\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover\\\" />\\r\\n    <link rel=\\\"icon\\\" type=\\\"",
+    "ok": true
+  },
+  "frames": {
+    "dir": "frames",
+    "count": 627,
+    "first": 0.074114013671875,
+    "last": 17.5511298828125
+  },
+  "clicks": [
+    {
+      "mark": "menu_open",
+      "t": 1.846,
+      "x": 1414,
+      "y": 22.5
+    },
+    {
+      "mark": "import_dialog",
+      "t": 3.04,
+      "x": 1332,
+      "y": 136.5
+    },
+    {
+      "mark": "choose",
+      "t": 7.609,
+      "x": 1011.2,
+      "y": 797.4,
+      "source": "button centre (the recorder clicks it there)"
+    },
+    {
+      "mark": "import_click",
+      "t": 11.518,
+      "x": 1198.3,
+      "y": 783.5,
+      "source": "button centre (the recorder clicks it there)"
+    }
+  ]
+}

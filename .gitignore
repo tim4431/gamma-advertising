@@ -25,3 +25,4 @@ session.txt
 workspace.json
 # Claude Code local state
 .claude/
+footage/*/cache/

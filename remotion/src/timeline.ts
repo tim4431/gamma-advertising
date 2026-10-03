@@ -9,6 +9,11 @@ export const EIGHTH = PERIOD / 2;
 export const FADE_FROM = grid.fade_out_from_s; // 45.6 s
 export const beat = (k: number) => grid.first_beat_s + k * PERIOD;
 export const f = (s: number) => Math.round(s * FPS);
+// The story cut runs past the 47 s grid: to 1:33.6, the music fading from 91.9 s as its outro starts (92.02).
+// beat(k) keeps the same period and phase out there (tools/analyze-music.py on the whole track: audio/music/full/).
+export const STORY_END = 93.6;
+export const STORY_FADE_FROM = 91.9;
+export const STORY_DURATION = Math.round(STORY_END * FPS);
 
 // Named beats (see beats/hero-47s.csv). Phrase onsets: 11.03, 22.11, 33.18, 44.26.
 export const T = {

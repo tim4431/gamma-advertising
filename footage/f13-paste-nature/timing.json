@@ -1,0 +1,136 @@
+{
+ "fps": 30,
+ "width": 1440,
+ "height": 900,
+ "scale": 2,
+ "paper": {
+  "doi": "10.1038/s41586-022-04592-6",
+  "url": "https://www.nature.com/articles/s41586-022-04592-6",
+  "title": "A quantum processor based on coherent transport of entangled atom arrays",
+  "block_id": "H-5DL_2us9eX"
+ },
+ "marks": {
+  "start": 0.07,
+  "add_click": 2.16,
+  "paste": 3.041,
+  "enter": 3.765,
+  "opened": 8.12,
+  "pdf_open": 10.234,
+  "title_visible": 10.414,
+  "meta_spinner": 8.12,
+  "meta_toast": 10.414,
+  "meta_open": 12.041,
+  "meta_filled": 12.057,
+  "end": 17.424
+ },
+ "framing": {
+  "add_control": {
+   "x": 1246,
+   "y": 6,
+   "width": 32,
+   "height": 32
+  },
+  "input": {
+   "x": 1067,
+   "y": 53,
+   "width": 202,
+   "height": 33
+  },
+  "add_popover": {
+   "x": 1058,
+   "y": 44,
+   "width": 220,
+   "height": 193
+  },
+  "title": {
+   "x": 1045.2,
+   "y": 90,
+   "width": 290.8,
+   "height": 77.5
+  },
+  "info_button": {
+   "x": 1374,
+   "y": 90,
+   "width": 26,
+   "height": 26
+  },
+  "meta_popover": {
+   "x": 1060,
+   "y": 122,
+   "width": 340,
+   "height": 328.5
+  },
+  "meta_title": {
+   "x": 1128,
+   "y": 165,
+   "width": 235,
+   "height": 21.4
+  },
+  "meta_authors": {
+   "x": 1128,
+   "y": 186.4,
+   "width": 259,
+   "height": 21.4
+  },
+  "meta_year": {
+   "x": 1128,
+   "y": 229.2,
+   "width": 259,
+   "height": 21.4
+  },
+  "meta_venue": {
+   "x": 1128,
+   "y": 207.8,
+   "width": 259,
+   "height": 21.4
+  }
+ },
+ "verified": {
+  "block_id": "H-5DL_2us9eX",
+  "in_root_children": true,
+  "listed_title": "A quantum processor based on coherent transport of entangled atom arrays",
+  "title": "A quantum processor based on coherent transport of entangled atom arrays",
+  "authors": [
+   "Dolev Bluvstein",
+   "Harry Levine",
+   "Giulia Semeghini",
+   "Tout T. Wang",
+   "Sepehr Ebadi",
+   "Marcin Kalinowski",
+   "Alexander Keesling",
+   "Nishad Maskara",
+   "Hannes Pichler",
+   "Markus Greiner",
+   "Vladan Vuleti\u0107",
+   "Mikhail D. Lukin"
+  ],
+  "year": "2022",
+  "venue": "Nature",
+  "doi": "10.1038/s41586-022-04592-6",
+  "arxiv_id": "",
+  "meta_source": "doi",
+  "source_url": "https://www.nature.com/articles/s41586-022-04592-6.pdf",
+  "first_title": "s41586-022-04592-6.pdf",
+  "ok": true
+ },
+ "frames": {
+  "dir": "frames",
+  "count": 539,
+  "first": 0.10426806640625,
+  "last": 15.423376220703124
+ },
+ "clicks": [
+  {
+   "mark": "add_click",
+   "t": 2.16,
+   "x": 1262,
+   "y": 22.5
+  },
+  {
+   "mark": "meta_open",
+   "t": 12.041,
+   "x": 1387,
+   "y": 103.5
+  }
+ ]
+}

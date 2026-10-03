@@ -175,10 +175,12 @@ export const takeCollabPicture = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam
   if (!has(s)) return takeCollab(4.4);
   return {
     shot: s,
-    edit: [
-      { dt: 0, src: m(s, 'paste', 1.5) - 0.5 },
-      { dt: Math.min(1.2, len * 0.33), src: m(s, 'resize_start', 3.5) - 0.15 }, // cut the commit click
-    ],
+    edit: len >= m(s, 'end', 5.4) - 0.2
+      ? [{ dt: 0, src: m(s, 'start', 0.05) + 0.1 }] // the whole take at its own speed
+      : [
+        { dt: 0, src: m(s, 'paste', 1.5) - 0.5 },
+        { dt: Math.min(1.2, len * 0.33), src: m(s, 'resize_start', 3.5) - 0.15 }, // cut the commit click
+      ],
     // the presence bar, the peer's line and the whole picture, all above the caption
     cam: [{ dt: 0, c: (() => {
       const pic = b(s, 'picture_pasted', { x: 270, y: 400, width: 900, height: 465 });
@@ -187,16 +189,93 @@ export const takeCollabPicture = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam
   };
 };
 
+/** Add a paper by its link (f13): + → the Nature link pasted → Enter; Gamma downloads the PDF itself and the DOI lookup
+ *  fills in its details (the title turns from the file name into the paper's; the (i) record: authors, year, journal). */
+export const takePasteNature = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
+  const s = 'f13-paste-nature';
+  const M = (n: string, fb: number) => m(s, n, fb);
+  const enter = M('enter', 3.77), opened = M('opened', 8.12), pdf = M('pdf_open', 10.23), metaOpen = M('meta_open', 12.04);
+  const pop = b(s, 'add_popover', { x: 1058, y: 44, width: 220, height: 193 });
+  const meta = b(s, 'meta_popover', { x: 1060, y: 122, width: 340, height: 328 });
+  const t1 = 0.66 + (enter - 2.16) + 0.28; // a moment after Enter: the "Opening PDF…" wait is cut
+  const t2 = t1 + 0.75; // the viewer opens; the wait for the first page is cut
+  const tMeta = t2 + (metaOpen - (pdf - 0.28)); // the (i) record opens
+  return {
+    shot: s,
+    edit: [
+      { dt: 0, src: M('add_click', 2.16) - 0.66 }, // the pointer on its way to +
+      { dt: t1, src: opened - 0.22 },
+      { dt: t2, src: pdf - 0.28 }, // the PDF appears; the title becomes the paper's
+    ],
+    cam: [
+      { dt: 0, c: HOME }, // from the bridge, which grows into the card at its normal framing
+      { dt: 0.6, c: z(pad(pop, 220, 90), 0.9, 1.6) }, // the link pasted into the + box
+      { dt: t1, c: HOME, jump: true },
+      { dt: tMeta + 0.55, c: z(pad(meta, 140, 50), 0.9, 1.75) }, // the record Gamma filled in
+    ].filter((k) => k.dt < len),
+  };
+};
+
+/** A Zotero library comes in (f14): the .zip chosen, the review shows the library after the import (collections as
+ *  folders), Import to library, then the library with the new folders and the papers' labels. */
+export const takeZoteroImport = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
+  const s = 'f14-zotero-import';
+  const M = (n: string, fb: number) => m(s, n, fb);
+  const choose = M('choose', 7.61), review = M('review_ready', 8.31), click = M('import_click', 11.52), lib = M('library', 16.58);
+  const dlg = b(s, 'review_dialog', { x: 160, y: 83, width: 1120, height: 733 });
+  const tree = b(s, 'review_tree', { x: 728, y: 292, width: 535, height: 370 });
+  const tClick = Math.max(2.4, len * 0.42); // the review holds, then Import to library
+  const tLib = tClick + 0.65; // the import's progress, then the library
+  return {
+    shot: s,
+    edit: [
+      { dt: 0, src: choose - 0.36 }, // Choose .zip… — the archive uploads and is read
+      { dt: tClick - 0.35, src: click - 0.35 }, // onto Import to library
+      { dt: tLib, src: lib - 0.15 }, // the library: three new folders, ten papers with their labels
+    ],
+    cam: [
+      { dt: 0, c: z(pad(dlg, 20, 20), 0.95, 1.2) },
+      { dt: review - choose + 0.36 + 0.5, c: z(pad(tree, 30, 30), 0.92, 1.55) }, // the folders the collections become
+      { dt: tClick - 0.35, c: z(pad(dlg, 20, 20), 0.95, 1.2), jump: true },
+      { dt: tLib, c: z({ x: 0, y: 186, width: 1440, height: 400 }, 0.96, 1.3), jump: true },
+    ],
+  };
+};
+
+/** The library: a search across every PDF lists matching lines in each; one result opens the paper at the passage. */
+export const takeLibrary = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
+  const s = 'library';
+  const pop = b(s, 'popover', { x: 662, y: 45, width: 691, height: 507 });
+  const mk = b(s, 'mark', { x: 554, y: 127, width: 173, height: 25 });
+  const open = m(s, 'mOpen', 12.9), mark = m(s, 'mMark', 14.42);
+  const cut = Math.max(2.6, len - (mark - open + 0.6) - 1.0); // the results hold, then the pointer clicks one
+  return {
+    shot: s,
+    edit: [
+      { dt: 0, src: 1.45 }, // the search opens and types; matches in every PDF
+      { dt: cut, src: open - 0.6 }, // a result, clicked: the paper opens at the passage, the words marked
+    ],
+    cam: [
+      { dt: 0, c: HOME }, // from the bridge, which grows into the card at its normal framing
+      { dt: 0.55, c: z(pad(pop, 30, 20), 0.92, 1.35) },
+      { dt: cut, c: HOME, jump: true },
+      { dt: cut + (mark - open + 0.6) + 0.3, c: z(pad(mk, 300, 190), 0.9, 1.6) },
+    ],
+  };
+};
+
 /** On iPad, the same notes page: a new block becomes a page to write on, and the pen draws the Rabi curve (f10). */
-export const takeIpadPage = (): Pick<Seg, 'shot' | 'edit'> => {
+export const takeIpadPage = (len = 2.8): Pick<Seg, 'shot' | 'edit'> => {
   const s = 'f10-ipad-page';
   if (!has(s)) return { shot: 'f4-ipad-ink', edit: [{ dt: 0, src: m('f4-ipad-ink', 'ink_start', 0.82) - 0.4 }] };
   return {
     shot: s,
-    edit: [
-      { dt: 0, src: m(s, 'type_start', 0.91) - 0.05 }, // "/page" types, "Page to write on" is picked, the sheet opens
-      { dt: 0.8, src: m(s, 'draw_start', 2.0) - 0.05 }, // the pen draws the axes and the Rabi curve (2.1 s, real time)
-    ],
+    edit: len >= m(s, 'end', 5.1) - m(s, 'tap', 0.69) + 0.4
+      ? [{ dt: 0, src: m(s, 'tap', 0.69) - 0.1 }] // the whole take at its own speed: the tap, "/page", the pen's curve
+      : [
+        { dt: 0, src: m(s, 'type_start', 0.91) - 0.05 }, // "/page" types, "Page to write on" is picked, the sheet opens
+        { dt: 0.8, src: m(s, 'draw_start', 2.0) - 0.05 }, // the pen draws the axes and the Rabi curve (2.1 s, real time)
+      ],
   };
 };
 
@@ -204,7 +283,11 @@ export const takeIpadPage = (): Pick<Seg, 'shot' | 'edit'> => {
 // Built from the take's marks, so a re-record (another model's timing) still cuts on the same moments. Pointer moves play
 // a little fast (1.2–1.3×), the answers' streaming at 2.2×; the stops (the passage, the pills, the table) hold.
 export type AiTimes = { send1: number; cite1: number; partB: number; hl: number; send2: number; search: number; answer: number; done: number; expand: number };
-export const takeAiDemo = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> & { times: AiTimes } => {
+/** Pace of the AI take: how fast pointer moves and streamed text play, and how long each stop holds. */
+export type AiPace = { lead: number; move: number; stream: number; hover: number; passage: number; chip: number; search: number; fetch: number; table: number };
+export const AI_PACE: AiPace = { lead: 0.3, move: 1.15, stream: 1.8, hover: 0.75, passage: 1.4, chip: 0.5, search: 0.85, fetch: 0.75, table: 1.2 };
+export const takeAiDemo = (len: number, P: AiPace = AI_PACE): Pick<Seg, 'shot' | 'edit' | 'cam'> & { times: AiTimes } => {
+  const lead = P.lead;
   const s = 'f11-ai-demo';
   const M = (n: string, fb: number) => m(s, n, fb);
   if (!has(s)) return { ...takeAsk(0.1, 2.8, 5.0), times: { send1: 2.8, cite1: 5.0, partB: 6.3, hl: 7.5, send2: 10.2, search: 10.35, answer: 11.8, done: 13.9, expand: len - 2.25 } };
@@ -216,37 +299,40 @@ export const takeAiDemo = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> & { 
   const a2 = M('answer2_start', 24.34), a2done = M('answer2_done', 28.92), expanded = M('steps_expanded', 31.16), wheel2 = M('chat_wheel2', 31.78);
   // film times inside the slot
   const t = {} as AiTimes;
-  const tType = 1.15; // the figure has dropped into the chat; the question types at its own speed
+  // `lead`: the first frame holds (the voice finishes its line over the real app), then the drag plays at 1.4×
+  const drag0 = M('drag_start', 1.56) - 0.13;
+  const tType = lead + (M('drop', 2.51) - drag0) / P.move + 0.18; // the figure has dropped into the chat; the question types at its own speed
   const tTyped = tType + (typed - (typeStart - 0.06));
-  t.send1 = tTyped + (sent - typed) / 1.3;
-  const tA = t.send1 + 0.12;
-  const tAdone = tA + (a1done - a1 + 0.05) / 2.2;
-  const tHover = tAdone + 0.16; // the p. 2 chip, hovered: its quote shows
-  t.cite1 = tHover + 0.55;
-  t.partB = t.cite1 + 1.25; // the passage holds, zoomed
-  t.hl = t.partB + (hlClick - inView + 0.1) / 1.25;
-  const tType2 = t.hl + 0.37;
+  t.send1 = tTyped + (sent - typed) / P.move;
+  const tA = t.send1 + 0.15;
+  const tAdone = tA + (a1done - a1 + 0.05) / P.stream;
+  const tHover = tAdone + 0.25; // the p. 2 chip, hovered: its quote shows
+  t.cite1 = tHover + P.hover;
+  t.partB = t.cite1 + P.passage; // the passage holds, zoomed
+  t.hl = t.partB + (hlClick - inView + 0.1) / P.move;
+  const tType2 = t.hl + P.chip;
   const tTyped2 = tType2 + (typed2 - (type2 - 0.06));
-  t.send2 = tTyped2 + (sent2 - typed2) / 1.3;
-  t.search = t.send2 + 0.13;
-  const tFetch = t.search + 0.75;
-  t.answer = tFetch + 0.7;
-  t.done = t.answer + (a2done - a2 + 0.05) / 2.2;
-  t.expand = Math.max(t.done + 0.6, len - 2.25);
+  t.send2 = tTyped2 + (sent2 - typed2) / P.move;
+  t.search = t.send2 + 0.15;
+  const tFetch = t.search + P.search;
+  t.answer = tFetch + P.fetch;
+  t.done = t.answer + (a2done - a2 + 0.05) / P.stream;
+  t.expand = Math.max(t.done + P.table, len - 3.2);
   const edit: Edit[] = [
-    { dt: 0, src: M('drag_start', 1.56) - 0.13, rate: 1.2 }, // part A: Ctrl+drag the figure into the chat
+    ...(lead > 0 ? [{ dt: 0, src: drag0, hold: true }] : []), // the paper and the chat, side by side
+    { dt: lead, src: drag0, rate: P.move }, // part A: Ctrl+drag the figure into the chat
     { dt: tType, src: typeStart - 0.06 }, // the question types in
-    { dt: tTyped, src: typed, rate: 1.3 }, // onto Send
-    { dt: tA, src: a1 - 0.05, rate: 2.2 }, // cut the model's wait; the answer streams
-    { dt: tHover, src: cite - 0.55 }, // the p. 2 chip's preview; the click; the PDF jumps to the passage
-    { dt: t.partB, src: inView - 0.1, rate: 1.25 }, // part B: up on the abstract, the pointer goes to the yellow highlight
+    { dt: tTyped, src: typed, rate: P.move }, // onto Send
+    { dt: tA, src: a1 - 0.05, rate: P.stream }, // cut the model's wait; the answer streams
+    { dt: tHover, src: cite - P.hover }, // the p. 2 chip's preview; the click; the PDF jumps to the passage
+    { dt: t.partB, src: inView - 0.1, rate: P.move }, // part B: up on the abstract, the pointer goes to the yellow highlight
     { dt: tType2, src: type2 - 0.06 }, // its passage is in the chat; the question types in
-    { dt: tTyped2, src: typed2, rate: 1.3 },
+    { dt: tTyped2, src: typed2, rate: P.move },
     { dt: t.search, src: search - 0.04 }, // "Searching papers, 3 queries…", held so it can be read
     { dt: t.search + 0.3, src: search + 0.26, hold: true },
     { dt: tFetch, src: fetch - 0.06 }, // "Fetching 3 documents…"
     { dt: tFetch + 0.3, src: Math.min(fetch + 0.24, fetchDone - 0.05), hold: true },
-    { dt: t.answer, src: a2 - 0.05, rate: 2.2 }, // the comparison streams
+    { dt: t.answer, src: a2 - 0.05, rate: P.stream }, // the comparison streams
     { dt: t.done, src: a2done, hold: true }, // the table, held
     { dt: t.expand, src: expanded - 0.3 }, // the steps pill, clicked: every call
     { dt: t.expand + 0.9, src: wheel2 - 0.03, rate: 1.3 }, // the chat brings the table back up under them
@@ -266,7 +352,7 @@ export const takeAiDemo = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> & { 
     cam: [
       { dt: 0, c: HOME }, // from the bridge, which grows into the card at its normal framing
       // the figure and the chat, its composer clear of the caption (the question types there)
-      { dt: 0.5, c: clearCaption(z(union(fig, { x: 794, y: 300, width: 646, height: 600 }), 0.95, 1.25), composer) },
+      { dt: lead + 0.5, c: clearCaption(z(union(fig, { x: 794, y: 300, width: 646, height: 600 }), 0.95, 1.25), composer) },
       { dt: t.cite1 + 0.5, c: z(pad(passage, 90, 70), 0.75, 2.2) }, // after the click: onto the cited passage
       { dt: t.partB, c: clearCaption(z(pad(union(claim, chip), 30, 40), 0.95, 1.3), composer), jump: true }, // the highlight and the chat, together
       { dt: t.send2 + 0.45, c: clearCaption(z(chatLow, 0.95, 1.5), composer - 40) }, // onto the chat: the agent's steps, then its answer

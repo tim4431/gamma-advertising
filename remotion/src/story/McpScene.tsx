@@ -62,8 +62,8 @@ export const McpScene: React.FC<{ from: number; to: number; text: McpText }> = (
   const inn = pop(t, from, fps, 200, 19);
   const out = ramp(t, to - 0.22, to, 0, 1, ease.in);
   // beats inside the scene (seconds from its start), scaled to its length
-  const k = Math.min(1.25, L / 3.7);
-  const B = { type0: 0.15, type1: 0.6, send: 0.66, search: 0.78, papers: 0.78 + 0.45 * k, notes: 0.78 + 0.85 * k, done: 0.78 + 1.25 * k };
+  const k = Math.min(2, L / 3.7); // a longer slot plays every step slower, then holds on the answer
+  const B = { type0: 0.15 * k, type1: 0.6 * k, send: 0.66 * k, search: 0.78 * k, papers: (0.78 + 0.45) * k, notes: (0.78 + 0.85) * k, done: (0.78 + 1.25) * k };
   const typed = Math.round(ramp(u, B.type0, B.type1, 0, 1, (x) => x) * text.prompt.length);
   const sent = u >= B.send;
   const bubble = pop(t, from + B.send, fps, 230, 20);

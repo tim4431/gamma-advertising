@@ -8,7 +8,7 @@ import { CARD } from '../stage/geom';
 import { Captions, Cue } from '../text/Captions';
 import { Footage } from '../footage/Footage';
 import { Ripples } from '../footage/Ripples';
-import { Problems } from './Problems';
+import { LostAnswer, LostTimes } from './LostAnswer';
 import { Bridge, BridgeTimes } from './Bridge';
 import { Free, Pill } from './Free';
 import { EndCard } from './EndCard';
@@ -22,6 +22,8 @@ import '../fonts';
 export type FilmSpec = {
   segs: Seg[];
   cues: Cue[];
+  /** the intro, "the lost answer" */
+  intro: LostTimes;
   bridge: BridgeTimes;
   pills: Pill[];
   gather: number;
@@ -193,7 +195,7 @@ export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: C.paper }}>
       <Ground dimFrom={spec.fold + 0.3} />
-      <Problems />
+      <LostAnswer T={spec.intro} />
       <Camera keys={keys}>
         <RealCard segs={spec.segs} firstAt={firstCard} />
       </Camera>
