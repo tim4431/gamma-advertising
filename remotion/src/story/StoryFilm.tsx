@@ -32,11 +32,53 @@ export type FilmSpec = {
   end: number;
   /** extra built scenes keyed by Seg.shot for kind 'scene' */
   scenes?: Record<string, React.FC<{ seg: Seg }>>;
+  /** the narration: its track and its lines (tools/tts.py lines.json); the captions then follow the voice */
+  vo?: Vo;
 };
 
-const Music: React.FC<{ fadeFrom: number; end: number }> = ({ fadeFrom, end }) => {
+export type VoChunk = { text: string; startMs: number; endMs: number };
+export type Vo = { src: string; lines: { startMs: number; endMs: number; text: string; chunks: VoChunk[] }[] };
+
+const DUCK = 0.42; // the music under the voice, about -7.5 dB (the voice sits ~9 dB above it)
+/** 1 while the voice speaks (pauses under 1.6 s bridged, so the music does not pump between sentences), 0 elsewhere,
+ *  with 0.25 s ramps. */
+const speaking = (vo: Vo, t: number) => {
+  const spans: [number, number][] = [];
+  for (const l of vo.lines) {
+    const a = l.startMs / 1000 - 0.12, b = l.endMs / 1000 + 0.2;
+    const last = spans[spans.length - 1];
+    if (last && a - last[1] < 1.6) last[1] = b; else spans.push([a, b]);
+  }
+  return spans.reduce((m, [a, b]) => Math.max(m, Math.min(ramp(t, a - 0.25, a, 0, 1), ramp(t, b, b + 0.35, 1, 0))), 0);
+};
+
+/** Captions from the narration: each chunk from its first word until the next chunk (or a moment after its last word);
+ *  none on the end card, which says it itself. */
+export const voCues = (vo: Vo, until: number): Cue[] => {
+  const chunks = vo.lines.flatMap((l, li) => l.chunks.map((c, ci) => ({ ...c, last: ci === l.chunks.length - 1, li })));
+  const cues: Cue[] = [];
+  chunks.forEach((c, i) => {
+    const from = c.startMs / 1000 - 0.1;
+    if (from >= until) return;
+    const next = chunks[i + 1];
+    const nextFrom = next ? next.startMs / 1000 - 0.1 : Infinity;
+    const to = c.last ? Math.min(nextFrom - 0.06, c.endMs / 1000 + 1.1, until) : nextFrom - 0.04;
+    cues.push({ from, to, text: c.text });
+  });
+  return cues;
+};
+
+const Music: React.FC<{ fadeFrom: number; end: number; vo?: Vo }> = ({ fadeFrom, end, vo }) => {
   const { fps } = useVideoConfig();
-  return <Audio src={staticFile('audio/music/track.mp3')} endAt={Math.round(end * fps)} volume={(fr) => 0.9 * interpolate(fr, [fadeFrom * fps, end * fps], [1, 0], { ...CLAMP, easing: ease.in })} />;
+  return (
+    <>
+      <Audio src={staticFile('audio/music/track.mp3')} endAt={Math.round(end * fps)} volume={(fr) => {
+        const duck = vo ? 1 - (1 - DUCK) * speaking(vo, fr / fps) : 1;
+        return 0.9 * duck * interpolate(fr, [fadeFrom * fps, end * fps], [1, 0], { ...CLAMP, easing: ease.in });
+      }} />
+      {vo && <Audio src={staticFile(vo.src)} volume={1.2} />}
+    </>
+  );
 };
 
 const CardShot: React.FC<{ s: Seg; ripples?: boolean }> = ({ s, ripples = true }) => {
@@ -146,7 +188,8 @@ export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
   const keys = React.useMemo(() => camKeys(spec.segs), [spec.segs]);
   const firstCard = spec.segs.find((s) => s.kind === 'card')?.at ?? spec.bridge.fade;
   // a shot whose action fills the lower frame moves its caption to the top
-  const cues = React.useMemo(() => spec.cues.map((c) => ({ ...c, top: false })), [spec.cues]); // always at the bottom, where readers look
+  // always at the bottom, where readers look; with a voice, the captions are what it says
+  const cues = React.useMemo(() => (spec.vo ? voCues(spec.vo, spec.fold) : spec.cues).map((c) => ({ ...c, top: false })), [spec.cues, spec.vo, spec.fold]);
   return (
     <AbsoluteFill style={{ backgroundColor: C.paper }}>
       <Ground dimFrom={spec.fold + 0.3} />
@@ -162,7 +205,7 @@ export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
       <EndCard fold={spec.fold} line={spec.line} tagline={T.tagline} available={T.availableOn} platforms={T.platforms} url={T.url} repo={T.repo} music={T.music} />
       <Flash at={[spec.bridge.snap, ...spec.segs.slice(1).map((x) => x.at), spec.fold]} />
       <Captions cues={cues} size={56} bottom={44} />
-      <Music fadeFrom={spec.fadeFrom} end={spec.end} />
+      <Music fadeFrom={spec.fadeFrom} end={spec.end} vo={spec.vo} />
     </AbsoluteFill>
   );
 };

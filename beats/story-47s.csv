@@ -1,14 +1,18 @@
-t_in,caption_en,vo_en,vo_zh
-0.25,Papers everywhere.,Your papers are everywhere.,论文散落各处。
-3.65,Highlights here. Notes there.,"Your highlights live in one app, your notes in another.",高亮在一个软件里，笔记在另一个里。
-6.42,An AI that hasn't read them.,And your AI hasn't read any of them.,AI 也没读过你的论文。
-8.6,Sound familiar?,Sound familiar?,是不是很熟悉？
-10.3,Meet Gamma PDF.,Meet Gamma PDF.,试试 Gamma PDF。
-11.95,One library for papers and notes.,One library for all your papers and notes.,所有论文和笔记，一个文库。
-15.4,A highlight is a note.,"Highlight a sentence, and it's already a note,",划一句话，它就是一条笔记，
-18.7,Linked to its page. Always.,"linked to its page, always.",永远链接回原文。
-22.11,Ask about any figure.,"Ask the AI about any figure. It answers from your paper, and cites the page.",问 AI 任何一张图，它从你的论文里回答，并标注页码。
-28.57,It always asks first.,"It can find new papers for you, and it always asks first.",它还能帮你找新论文，改动之前总会先问你。
-33.4,"Laptop, iPad, phone. Even offline.","Read on your laptop, iPad, or phone. Even offline.",电脑、iPad、手机都能读，离线也行。
-39.64,,"It's free, open source, and you can host it yourself.",免费、开源，还可以自己部署。
-44.27,,"[+12%] Gamma PDF: read papers, keep what you learn.",Gamma PDF：读论文，留住所学。
+t_in,what,vo_en
+0.45,three papers dragged into three new chats,Every paper ends up in a new chat.
+3.3,the chats pile up; the search,So which chat was that in?
+5.5,the notes apps arrive; the paper tears in four,And your notes live in other apps.
+7.35,the pile crashes together,Sound familiar?
+8.35,the pile lands as one Gamma window,Meet Gamma PDF.
+10.1,the links draw; the window grows into the real app,"[+16%] Papers, notes and AI, all linked."
+12.75,the figure is asked about; the answer cites p. 2; the click jumps back,"Ask about any figure. | The answer cites the page, | and one click takes you back to it."
+17.45,the highlight is clicked; the question types,"Click a highlight, | and ask about the papers it cites."
+21.15,three searches and three fetches; the table streams,"Gamma finds all three, | reads them, and compares."
+25.15,the table holds; every step expands,"Every step is shown, | and you never leave the page."
+28.25,the formula editor; the AI writes the equation into the note,"In your notes, equations render as you type, | and the AI edits them, with your OK."
+33.35,a page block; the pen draws the Rabi curve,"Add a page, and draw on it."
+36.05,a collaborator types; the picture is sized,"Then edit together, in real time."
+38.75,Gamma with Zotero / Obsidian / Logseq / Notion and the formats,It works with the apps you already use.
+40.5,ChatGPT asks Gamma over MCP (the panel says MCP · read-only),"[+18%] And ChatGPT or Claude | can read your library, too."
+44.05,the end card: the wordmark opens,[+18%] Gamma PDF.
+45.4,the tagline,"[+14%] Read papers, keep what you learn."

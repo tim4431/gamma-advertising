@@ -19,7 +19,7 @@ export const storyEn = {
   aiEdit: 'AI-native note editing.',
   collabPicture: 'Edit together.',
   // act 4
-  ipadPage: 'On iPad: add a page, draw on it.',
+  ipadPage: 'Add a page, draw on it.',
   connections: 'Works with Zotero, Obsidian, Logseq and Notion.',
   pen: 'Write with a pen, on iPad.',
   mcp: 'Your library in ChatGPT, Claude\nor Codex, over MCP.',

@@ -1,0 +1,241 @@
+[
+ {
+  "startMs": 450,
+  "endMs": 2518,
+  "text": "Every paper ends up in a new chat.",
+  "chunks": [
+   {
+    "text": "Every paper ends up in a new chat.",
+    "startMs": 411,
+    "endMs": 2487
+   }
+  ]
+ },
+ {
+  "startMs": 3300,
+  "endMs": 4191,
+  "text": "So which chat was that in?",
+  "chunks": [
+   {
+    "text": "So which chat was that in?",
+    "startMs": 3256,
+    "endMs": 4149
+   }
+  ]
+ },
+ {
+  "startMs": 5500,
+  "endMs": 7098,
+  "text": "And your notes live in other apps.",
+  "chunks": [
+   {
+    "text": "And your notes live in other apps.",
+    "startMs": 5451,
+    "endMs": 7058
+   }
+  ]
+ },
+ {
+  "startMs": 7350,
+  "endMs": 8002,
+  "text": "Sound familiar?",
+  "chunks": [
+   {
+    "text": "Sound familiar?",
+    "startMs": 7321,
+    "endMs": 7980
+   }
+  ]
+ },
+ {
+  "startMs": 8350,
+  "endMs": 9949,
+  "text": "Meet Gamma PDF.",
+  "chunks": [
+   {
+    "text": "Meet Gamma PDF.",
+    "startMs": 8311,
+    "endMs": 9918
+   }
+  ]
+ },
+ {
+  "startMs": 10100,
+  "endMs": 12589,
+  "text": "Papers, notes and AI, all linked.",
+  "chunks": [
+   {
+    "text": "Papers, notes and AI, all linked.",
+    "startMs": 10053,
+    "endMs": 12564
+   }
+  ]
+ },
+ {
+  "startMs": 12750,
+  "endMs": 16925,
+  "text": "Ask about any figure. The answer cites the page, and one click takes you back to it.",
+  "chunks": [
+   {
+    "text": "Ask about any figure.",
+    "startMs": 12709,
+    "endMs": 13702
+   },
+   {
+    "text": "The answer cites the page,",
+    "startMs": 14070,
+    "endMs": 15387
+   },
+   {
+    "text": "and one click takes you back to it.",
+    "startMs": 15610,
+    "endMs": 16905
+   }
+  ]
+ },
+ {
+  "startMs": 17450,
+  "endMs": 20015,
+  "text": "Click a highlight, and ask about the papers it cites.",
+  "chunks": [
+   {
+    "text": "Click a highlight,",
+    "startMs": 17411,
+    "endMs": 18036
+   },
+   {
+    "text": "and ask about the papers it cites.",
+    "startMs": 18394,
+    "endMs": 19990
+   }
+  ]
+ },
+ {
+  "startMs": 21150,
+  "endMs": 24093,
+  "text": "Gamma finds all three, reads them, and compares.",
+  "chunks": [
+   {
+    "text": "Gamma finds all three,",
+    "startMs": 21103,
+    "endMs": 22320
+   },
+   {
+    "text": "reads them, and compares.",
+    "startMs": 22699,
+    "endMs": 24072
+   }
+  ]
+ },
+ {
+  "startMs": 25150,
+  "endMs": 27711,
+  "text": "Every step is shown, and you never leave the page.",
+  "chunks": [
+   {
+    "text": "Every step is shown,",
+    "startMs": 25105,
+    "endMs": 26199
+   },
+   {
+    "text": "and you never leave the page.",
+    "startMs": 26601,
+    "endMs": 27672
+   }
+  ]
+ },
+ {
+  "startMs": 28250,
+  "endMs": 32945,
+  "text": "In your notes, equations render as you type, and the AI edits them, with your OK.",
+  "chunks": [
+   {
+    "text": "In your notes, equations render as you type,",
+    "startMs": 28202,
+    "endMs": 30635
+   },
+   {
+    "text": "and the AI edits them, with your OK.",
+    "startMs": 30903,
+    "endMs": 32912
+   }
+  ]
+ },
+ {
+  "startMs": 33350,
+  "endMs": 34673,
+  "text": "Add a page, and draw on it.",
+  "chunks": [
+   {
+    "text": "Add a page, and draw on it.",
+    "startMs": 33301,
+    "endMs": 34607
+   }
+  ]
+ },
+ {
+  "startMs": 36050,
+  "endMs": 38006,
+  "text": "Then edit together, in real time.",
+  "chunks": [
+   {
+    "text": "Then edit together, in real time.",
+    "startMs": 36005,
+    "endMs": 37970
+   }
+  ]
+ },
+ {
+  "startMs": 38750,
+  "endMs": 40290,
+  "text": "It works with the apps you already use.",
+  "chunks": [
+   {
+    "text": "It works with the apps you already use.",
+    "startMs": 38705,
+    "endMs": 40245
+   }
+  ]
+ },
+ {
+  "startMs": 40500,
+  "endMs": 43796,
+  "text": "And ChatGPT or Claude can read your library, too.",
+  "chunks": [
+   {
+    "text": "And ChatGPT or Claude",
+    "startMs": 40452,
+    "endMs": 42274
+   },
+   {
+    "text": "can read your library, too.",
+    "startMs": 42465,
+    "endMs": 43757
+   }
+  ]
+ },
+ {
+  "startMs": 44050,
+  "endMs": 45230,
+  "text": "Gamma PDF.",
+  "chunks": [
+   {
+    "text": "Gamma PDF.",
+    "startMs": 44004,
+    "endMs": 45170
+   }
+  ]
+ },
+ {
+  "startMs": 45400,
+  "endMs": 46899,
+  "text": "Read papers, keep what you learn.",
+  "chunks": [
+   {
+    "text": "Read papers, keep what you learn.",
+    "startMs": 45358,
+    "endMs": 46860
+   }
+  ]
+ }
+]

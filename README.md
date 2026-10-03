@@ -1,11 +1,11 @@
 # Gamma PDF — introductory film
 
-**Current cut: `Story169-en`** (`remotion/src/films/Story.tsx`), 47 s, music only, no voice.
+**Current cut: `Story169-en`** (`remotion/src/films/Story.tsx`), 47 s, narrated (male voice, edge-tts `en-US-AndrewMultilingualNeural`), captions that follow the voice. `Story169-en-music` is the same cut with music only and the written captions.
 
 | Music | On screen |
 |---|---|
-| 0–8 s | Abstract: today's apps (light Zotero, ChatGPT, Obsidian, Notion tiles): every paper goes into a new chat; which chat was it in?; one paper tears in four, a piece landing in each app; it all piles up. |
-| 8–11 s | Abstract, from the intro's big hit: the pile lands as one Gamma window and holds ("Meet Gamma PDF"); paper, notes and AI link up; it grows into the real app. |
+| 0–8 s | Drawn: today's apps as light look-alikes with real content (a Zotero library of atom-array papers, ChatGPT, Obsidian, Notion): a pointer drags each paper into a new chat; the chats pile up and a search finds near-twins; one paper tears in four, a piece landing in each app; it all piles up. |
+| 8–11 s | Drawn, from the intro's big hit: the pile lands as one Gamma window and holds ("Meet Gamma PDF"); the paper's highlighted sentence, the note quoting it and the AI answer citing p. 2 link up; it grows into the real app. |
 | 11–28 s | Real, `f11-ai-demo`: ask about a figure, the answer cites p. 2, one click back to the source; then a click on a highlighted claim citing refs 3–5 and "Read refs 3–5 and compare what each one showed": "Searching papers, 3 queries…", "Fetching 3 documents…", a comparison table citing each reference, every step expanded. |
 | 28–33 s | Real, `f12-notes-flow`: the formula editor (autocomplete, live preview) runs into AI-native note editing (approval card, the equation lands). |
 | 33–44 s | The same page on iPad: `/page`, the pen draws the Rabi curve; edit together; Gamma with Zotero, Obsidian, Logseq (both ways) and Notion (import) and the formats; ChatGPT (light desktop UI) asking Gamma over MCP while Gamma searches the library and reads papers and notes. |
@@ -27,6 +27,15 @@ App and platform marks are the ones Gamma itself ships (`tools/gen-brands.py`: S
 
 Captions always sit at the bottom; each scene change gets a 0.27 s warm-white flash over the crossfade.
 
+**Narration.** The script is `beats/story-47s.csv` (start time, what is on screen, the line; `|` marks a caption break, `[+18%]` a line's own rate). It reads as one story: the problem (every paper a new chat, notes in other apps), Gamma (papers, notes and AI linked), the AI reading with you, notes, iPad, collaboration, the other apps and assistants, the tagline. Generate and sync it:
+
+```
+.venv/Scripts/python tools/tts.py --lang en --voice en-US-AndrewMultilingualNeural --rate +12% --lead 0 --gap 0.15 --tail 0.05 --beats beats/story-47s.csv --out audio/vo/story-en
+.venv/Scripts/python tools/sync-footage.py
+```
+
+`fit.md` in `audio/vo/story-en/` shows each line's window and slack (the run fails if a line overruns). The captions are the narration's own pieces, timed from its word boundaries (`lines.json`); the end card carries none. The music ducks about 7.5 dB under the voice, held through pauses under 1.6 s.
+
 The MCP scene is drawn, not recorded: the user guide says any MCP client can search and read the library (Codex and Claude Code have the plugin); ChatGPT reaches it as a custom MCP connector.
 
 Clicks in the recordings get an amber ripple (positions found by `tools/find-clicks.py`, which locates the capture's arrow cursor at each click mark). Segments, takes and camera framings: `remotion/src/story/segments.ts`; the 47 s cut's timing: `remotion/src/story/real.ts`.
@@ -44,7 +53,7 @@ the beat sheet in [beats/hero-47s.csv](beats/hero-47s.csv).
 | Step | Command (repo root unless noted) | Output |
 |---|---|---|
 | Music grid | `python tools/analyze-music.py "audio/music/<track>.mp3" --end 47 --anchors 11.03,22.11,33.18,44.26` (Gamma's backend venv) | `audio/music/beatgrid.json`, `energy.png` |
-| Narration | `.venv/Scripts/python tools/tts.py --lang en --voice en-US-AndrewNeural` | `audio/vo/en/` (vo.wav, words.json, envelope.json, fit.md) |
+| Narration | `.venv/Scripts/python tools/tts.py --lang en --voice en-US-AndrewMultilingualNeural … --beats beats/story-47s.csv --out audio/vo/story-en` (the story cut; `Hero169-en` keeps `audio/vo/en`) | `audio/vo/<dir>/` (vo.wav, words.json, lines.json, envelope.json, fit.md) |
 | Footage | `node tools/record/<shot>.mjs` (needs Gamma's private build and demo export; see [footage/SHOTLIST.md](footage/SHOTLIST.md)) | `footage/<shot>/frames/`, `timing.json` |
 | Sync | `.venv/Scripts/python tools/sync-footage.py` | `remotion/public/footage/`, `remotion/src/data/*.json` |
 | Preview | `cd remotion && npm run studio` | — |

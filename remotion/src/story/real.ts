@@ -2,9 +2,10 @@
 import { beat, EIGHTH, FADE_FROM, END } from '../timeline';
 import { has } from '../footage/shots';
 import { Cue } from '../text/Captions';
-import { FilmSpec } from './StoryFilm';
+import { FilmSpec, Vo } from './StoryFilm';
 import { Seg, takeAiDemo, takeAiNotes, takeCollabPicture, takeIpadPage, takeMath, takeNotesFlow } from './segments';
 import { storyEn } from '../strings/story-en';
+import voStory from '../data/vo-story-en.json';
 
 export const R = {
   // bridge (abstract), from the intro's big hit: the pile lands as one window and holds ("Meet Gamma PDF"); the three
@@ -58,6 +59,9 @@ export const CUES: Cue[] = [
   { from: 40.7, to: 44.15, text: T.mcp },
 ];
 
+// the narration (tools/tts.py on beats/story-47s.csv, en-US-AndrewMultilingualNeural); its lines become the captions
+const VO = (voStory as { lines?: Vo['lines'] }).lines;
+
 export const SPEC: FilmSpec = {
   segs: SEGS,
   cues: CUES,
@@ -68,4 +72,8 @@ export const SPEC: FilmSpec = {
   line: R.LOCKUP,
   fadeFrom: FADE_FROM,
   end: END,
+  vo: VO?.length ? { src: 'audio/vo/story-en/vo.wav', lines: VO } : undefined,
 };
+
+/** The same cut without the voice: music only, the written captions. */
+export const SPEC_MUSIC: FilmSpec = { ...SPEC, vo: undefined };

@@ -40,7 +40,9 @@ for vd in glob.glob(os.path.join(ROOT, "audio", "vo", "*")):
     if not os.path.exists(os.path.join(vd, "vo.wav")): continue
     words = json.load(open(os.path.join(vd, "words.json"), encoding="utf-8"))
     env = json.load(open(os.path.join(vd, "envelope.json")))
-    json.dump({"words": words, "envelope": env}, open(os.path.join(data, f"vo-{lang}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    lp = os.path.join(vd, "lines.json")
+    lines = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else []
+    json.dump({"words": words, "envelope": env, "lines": lines}, open(os.path.join(data, f"vo-{lang}.json"), "w", encoding="utf-8"), ensure_ascii=False)
     os.makedirs(os.path.join(R, "public", "audio", "vo", lang), exist_ok=True)
     shutil.copy2(os.path.join(vd, "vo.wav"), os.path.join(R, "public", "audio", "vo", lang, "vo.wav"))
     print(f"vo {lang}: {len(words)} words, {len(env)} envelope frames")

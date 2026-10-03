@@ -9,13 +9,16 @@ Run:
     .venv\Scripts\python tools/tts.py --lang en --voice en-US-AndrewNeural
     .venv\Scripts\python tools/tts.py --lang zh --voice zh-CN-YunxiNeural --rate +0%
 
-Reads beats/hero-47s.csv (columns t_in, t_out, vo_<lang>). A VO line starts
+Reads beats/hero-47s.csv (columns t_in, t_out, vo_<lang>). A "|" in a line
+marks a caption break (not spoken): lines.json gives each piece its own timing,
+for captions that follow the voice. A VO line starts
 at its row's t_in minus --lead (default 0.25 s, so the key word lands just
 after the hit) and must end 0.30 s before the next VO line starts (or by
-film end). Writes to audio/vo/<lang>/:
+film end). Writes to --out (default audio/vo/<lang>/):
     lines/NN.mp3          one file per line
     vo.wav                48 kHz mono, lines placed on the timeline
     words.json            [{text, startMs, endMs}] on the timeline (edge-tts WordBoundary)
+    lines.json            [{startMs, endMs, text, chunks: [{text, startMs, endMs}]}], one per line
     envelope.json         VO loudness 0..1 per frame at 30 fps, 50 ms attack / 350 ms release
     fit.md                table: line, window, measured duration, slack, verdict
 Exit code 1 if any line overruns its window: shorten the text or raise the
@@ -35,12 +38,13 @@ ap.add_argument("--tail", type=float, default=0.15, help="silence after the last
 ap.add_argument("--beats", default="beats/hero-47s.csv")
 ap.add_argument("--end", type=float, default=47.0)
 ap.add_argument("--fps", type=int, default=30)
+ap.add_argument("--out", default="", help="output folder (default audio/vo/<lang>)")
 args = ap.parse_args()
 
 import edge_tts, imageio_ffmpeg
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 SR = 48000
-out_dir = os.path.join("audio", "vo", args.lang); os.makedirs(os.path.join(out_dir, "lines"), exist_ok=True)
+out_dir = args.out or os.path.join("audio", "vo", args.lang); os.makedirs(os.path.join(out_dir, "lines"), exist_ok=True)
 
 rows = list(csv.DictReader(open(args.beats, encoding="utf-8")))
 col = f"vo_{args.lang}"
@@ -59,7 +63,7 @@ async def synth(text, path):
     rate = args.rate
     if text.startswith("[") and "]" in text:
         rate, text = text[1:text.index("]")], text[text.index("]") + 1:].strip()
-    com = edge_tts.Communicate(text, args.voice, rate=rate, boundary="WordBoundary")
+    com = edge_tts.Communicate(text.replace("|", " ").replace("  ", " "), args.voice, rate=rate, boundary="WordBoundary")
     words = []
     with open(path, "wb") as fh:
         async for chunk in com.stream():
@@ -77,6 +81,20 @@ def decode(path):
 
 timeline = np.zeros(int(args.end * SR) + SR, dtype=np.float32)
 all_words, report, overrun = [], [], False
+line_info = []
+
+def chunks_of(text, words):
+    """The caption pieces of a line ("|"-separated) with the times of their first and last spoken words."""
+    if text.startswith("[") and "]" in text: text = text[text.index("]") + 1:].strip()
+    parts = [p.strip() for p in text.split("|") if p.strip()]
+    counts = [len(p.split()) for p in parts]
+    out, k = [], 0
+    for p, n in zip(parts, counts):
+        ws = words[k: k + n] if k < len(words) else words[-1:]
+        k += n
+        if not ws: ws = words[-1:]
+        out.append({"text": p, "startMs": ws[0]["startMs"], "endMs": ws[-1]["endMs"]})
+    return out
 for i, (start, end, text) in enumerate(windows):
     path = os.path.join(out_dir, "lines", f"{i:02d}.mp3")
     words = asyncio.run(synth(text, path))
@@ -85,9 +103,13 @@ for i, (start, end, text) in enumerate(windows):
     verdict = "ok" if slack >= 0 else "OVERRUN"
     overrun |= slack < 0
     s0 = int(start * SR); timeline[s0: s0 + len(y)] += y[: len(timeline) - s0]
+    placed = []
     for wd in words:
         off = start * 1000 - trimmed * 1000
-        all_words.append({"text": wd["text"], "startMs": max(0, round(off + wd["startMs"])), "endMs": round(off + wd["endMs"])})
+        placed.append({"text": wd["text"], "startMs": max(0, round(off + wd["startMs"])), "endMs": round(off + wd["endMs"])})
+    all_words.extend(placed)
+    if placed:
+        line_info.append({"startMs": round(start * 1000), "endMs": round((start + dur) * 1000), "text": text.split("]", 1)[-1].replace("|", "").replace("  ", " ").strip() if text.startswith("[") else text.replace("|", "").replace("  ", " ").strip(), "chunks": chunks_of(text, placed)})
     report.append(f"| {i:02d} | {start:5.2f}–{end:5.2f} | {end - start:4.2f} | {dur:4.2f} | {slack:+.2f} | {verdict} | {text} |")
 
 peak = np.abs(timeline).max() or 1.0
@@ -107,6 +129,7 @@ for k in range(n):
     env[k] = coef * env[k - 1] + (1 - coef) * rms[k] if k else rms[k]
 json.dump([round(float(v), 3) for v in env], open(os.path.join(out_dir, "envelope.json"), "w"))
 json.dump(all_words, open(os.path.join(out_dir, "words.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+json.dump(line_info, open(os.path.join(out_dir, "lines.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 hdr = f"# VO fit — {args.lang}, {args.voice}, rate {args.rate}, lead {args.lead}s, gap {args.gap}s\n\n| # | window (s) | avail | spoken | slack | verdict | text |\n|---|---|---|---|---|---|---|\n"
 open(os.path.join(out_dir, "fit.md"), "w", encoding="utf-8").write(hdr + "\n".join(report) + "\n")
