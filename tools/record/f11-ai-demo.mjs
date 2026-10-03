@@ -71,7 +71,7 @@ import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 import { chromium, VIEW, RETINA, addCursor, openChat, CURATED } from '../../../gamma/tools/readme-media/runtime.mjs';
 import { Server, Account } from '../../../gamma/frontend/tests/e2e/harness.mjs';
-import { REFS, QUOTES, GROUNDING, TITLES, YEARS, ASKS_REFS, folded } from './mock/ai-demo-model.mjs';
+import { REFS, QUOTES, GROUNDING, TITLES, YEARS, ASKS_REFS, folded, sourceFor, isSourceOf } from './mock/ai-demo-model.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '../..');
@@ -307,6 +307,8 @@ async function shutdown() {
   if (browser) await browser.close().catch(() => {});
   // The key leaves the account before the data dir is removed.
   if (account && providerId) await account.api(`/api/ai/providers/${encodeURIComponent(providerId)}`, { method: 'DELETE' }).catch(() => {});
+  // F11_DEBUG: the server's fetch and extraction lines, before its data dir goes
+  if (DEBUG) { try { fs.mkdirSync(DEBUG, { recursive: true }); fs.writeFileSync(path.join(DEBUG, 'server.log'), server.log()); } catch {} }
   await server.stop();
   if (mock) { mock.proc.removeAllListeners('exit'); mock.proc.kill(); }
 }
@@ -338,7 +340,9 @@ try {
     import('../../../gamma/frontend/src/pdf/pdfCitation.js'),
     import('../../../gamma/frontend/src/shared/model/gammaLinks.js')]);
   const block = await account.api(`/api/blocks/${pageId}`);
-  const pdfResponse = await account.api(block.properties.source_url, { raw: true });
+  // a page names its stored copy by doc_id (source_url only when the PDF lives elsewhere)
+  const pdfUrl = block.properties.source_url || `/api/uploads/${block.properties.doc_id}.pdf`;
+  const pdfResponse = await account.api(pdfUrl, { raw: true });
   const pdf = await getDocument({ data: new Uint8Array(await pdfResponse.arrayBuffer()), verbosity: 0 }).promise;
   const runs = [];
   for (let n = 1; n <= pdf.numPages; n++) runs[n] = citationRuns((await (await pdf.getPage(n)).getTextContent()).items);
@@ -550,7 +554,8 @@ try {
   if (await page.evaluate(() => (window.getSelection()?.toString() || '').trim())) throw new Error('A selection is left after the highlight was made');
   // The highlight is saved, with its block in the (closed) notes.
   {
-    const find = (node) => node?.properties?.highlight_id === hlId ? node : (node?.children || []).map(find).find(Boolean);
+    // a highlight's block carries its id (older data: properties.highlight_id)
+    const find = (node) => node?.id === hlId || node?.properties?.highlight_id === hlId ? node : (node?.children || []).map(find).find(Boolean);
     let saved;
     for (let i = 0; i < 20 && !saved; i++) {
       if (i) await page.waitForTimeout(250);
@@ -1012,22 +1017,29 @@ try {
   const resultsOf = (a) => Number((a?.summary || '').match(/(\d+) results?/)?.[1] || 0);
   // What the searches listed (each record a line: title link, authors,
   // year, venue, ids), as saved with the chat (the first 4000 chars each).
-  const listed = searchCalls.map((a) => a.result || '').join('\n');
+  // With the scripted model: the full texts it was sent (a record past the
+  // saved copy's 4000 chars still counts).
+  const modelResults = mock ? await mock.results() : [];
+  const listed = (modelResults.some((x) => x.tool === 'search_papers')
+    ? modelResults.filter((x) => x.tool === 'search_papers').map((x) => x.result || '')
+    : searchCalls.map((a) => a.result || '')).join('\n');
   verified.toolCalls = calls;
   verified.tools = {
     order: actions.map((a) => a.tool),
     search_papers: searchCalls.map((a) => ({ args: a.args, error: !!a.error, summary: a.summary, results: resultsOf(a), resultChars: (a.result || '').length })),
     fetch_paper: fetchCalls.map((a) => ({ args: a.args, error: !!a.error, summary: a.summary, url: a.url, version: a.version, ms: a.ms,
       resultChars: (a.result || '').length })),
-    // Per reference: listed by a search (its arXiv id, its year), fetched,
+    // Per reference: listed by a search (its arXiv id, else its DOI; its year), fetched,
     // its title in its own text, and every claim the answer makes about it
     // found in that text (whitespace folded).
     papers: REFS.map((r) => {
-      const call = fetchCalls.find((a) => String(a.args?.source || '').toLowerCase() === `arxiv:${r.arxiv}`.toLowerCase());
+      const call = fetchCalls.find((a) => isSourceOf(r, a.args?.source));
       const text = folded(call?.result || '');
       return { ref: r.n, paper: `${r.author} ${r.year}`, arxiv: r.arxiv,
-        listed: listed.toLowerCase().includes(`arxiv:${r.arxiv}`.toLowerCase()), year: YEARS[r.n].test(listed),
-        fetched: !!call && !call.error && (call.url || '').includes(r.arxiv), url: call?.url, version: call?.version,
+        listed: !!sourceFor(r, listed), listedAs: sourceFor(r, listed), year: YEARS[r.n].test(listed),
+        // by arXiv id: the arXiv copy; by DOI: the open copy Gamma found (its title and every claim are checked below)
+        fetched: !!call && !call.error && (String(call.args?.source || '').toLowerCase().startsWith('doi:') || (call.url || '').includes(r.arxiv)),
+        url: call?.url, version: call?.version,
         titleOnPdf: TITLES[r.n].test(text),
         grounding: Object.fromEntries(Object.entries(GROUNDING[r.n]).map(([k, re]) => [k, re.test(text)])) };
     }),

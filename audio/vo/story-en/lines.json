@@ -1,241 +1,229 @@
 [
  {
-  "startMs": 600,
-  "endMs": 3894,
-  "text": "When you're exploring a new field, you read paper after paper.",
+  "startMs": 400,
+  "endMs": 1553,
+  "text": "Exploring a new field?",
   "chunks": [
    {
-    "text": "When you're exploring a new field, you read paper after paper.",
-    "startMs": 557,
-    "endMs": 3878
+    "text": "Exploring a new field?",
+    "startMs": 358,
+    "endMs": 1527
    }
   ]
  },
  {
-  "startMs": 4400,
-  "endMs": 4977,
+  "startMs": 2560,
+  "endMs": 3137,
   "text": "Read a paper.",
   "chunks": [
    {
     "text": "Read a paper.",
-    "startMs": 4354,
-    "endMs": 4956
+    "startMs": 2514,
+    "endMs": 3116
    }
   ]
  },
  {
-  "startMs": 5550,
-  "endMs": 6367,
+  "startMs": 3710,
+  "endMs": 4527,
   "text": "Ask a chatbot.",
   "chunks": [
    {
     "text": "Ask a chatbot.",
-    "startMs": 5510,
-    "endMs": 6308
+    "startMs": 3670,
+    "endMs": 4468
    }
   ]
  },
  {
-  "startMs": 6900,
-  "endMs": 8386,
+  "startMs": 5060,
+  "endMs": 6521,
   "text": "Paste the answer into your notes.",
   "chunks": [
    {
     "text": "Paste the answer into your notes.",
-    "startMs": 6854,
-    "endMs": 8324
+    "startMs": 5014,
+    "endMs": 6484
    }
   ]
  },
  {
-  "startMs": 9400,
-  "endMs": 11394,
-  "text": "A week later, you need that answer again.",
+  "startMs": 7560,
+  "endMs": 9431,
+  "text": "A week later, where did that answer go?",
   "chunks": [
    {
-    "text": "A week later, you need that answer again.",
-    "startMs": 9352,
-    "endMs": 11354
+    "text": "A week later, where did that answer go?",
+    "startMs": 7520,
+    "endMs": 9395
    }
   ]
  },
  {
-  "startMs": 11950,
-  "endMs": 12637,
-  "text": "Now, where did it go?",
-  "chunks": [
-   {
-    "text": "Now, where did it go?",
-    "startMs": 11906,
-    "endMs": 12601
-   }
-  ]
- },
- {
-  "startMs": 13400,
-  "endMs": 14023,
+  "startMs": 10600,
+  "endMs": 11223,
   "text": "Sound familiar?",
   "chunks": [
    {
     "text": "Sound familiar?",
-    "startMs": 13363,
-    "endMs": 14000
+    "startMs": 10563,
+    "endMs": 11200
    }
   ]
  },
  {
-  "startMs": 15000,
-  "endMs": 16598,
+  "startMs": 12230,
+  "endMs": 13828,
   "text": "Meet Gamma PDF.",
   "chunks": [
    {
     "text": "Meet Gamma PDF.",
-    "startMs": 14954,
-    "endMs": 16563
+    "startMs": 12184,
+    "endMs": 13793
    }
   ]
  },
  {
-  "startMs": 17050,
-  "endMs": 20361,
-  "text": "Papers, notes, and chat sessions, all linked.",
+  "startMs": 14300,
+  "endMs": 17965,
+  "text": "Papers, notes, and AI conversations, all linked.",
   "chunks": [
    {
-    "text": "Papers, notes, and chat sessions, all linked.",
-    "startMs": 17014,
-    "endMs": 20336
+    "text": "Papers, notes, and AI conversations, all linked.",
+    "startMs": 14255,
+    "endMs": 17936
    }
   ]
  },
  {
-  "startMs": 21400,
-  "endMs": 22632,
+  "startMs": 19560,
+  "endMs": 20793,
   "text": "Paste a link to a paper.",
   "chunks": [
    {
     "text": "Paste a link to a paper.",
-    "startMs": 21362,
-    "endMs": 22601
+    "startMs": 19522,
+    "endMs": 20761
    }
   ]
  },
  {
-  "startMs": 23100,
-  "endMs": 26433,
-  "text": "Gamma downloads the PDF, and fetches the metadata.",
+  "startMs": 21260,
+  "endMs": 24973,
+  "text": "Gamma downloads the PDF and fills in the paper’s details.",
   "chunks": [
    {
-    "text": "Gamma downloads the PDF, and fetches the metadata.",
-    "startMs": 23055,
-    "endMs": 26388
+    "text": "Gamma downloads the PDF and fills in the paper’s details.",
+    "startMs": 21216,
+    "endMs": 24966
    }
   ]
  },
  {
-  "startMs": 29800,
-  "endMs": 31559,
+  "startMs": 28880,
+  "endMs": 30639,
   "text": "Ask about any text or figure.",
   "chunks": [
    {
     "text": "Ask about any text or figure.",
-    "startMs": 29759,
-    "endMs": 31530
+    "startMs": 28839,
+    "endMs": 30610
    }
   ]
  },
  {
-  "startMs": 32850,
-  "endMs": 34140,
+  "startMs": 32070,
+  "endMs": 33360,
   "text": "The answer cites the page.",
   "chunks": [
    {
     "text": "The answer cites the page.",
-    "startMs": 32807,
-    "endMs": 34092
+    "startMs": 32027,
+    "endMs": 33312
    }
   ]
  },
  {
-  "startMs": 37100,
-  "endMs": 39899,
+  "startMs": 36320,
+  "endMs": 39119,
   "text": "Click a highlight, and ask about the papers it cites.",
   "chunks": [
    {
     "text": "Click a highlight, and ask about the papers it cites.",
-    "startMs": 37059,
-    "endMs": 39883
+    "startMs": 36279,
+    "endMs": 39103
    }
   ]
  },
  {
-  "startMs": 41200,
-  "endMs": 43486,
+  "startMs": 40460,
+  "endMs": 42746,
   "text": "Gamma reads them, and answers your questions.",
   "chunks": [
    {
     "text": "Gamma reads them, and answers your questions.",
-    "startMs": 41159,
-    "endMs": 43463
+    "startMs": 40419,
+    "endMs": 42723
    }
   ]
  },
  {
-  "startMs": 45350,
-  "endMs": 48033,
+  "startMs": 45220,
+  "endMs": 47903,
   "text": "Every step is shown, and you never leave the page.",
   "chunks": [
    {
     "text": "Every step is shown, and you never leave the page.",
-    "startMs": 45312,
-    "endMs": 48009
+    "startMs": 45182,
+    "endMs": 47879
    }
   ]
  },
  {
   "startMs": 48550,
-  "endMs": 51141,
-  "text": "In your notes, equations render as you type,",
+  "endMs": 51222,
+  "text": "In your notes, equations render as you type.",
   "chunks": [
    {
-    "text": "In your notes, equations render as you type,",
-    "startMs": 48506,
-    "endMs": 51110
+    "text": "In your notes, equations render as you type.",
+    "startMs": 48508,
+    "endMs": 51193
    }
   ]
  },
  {
   "startMs": 53900,
-  "endMs": 55399,
-  "text": "also with AI-native editing.",
+  "endMs": 55576,
+  "text": "AI can help edit your notes, too.",
   "chunks": [
    {
-    "text": "also with AI-native editing.",
-    "startMs": 53857,
-    "endMs": 55362
+    "text": "AI can help edit your notes, too.",
+    "startMs": 53858,
+    "endMs": 55537
    }
   ]
  },
  {
   "startMs": 59500,
-  "endMs": 61044,
-  "text": "Add a page, and draw on it.",
+  "endMs": 61435,
+  "text": "Add a page and sketch out an idea.",
   "chunks": [
    {
-    "text": "Add a page, and draw on it.",
-    "startMs": 59462,
-    "endMs": 60978
+    "text": "Add a page and sketch out an idea.",
+    "startMs": 59449,
+    "endMs": 61381
    }
   ]
  },
  {
   "startMs": 64030,
-  "endMs": 66038,
-  "text": "and collaborate with others in real time.",
+  "endMs": 65915,
+  "text": "Work together with others in real time.",
   "chunks": [
    {
-    "text": "and collaborate with others in real time.",
-    "startMs": 63990,
-    "endMs": 66004
+    "text": "Work together with others in real time.",
+    "startMs": 63986,
+    "endMs": 65884
    }
   ]
  },
@@ -301,7 +289,7 @@
  },
  {
   "startMs": 87950,
-  "endMs": 89565,
+  "endMs": 89566,
   "text": "Read papers, keep what you learn.",
   "chunks": [
    {

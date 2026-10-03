@@ -4,17 +4,17 @@
   "height": 834,
   "scale": 2,
   "marks": {
-    "start": 0.178,
+    "start": 0.187,
     "tap": 0.691,
-    "type_start": 0.922,
-    "pick": 1.624,
-    "draw_start": 2.011,
-    "draw_end": 4.104,
-    "new_block": 0.742,
-    "slash_open": 0.982,
-    "slash_menu": 1.297,
-    "sheet": 1.676,
-    "end": 5.104
+    "type_start": 0.921,
+    "pick": 1.636,
+    "draw_start": 2.024,
+    "draw_end": 4.122,
+    "new_block": 0.759,
+    "slash_open": 0.967,
+    "slash_menu": 1.303,
+    "sheet": 1.703,
+    "end": 5.122
   },
   "framing": {
     "equations": {
@@ -58,19 +58,19 @@
     "slash_open": {
       "x": 62,
       "y": 461.2,
-      "width": 438,
+      "width": 441.8,
       "height": 360
     },
     "slash_menu": {
       "x": 62,
       "y": 461.2,
-      "width": 434.5,
-      "height": 115
+      "width": 441.8,
+      "height": 192.5
     },
     "slash_item": {
       "x": 66,
       "y": 465.2,
-      "width": 426.5,
+      "width": 433.8,
       "height": 38
     },
     "sheet": {
@@ -103,12 +103,12 @@
     }
   },
   "verified": {
-    "pageId": "Yy4hfkb-lh3E",
+    "pageId": "OCBhcVKKAytu",
     "title": "Rabi oscillations",
     "blocks": 4,
     "blocksMatch": true,
     "katex": 2,
-    "sheetBlock": "bQEjbupfzici",
+    "sheetBlock": "mSbYRPqCg_3J",
     "sheetPaper": {
       "width": 595.28,
       "height": 841.89,

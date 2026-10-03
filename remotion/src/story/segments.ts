@@ -3,7 +3,7 @@
 // and its caption.
 import { Anchor, frameBox, has, mark } from '../footage/shots';
 import { Key } from '../stage/Camera';
-import { Box, Cam, HOME, clearCaption, focus, pad, union } from '../stage/geom';
+import { Box, Cam, HOME, W, clearCaption, focus, pad, toStage, union } from '../stage/geom';
 import { Easing } from 'remotion';
 
 export type SegKind = 'card' | 'ipad' | 'phone' | 'full' | 'scene';
@@ -152,16 +152,16 @@ export const takeCollabPicture = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam
 export const takePasteNature = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
   const s = 'f13-paste-nature';
   const M = (n: string, fb: number) => m(s, n, fb);
-  const enter = M('enter', 3.77), opened = M('opened', 8.12), pdf = M('pdf_open', 10.23), metaOpen = M('meta_open', 12.04);
+  const add = M('add_click', 2.16), enter = M('enter', 3.77), opened = M('opened', 8.12), pdf = M('pdf_open', 10.23), metaOpen = M('meta_open', 12.04);
   const pop = b(s, 'add_popover', { x: 1058, y: 44, width: 220, height: 193 });
   const meta = b(s, 'meta_popover', { x: 1060, y: 122, width: 340, height: 328 });
-  const t1 = 0.66 + (enter - 2.16) + 0.28; // a moment after Enter: the "Opening PDF…" wait is cut
+  const t1 = 0.66 + (enter - add) + 0.28; // a moment after Enter: the "Opening PDF…" wait is cut
   const t2 = t1 + 0.75; // the viewer opens; the wait for the first page is cut
   const tMeta = t2 + (metaOpen - (pdf - 0.28)); // the (i) record opens
   return {
     shot: s,
     edit: [
-      { dt: 0, src: M('add_click', 2.16) - 0.66 }, // the pointer on its way to +
+      { dt: 0, src: add - 0.66 }, // the pointer on its way to +
       { dt: t1, src: opened - 0.22 },
       { dt: t2, src: pdf - 0.28 }, // the PDF appears; the title becomes the paper's
     ],
@@ -172,6 +172,12 @@ export const takePasteNature = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'>
       { dt: tMeta + 0.55, c: z(pad(meta, 140, 50), 0.9, 1.75) }, // the record Gamma filled in
     ].filter((k) => k.dt < len),
   };
+};
+
+/** A framing kept inside a dialog's right edge: the tree sits by it, and past it the dimmed page behind would show. */
+const inside = (c: Cam, box: Box): Cam => {
+  const d = toStage(box);
+  return { ...c, x: Math.min(c.x, d.x + d.w - W / 2 / c.z + 4) };
 };
 
 /** A Zotero library comes in (f14): the .zip chosen, the review shows the library after the import (collections as
@@ -193,7 +199,7 @@ export const takeZoteroImport = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'
     ],
     cam: [
       { dt: 0, c: z(pad(dlg, 20, 20), 0.95, 1.2) },
-      { dt: review - choose + 0.36 + 0.5, c: z(pad(tree, 30, 30), 0.92, 1.55) }, // the folders the collections become
+      { dt: review - choose + 0.36 + 0.5, c: inside(z(pad(tree, 30, 30), 0.92, 1.55), dlg) }, // the folders the collections become
       { dt: tClick - 0.35, c: z(pad(dlg, 20, 20), 0.95, 1.2), jump: true },
       { dt: tLib, c: z({ x: 0, y: 186, width: 1440, height: 400 }, 0.96, 1.3), jump: true },
     ],
@@ -207,9 +213,9 @@ export const takeIpadPage = (len = 2.8): Pick<Seg, 'shot' | 'edit'> => {
   return {
     shot: s,
     edit: len >= m(s, 'end', 5.1) - m(s, 'tap', 0.69) + 0.4
-      ? [{ dt: 0, src: m(s, 'tap', 0.69) - 0.1 }] // the whole take at its own speed: the tap, "/page", the pen's curve
+      ? [{ dt: 0, src: m(s, 'tap', 0.69) - 0.1 }] // the whole take at its own speed: the tap, "/note", the pen's curve
       : [
-        { dt: 0, src: m(s, 'type_start', 0.91) - 0.05 }, // "/page" types, "Page to write on" is picked, the sheet opens
+        { dt: 0, src: m(s, 'type_start', 0.91) - 0.05 }, // "/note" types, "Handwritten note" is picked, the sheet opens
         { dt: 0.8, src: m(s, 'draw_start', 2.0) - 0.05 }, // the pen draws the axes and the Rabi curve (2.1 s, real time)
       ],
   };

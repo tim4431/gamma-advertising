@@ -11,8 +11,11 @@ import { AppTile } from './Brands';
 // Gamma (Bridge). The highlighted sentence is the one the Gamma window then shows linked, so the story carries over.
 // Times are the narration's (beats/story-92s.csv) and the music's (the paste lands on the 8.27 hit).
 export type LostTimes = {
-  rain: number; read: number; snips: number[]; ask: number; sent: number; paste: number; copy: number; land: number;
+  /** papers start arriving at `rain`, `rainCount` of them (the last is the one read), spread over `rainSpan` */
+  rain: number; rainSpan?: number; rainCount?: number; read: number; snips: number[]; ask: number; sent: number; paste: number; copy: number; land: number;
   week: number; flip: number; search: number; broke: number; fall: number; snap: number;
+  /** false: no calendar; the week passes on a "1 week later" tag over the search */
+  calendar?: boolean;
 };
 
 const INK = '#0d0d0d', GREY = '#8f8f8f', RED = '#d6303e', SEL = 'rgba(56,116,216,0.28)';
@@ -32,7 +35,6 @@ const PAPERS = [
   'Quantum computing in the NISQ era and beyond', 'Programmable quantum simulations of spin systems',
   'A quantum processor based on coherent transport of entangled atom arrays',
 ];
-const OPENED = PAPERS.length - 1; // the paper that is read
 const PILE = { x: 960, y: 470 };
 const CARD = { w: 270, h: 350 };
 const PAGE = { x: 440, y: 485, w: 660, h: 760 };
@@ -133,9 +135,11 @@ export const LostAnswer: React.FC<{ T: LostTimes; text: IntroText }> = ({ T, tex
   if (t > T.snap + 0.15) return null;
 
   // ---- the papers arrive, one after another, and pile up ----
-  const n = PAPERS.length;
-  const cards = PAPERS.map((title, i) => {
-    const at = T.rain + (i / n) * 3.2;
+  const papers = PAPERS.slice(-(T.rainCount ?? PAPERS.length));
+  const OPENED = papers.length - 1; // the paper that is read: the last to arrive
+  const n = papers.length;
+  const cards = papers.map((title, i) => {
+    const at = T.rain + (i / n) * (T.rainSpan ?? 3.2);
     const from = { x: i % 2 ? 2150 : -250, y: 120 + rnd(3, i) * 700, r: (rnd(5, i) - 0.5) * 50 };
     const to = { x: PILE.x + (rnd(7, i) - 0.5) * 760, y: PILE.y + (rnd(8, i) - 0.5) * 260 - i * 3, r: (rnd(9, i) - 0.5) * 26 };
     const keys: KF[] = [{ t: at, ...from, s: 0.9, o: 1 }, { t: at + 0.55, ...to, s: 1, e: ease.out }];
@@ -189,7 +193,8 @@ export const LostAnswer: React.FC<{ T: LostTimes; text: IntroText }> = ({ T, tex
 
   // ---- a week later: everything dims, a calendar flips, a search finds nothing; the trail breaks ----
   const dim = ramp(t, T.week, T.week + 0.4, 0, 1, ease.out) * ramp(t, T.fall - 0.1, T.fall + 0.2, 1, 0);
-  const cal = pop(t, T.week, fps, 220, 19) * ramp(t, T.search - 0.05, T.search + 0.15, 1, 0);
+  const cal = T.calendar === false ? 0 : pop(t, T.week, fps, 220, 19) * ramp(t, T.search - 0.05, T.search + 0.15, 1, 0);
+  const later = T.calendar === false ? pop(t, T.week + 0.1, fps, 230, 19) * ramp(t, T.fall - 0.1, T.fall + 0.15, 1, 0) : 0;
   const days = Math.floor(ramp(t, T.week + 0.15, T.flip, 0, 7, (x) => x));
   const sb = pop(t, T.search, fps, 230, 19) * ramp(t, T.fall - 0.1, T.fall + 0.15, 1, 0);
   const qTyped = Math.round(ramp(t, T.search + 0.1, T.search + 0.55, 0, 1, (x) => x) * QUERY.length);
@@ -321,6 +326,12 @@ export const LostAnswer: React.FC<{ T: LostTimes; text: IntroText }> = ({ T, tex
           <div style={{ height: 64, background: RED, color: '#fff', fontSize: 26, fontWeight: 700, lineHeight: '64px' }}>{text.weekdays[days % 7]}</div>
           <div style={{ fontSize: 120, fontWeight: 700, color: INK, lineHeight: '150px' }}>{3 + days}</div>
           <div style={{ fontSize: 22, fontWeight: 600, color: C.muted }}>{days >= 7 ? text.later : ''}</div>
+        </div>
+      )}
+      {later > 0.01 && (
+        <div style={{ position: 'absolute', left: 960 - 380, top: 196, zIndex: 9, display: 'flex', alignItems: 'center', gap: 10, height: 44, padding: '0 18px 0 14px', borderRadius: 22, background: RED, color: '#fff', fontFamily: FONT, fontSize: 21, fontWeight: 700, boxShadow: '0 12px 28px rgba(30,30,28,0.2)', transform: `translateY(${(1 - later) * 14}px) scale(${0.9 + 0.1 * later})`, transformOrigin: 'left center', opacity: Math.min(1, later * 1.5) }}>
+          <svg width={22} height={22} viewBox="0 0 24 24"><circle cx={12} cy={12} r={9} fill="none" stroke="#fff" strokeWidth={2.2} /><path d="M12 7v5.5l3.5 2" fill="none" stroke="#fff" strokeWidth={2.2} strokeLinecap="round" /></svg>
+          {text.later}
         </div>
       )}
       {sb > 0.01 && (

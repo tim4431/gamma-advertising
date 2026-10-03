@@ -41,9 +41,9 @@ export const ASKS_REFS = /\brefs?\.?\s*3\s*[–-]\s*5\b/i;
 // References 3–5 of the curated paper (its p. 6), with the ids the real
 // search lists for them.
 export const REFS = [
-  { n: 3, author: 'Jaksch', year: 2000, title: 'Fast quantum gates for neutral atoms', arxiv: 'quant-ph/0004038' },
-  { n: 4, author: 'Urban', year: 2009, title: 'Observation of Rydberg blockade between two atoms', arxiv: '0805.0758' },
-  { n: 5, author: 'Levine', year: 2019, title: 'Parallel implementation of high-fidelity multiqubit gates with neutral atoms', arxiv: '1908.06101' },
+  { n: 3, author: 'Jaksch', year: 2000, title: 'Fast quantum gates for neutral atoms', arxiv: 'quant-ph/0004038', doi: '10.1103/physrevlett.85.2208' },
+  { n: 4, author: 'Urban', year: 2009, title: 'Observation of Rydberg blockade between two atoms', arxiv: '0805.0758', doi: '10.1038/nphys1178' },
+  { n: 5, author: 'Levine', year: 2019, title: 'Parallel implementation of high-fidelity multiqubit gates with neutral atoms', arxiv: '1908.06101', doi: '10.1103/physrevlett.123.170503' },
 ];
 // The curated PDF's own words the answers cite (pdf.js text of pages 2 and 6).
 export const QUOTES = {
@@ -84,6 +84,15 @@ export const YEARS = {
   5: /\[Parallel Implementation of High-Fidelity Multiqubit Gates with Neutral Atoms\]\([^)]*\) — [^\n]*\(2019, /i,
 };
 // (PDF text keeps a hyphenation mark as a control character: "neu\u0002tral".)
+/** How a search listed a reference: by its arXiv id when a registry links one, else by its DOI (the search result
+ *  offers fetch_paper(source="doi:…") then, and Gamma finds an open copy). The fetch_paper source to read it by. */
+export const sourceFor = (r, listed) => {
+  const l = String(listed || '').toLowerCase();
+  if (l.includes(`arxiv:${r.arxiv}`.toLowerCase())) return `arXiv:${r.arxiv}`;
+  if (l.includes(`doi:${r.doi}`.toLowerCase())) return `doi:${r.doi}`;
+  return '';
+};
+export const isSourceOf = (r, source) => [`arxiv:${r.arxiv}`, `doi:${r.doi}`].includes(String(source || '').toLowerCase());
 export const folded = (text) => String(text || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f­]/g, '').replace(/\s+/g, ' ');
 
 const cite = (pageId, q, label = `p. ${q.page}`) =>
@@ -244,15 +253,16 @@ export function startModel({ port = 0, pageId, cps = 120, model = 'demo-model', 
       return callAll(REFS.map((r) => ({ name: 'search_papers', args: { query: r.title, kind: 'article' }, tag: `search_ref${r.n}` })));
     }
     // Round 2: each paper by the arXiv id a search listed for it (any of
-    // the three: one record may turn up in another's search), read at once.
+    // the three: one record may turn up in another's search), else by the
+    // DOI it listed, read at once.
     if (searches.length && !fetches.length && tools.includes('fetch_paper')) {
-      const listed = searches.map((c) => c.result || '').join('\n').toLowerCase();
-      entry.searchFound = Object.fromEntries(REFS.map((r) => [r.n, listed.includes(`arxiv:${r.arxiv}`.toLowerCase())]));
+      const listed = searches.map((c) => c.result || '').join('\n');
+      entry.searchFound = Object.fromEntries(REFS.map((r) => [r.n, sourceFor(r, listed)]));
       for (const c of searches) results.push({ tool: 'search_papers', args: c.args, result: c.result });
       const found = REFS.filter((r) => entry.searchFound[r.n]);
       if (found.length === REFS.length) {
         entry.kind = `call:fetch_paper×${found.length}`;
-        return callAll(found.map((r) => ({ name: 'fetch_paper', args: { source: `arXiv:${r.arxiv}`, title: r.title }, tag: `fetch_ref${r.n}` })));
+        return callAll(found.map((r) => ({ name: 'fetch_paper', args: { source: entry.searchFound[r.n], title: r.title }, tag: `fetch_ref${r.n}` })));
       }
       entry.kind = 'answer:not-found';
       const missing = REFS.filter((r) => !entry.searchFound[r.n]).map((r) => `ref. ${r.n}`).join(' and ');
@@ -266,7 +276,7 @@ export function startModel({ port = 0, pageId, cps = 120, model = 'demo-model', 
     const listed = searches.map((c) => c.result || '').join('\n');
     entry.years = Object.fromEntries(REFS.map((r) => [r.n, YEARS[r.n].test(listed)]));
     for (const r of REFS) {
-      const call = fetches.find((c) => String(c.args.source || '').toLowerCase() === `arxiv:${r.arxiv}`.toLowerCase());
+      const call = fetches.find((c) => isSourceOf(r, c.args.source));
       const text = folded(call?.result || '');
       if (call) results.push({ tool: 'fetch_paper', ref: r.n, args: call.args, result: call.result });
       entry.fetchedChars[r.n] = text.length;

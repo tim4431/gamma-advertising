@@ -12,14 +12,15 @@ import voStoryEn from '../data/vo-story-en.json';
 import voStoryZh from '../data/vo-story-zh.json';
 
 export const R = {
-  // the lost answer (LostAnswer.tsx), to the narration's words and the music: the answer is pasted on the 8.27 hit
-  INTRO: { rain: 0.3, read: 4.35, snips: [4.75, 5.05, 5.35], ask: 5.6, sent: 6.4, paste: 6.85, copy: 7.15, land: beat(8),
-    week: 9.35, flip: 10.05, search: 11.95, broke: 12.95, fall: 13.55, snap: beat(15) },
-  // the pile lands as one Gamma window (14.72) and holds under "Meet Gamma PDF."; its two links draw as the voice
-  // names papers, notes and chat sessions; it grows into the real app on the beat (20.26)
-  SNAP: beat(15), THREAD1: 17.0, THREAD2: 17.8,
-  PASTE: beat(21), // 20.26: a paper added by its link, its details filled in
-  AI: beat(30), // 28.57: a figure, its cited answer, one click back (the passage holds); then a highlight's cited papers
+  // the lost answer (LostAnswer.tsx), at v11's pace with two steps fewer (the opening line is short, the calendar is gone):
+  // seven papers rain in; the answer is pasted on a beat (6.42); a week later the search finds nothing
+  INTRO: { rain: 0.2, rainSpan: 1.9, rainCount: 7, read: 2.51, snips: [2.91, 3.21, 3.51], ask: 3.76, sent: 4.56, paste: 5.01, copy: 5.31,
+    land: beat(6), week: 7.51, flip: 8.2, search: 7.8, broke: 9.3, fall: 10.75, snap: beat(12), calendar: false },
+  // the pile lands as one Gamma window (11.95) and holds under "Meet Gamma PDF."; its two links draw as the voice
+  // names papers, notes and AI conversations; it grows into the real app on the beat (18.42)
+  SNAP: beat(12), THREAD1: 14.25, THREAD2: 15.0,
+  PASTE: beat(19), // 18.42: a paper added by its link, its details filled in (the record holds)
+  AI: beat(29), // 27.65: a figure, its cited answer, one click back (the passage holds); then a highlight's cited papers
   // notes 47.95, as the chorus comes in: the formula editor, then AI-native editing
   NOTES: beat(51), N_PASTE: beat(51) + 3.0, N_SEND: beat(51) + 5.0, N_CARD: beat(51) + 6.8, N_ALLOW: beat(51) + 8.6,
   IPAD: beat(63), // 59.05
@@ -31,8 +32,8 @@ export const R = {
   FOLD: beat(94), LOCKUP: beat(94) + 0.36, // 87.64 the end card; the tagline 88.0; music and picture fade out by 92.0
 };
 
-// the AI take: the cited passage holds 2 s after the click; the answers stream fast
-const ai = takeAiDemo(R.NOTES - R.AI, { ...AI_PACE, passage: 2.5, stream: 2.2, search: 0.7, fetch: 0.6, table: 1.0 });
+// the AI take: the cited passage holds 2 s after the click; the answers stream at 2x; the comparison holds 1.5 s
+const ai = takeAiDemo(R.NOTES - R.AI, { ...AI_PACE, passage: 2.5, stream: 2.0, search: 0.7, fetch: 0.6, table: 1.5 });
 const notes = takeNotesFlow(R.IPAD - R.NOTES, { paste: R.N_PASTE - R.NOTES, send: R.N_SEND - R.NOTES, approval: R.N_CARD - R.NOTES, allow: R.N_ALLOW - R.NOTES });
 
 export const SEGS: Seg[] = [
@@ -53,8 +54,8 @@ type Lang = 'en' | 'zh';
 type VoData = { lines?: Vo['lines']; words?: { text: string; startMs: number }[] };
 const VO_DATA: Record<Lang, VoData> = { en: voStoryEn as VoData, zh: voStoryZh as VoData };
 const TEXT: Record<Lang, StoryText> = { en: storyEn, zh: storyZh };
-// the voices to one loudness (vo.wav is peak-normalised; Yunxi's track measures 1.3 dB under Andrew's)
-const VOICE_GAIN: Record<Lang, number> = { en: 1.2, zh: 1.39 };
+// tools/tts.py brings every narration to -21 LUFS, so each language's voice sits the same over the music
+const VOICE_GAIN: Record<Lang, number> = { en: 1.0, zh: 1.0 };
 /** The free scene's badges come in as the voice says "free", "open source", "host it yourself": those words' starts in
  *  the narration, relative to the scene (fallback: the English timing). */
 const BADGE_WORDS: Record<Lang, string[]> = { en: ['free', 'open', 'host'], zh: ['免费', '开源', '自己'] };

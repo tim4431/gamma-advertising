@@ -1,8 +1,8 @@
 // F10 ipad-page: the "Rabi oscillations" notes page on an iPad held landscape
 // (1194 x 834 CSS at 2x, touch, iPad Safari's desktop-class UA), Notes alone
 // (a page without a PDF fills the centre; Chat is closed), interface 125%.
-// A finger tap under the last equation starts a new block, `/page` opens the
-// slash menu at "Page to write on", a tap on it turns the block into a sheet
+// A finger tap under the last equation starts a new block, `/note` opens the
+// slash menu at "Handwritten note", a tap on it turns the block into a sheet
 // of paper among the notes, and a real PEN (CDP Input.dispatchMouseEvent,
 // pointerType 'pen', varying pressure) draws two axes and a Rabi curve,
 // P(t) = A sin^2(wt/2) for 2.5 periods, on it (a pen draws on a sheet with
@@ -25,7 +25,7 @@ const OUT = path.join(PROJECT, 'footage/f10-ipad-page');
 const INSPECT = process.argv.includes('--inspect');
 // 125%, not 130%: at 130% the new block's caret sits ~10 px too low for the
 // bare "/" menu (360 px tall) to fit under it, so it flips over the page's
-// title and jumps back under the caret once "/page" filters it.
+// title and jumps back under the caret once "/note" filters it.
 const UI_SCALE = process.env.F10_UI_SCALE || '1.25';
 const TITLE = 'Rabi oscillations';
 export const BLOCKS = [
@@ -208,14 +208,14 @@ async function main() {
     framing.new_block = plain(await page.locator('.blockRow').nth(4).boundingBox());
     await page.waitForTimeout(180);
 
-    // 2. /page: the slash menu at "Page to write on"; a tap on it makes the block a sheet.
+    // 2. /note: the slash menu at "Handwritten note"; a tap on it makes the block a sheet.
     marks.type_start = at();
     await page.keyboard.type('/', { delay: 0 });
     await when('slash_open', () => page.locator('.slashMenu').isVisible());
     framing.slash_open = plain(await page.locator('.slashMenu').boundingBox());
-    await page.keyboard.type('page', { delay: 62 });
+    await page.keyboard.type('note', { delay: 62 });
     const item = page.locator('.slashMenu .slashMenuItem.selected');
-    await when('slash_menu', async () => (await item.count()) && (await item.locator('.slashMenuLabel').innerText()) === 'Page to write on');
+    await when('slash_menu', async () => (await item.count()) && (await item.locator('.slashMenuLabel').innerText()) === 'Handwritten note');
     framing.slash_menu = plain(await page.locator('.slashMenu').boundingBox());
     framing.slash_item = plain(await item.boundingBox());
     for (const k of ['slash_open', 'slash_menu']) if (framing[k].y < framing.new_block.y + framing.new_block.height - 30) throw new Error(`The ${k} menu opened above the caret`);

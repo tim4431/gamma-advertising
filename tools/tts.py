@@ -12,9 +12,8 @@ Run:
 Reads beats/story-92s.csv (columns t_in, vo_<lang>; an optional t_<lang>
 column moves that language's line, where its words need another start). A "|"
 in a line marks a caption break (not spoken): lines.json gives each piece its
-own timing, for captions that follow the voice. Chinese captions drop the
-sentence punctuation (，、；： become a full-width space, 。 goes), as Chinese
-subtitles do; the voice still pauses on it. A VO line starts
+own timing, for captions that follow the voice. A caption shows the line
+exactly as the script writes it (only the "|" breaks go). A VO line starts
 at its row's t_in minus --lead (default 0.25 s, so the key word lands just
 after the hit) and must end 0.30 s before the next VO line starts (or by
 film end). Writes to --out (default audio/vo/<lang>/):
@@ -41,6 +40,7 @@ ap.add_argument("--tail", type=float, default=0.15, help="silence after the last
 ap.add_argument("--beats", default="beats/story-92s.csv")
 ap.add_argument("--end", type=float, default=92.0)
 ap.add_argument("--fps", type=int, default=30)
+ap.add_argument("--loudness", type=float, default=-21.0, help="vo.wav integrated loudness (LUFS), peaks limited to -1 dBFS")
 ap.add_argument("--out", default="", help="output folder (default audio/vo/<lang>)")
 args = ap.parse_args()
 
@@ -90,10 +90,8 @@ line_info = []
 import re
 PUNCT = re.compile(r"[\s\W_]+", re.UNICODE)  # what the word boundaries leave out: spaces and punctuation
 def caption(text):
-    """The words as a caption shows them: Chinese without its sentence punctuation (subtitle style)."""
-    if args.lang != "zh": return text
-    text = re.sub(r"[，、；：]+", "\u3000", text)
-    return re.sub(r"[。]+", "", text).strip("\u3000 ")
+    """The words as a caption shows them: the script's own, punctuation and all."""
+    return text.strip()
 
 def chunks_of(text, words):
     """The caption pieces of a line ("|"-separated) with the times of their first and last spoken words."""
@@ -134,10 +132,22 @@ for i, (start, end, text) in enumerate(windows):
     report.append(f"| {i:02d} | {start:5.2f}–{end:5.2f} | {end - start:4.2f} | {dur:4.2f} | {slack:+.2f} | {verdict} | {text} |")
 
 peak = np.abs(timeline).max() or 1.0
-timeline = timeline / peak * 0.7                 # leave headroom; loudness is set at the mix
+timeline = timeline / peak * 0.7                 # headroom; the loudness is set next
+# Every voice to one loudness (--loudness, EBU R128 integrated), so a language's narration sits at the same level in the
+# mix whatever its voice; a gentle limiter keeps the peaks a raised voice may reach under -1 dBFS.
+def lufs(y):
+    r = subprocess.run([FF, "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "ebur128", "-f", "null", "-"],
+                       input=y.astype(np.float32).tobytes(), capture_output=True)
+    return float(r.stderr.decode("utf-8", "replace").rsplit("I:", 1)[1].split("LUFS")[0])
+gain_db = args.loudness - lufs(timeline)
+raw = subprocess.run([FF, "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                      "-af", f"volume={gain_db:.2f}dB,alimiter=limit=0.891:attack=3:release=60:level=disabled",
+                      "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], input=timeline.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+timeline = np.frombuffer(raw, dtype=np.float32)[: len(timeline)].copy()
+print(f"vo.wav: {gain_db:+.1f} dB to {args.loudness:.1f} LUFS (now {lufs(timeline):.1f}), peak {20 * np.log10(np.abs(timeline).max() or 1):.1f} dBFS")
 with wave.open(os.path.join(out_dir, "vo.wav"), "wb") as wf:
     wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
-    wf.writeframes((timeline[: int(args.end * SR)] * 32767).astype(np.int16).tobytes())
+    wf.writeframes((np.clip(timeline[: int(args.end * SR)], -1, 1) * 32767).astype(np.int16).tobytes())
 
 # envelope at fps: RMS per frame, normalised, asymmetric smoothing (fast attack, slow release)
 hop = SR // args.fps

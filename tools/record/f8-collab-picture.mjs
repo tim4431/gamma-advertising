@@ -83,11 +83,12 @@ try {
   const [alex, maya, sam] = await Promise.all(['Alex', 'Maya', 'Sam'].map(n => new Account(server, n, password).login()));
   for (const a of [alex, maya, sam]) a.ws = team;
   await alex.upload('/api/import-data', fs.readFileSync(archive), 'demo.zip', 'application/zip');
-  await alex.api(`/api/blocks/${CURATED.atoms}`, { method: 'PUT', body: { properties: { folder: 'Papers' } } });
 
-  // The figure, off camera: the paper's own PDF, page 2, panels c and d.
+  // The figure, off camera: the paper's own PDF, page 2, panels c and d (a page names its stored copy by doc_id;
+  // source_url only when the PDF lives elsewhere).
   const paper = await alex.api(`/api/blocks/${CURATED.atoms}`);
-  const pdfUrl = paper.properties?.source_url;
+  const docId = paper.properties?.doc_id;
+  const pdfUrl = paper.properties?.source_url || (docId ? `/api/uploads/${docId}.pdf` : '');
   if (!pdfUrl) throw new Error('The curated paper has no PDF');
   const pdfRes = await alex.api(pdfUrl.split('?')[0], { raw: true });
   if (!pdfRes.ok) throw new Error(`GET ${pdfUrl}: ${pdfRes.status}`);
@@ -110,7 +111,6 @@ im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(out)
   // questions and Maya's "Q1:", and the empty block for Alex's
   // picture.
   const note = await alex.api('/api/pages', { method: 'POST', body: { title: TITLE } });
-  await alex.api('/api/blocks/' + note.id, { method: 'PUT', body: { properties: { folder: 'Papers' } } });
   await alex.api(`/api/blocks/${note.id}/children`, { method: 'PUT', body: { blocks: [
     { content: `Paper: [[${PAPER}]]`, children: [] },
     { content: TAKEAWAY, children: [] },
