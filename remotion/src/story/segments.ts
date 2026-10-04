@@ -22,15 +22,18 @@ export const activeSeg = (segs: Seg[], t: number, kinds: SegKind[]) => segs.find
 const MOVE = 0.45; // a camera move: quick and decisive, cubic in-out; between moves the camera holds still
 const cubic = Easing.inOut(Easing.cubic);
 
-export const XFADE = 0.4; // card-to-card transition: an eased camera move with a crossfade
-export const FADE = 0.3; // a card fading in or out next to a scene or a device
+// One picture gives way to the next with the camera still: no zoom while they cross. Card to card, the camera first
+// eases (on the outgoing shot) to the incoming shot's first framing, then the two crossfade.
+export const XFADE = 0.6; // card-to-card crossfade
+export const FADE = 0.45; // a card, a device or a scene fading in or out next to another kind
 
 export const prevSeg = (segs: Seg[], s: Seg) => segs.find((p) => Math.abs(p.end - s.at) < 1e-3) ?? null;
 export const nextSeg = (segs: Seg[], s: Seg) => segs.find((p) => Math.abs(p.at - s.end) < 1e-3) ?? null;
 const lastCam = (s: Seg) => (s.cam?.length ? s.cam[s.cam.length - 1].c : HOME);
 
-/** Camera keys for the card segments: each shot holds its framing; a cut from another card shot is a short eased move
- *  (with a crossfade, see StoryFilm); any move within a shot is one short eased move. */
+/** Camera keys for the card segments: each shot holds its framing; before a cut from another card shot the camera eases
+ *  (on the outgoing shot, ending as the crossfade starts) to the incoming shot's first framing and holds still through the
+ *  crossfade (see StoryFilm); any move within a shot is one short eased move. */
 export const camKeys = (segs: Seg[]): Key[] => {
   const keys: Key[] = [{ t: 0, ...HOME }];
   for (const s of segs) {
@@ -39,8 +42,9 @@ export const camKeys = (segs: Seg[]): Key[] => {
     const prev = prevSeg(segs, s);
     if (s.glide) keys.push({ t: s.at, ...cams[0].c, e: cubic });
     else if (prev?.kind === 'card') {
-      keys.push({ t: s.at, ...lastCam(prev), e: cubic });
-      keys.push({ t: s.at + XFADE, ...cams[0].c, e: cubic });
+      const lastAt = prev.at + (prev.cam?.length ? prev.cam[prev.cam.length - 1].dt : 0);
+      keys.push({ t: Math.max(s.at - MOVE, lastAt + 0.05), ...lastCam(prev), e: cubic });
+      keys.push({ t: s.at, ...cams[0].c, e: cubic });
     } else keys.push({ t: s.at, ...cams[0].c, jump: true });
     for (let i = 1; i < cams.length; i++) {
       if (cams[i].jump) { keys.push({ t: s.at + cams[i].dt, ...cams[i].c, jump: true }); continue; } // a cut inside the take

@@ -98,8 +98,8 @@ const CardShot: React.FC<{ s: Seg; ripples?: boolean }> = ({ s, ripples = true }
   );
 };
 
-/** The real app on its card: one recording per card segment, with click ripples. Card to card: a crossfade under an
- *  eased camera move; next to a scene or a device the card fades in or out. */
+/** The real app on its card: one recording per card segment, with click ripples. Card to card: a crossfade under a still
+ *  camera; next to a scene or a device the card fades in or out (no scaling while pictures cross). */
 const RealCard: React.FC<{ segs: Seg[]; firstAt: number }> = ({ segs, firstAt }) => {
   const t = useT();
   const s = activeSeg(segs, t, ['card']);
@@ -108,9 +108,9 @@ const RealCard: React.FC<{ segs: Seg[]; firstAt: number }> = ({ segs, firstAt })
     const fromCard = prev?.kind === 'card' && !s.glide;
     const fromOther = !!prev && prev.kind !== 'card' && !s.glide;
     const inn = s.at <= firstAt + 1e-3 ? ramp(t, firstAt, firstAt + 0.25, 0, 1, ease.out) : fromOther ? ramp(t, s.at, s.at + FADE, 0, 1, ease.out) : 1;
-    const x = fromCard ? ramp(t, s.at, s.at + XFADE * 0.8, 0, 1, ease.inOut) : 1;
+    const x = fromCard ? ramp(t, s.at, s.at + XFADE, 0, 1, ease.inOut) : 1;
     return (
-      <div style={{ position: 'absolute', inset: 0, opacity: inn, transform: fromOther ? `scale(${0.97 + 0.03 * inn})` : undefined, transformOrigin: '960px 540px' }}>
+      <div style={{ position: 'absolute', inset: 0, opacity: inn }}>
         <Card r={CARD}>
           {fromCard && x < 1 && <CardShot s={prev!} ripples={false} />}
           <div style={{ position: 'absolute', inset: 0, opacity: x }}><CardShot s={s} /></div>
@@ -118,19 +118,19 @@ const RealCard: React.FC<{ segs: Seg[]; firstAt: number }> = ({ segs, firstAt })
       </div>
     );
   }
-  // just after a card shot that hands over to a scene: fade the card out under it
-  const OUT = 0.22; // short: the scene pops in over it
-  const tail = segs.find((p) => p.kind === 'card' && t >= p.end && t < p.end + OUT && nextSeg(segs, p)?.kind === 'scene');
+  // just after a card shot that hands over to a scene or a device: fade the card out under it
+  const tail = segs.find((p) => p.kind === 'card' && t >= p.end && t < p.end + FADE && ['scene', 'ipad', 'phone'].includes(nextSeg(segs, p)?.kind ?? ''));
   if (!tail) return null;
-  const out = ramp(t, tail.end, tail.end + OUT, 0, 1, ease.out);
+  const out = ramp(t, tail.end, tail.end + FADE, 0, 1, ease.inOut);
   return (
-    <div style={{ position: 'absolute', inset: 0, opacity: 1 - out, transform: `scale(${1 - 0.03 * out})`, transformOrigin: '960px 540px' }}>
+    <div style={{ position: 'absolute', inset: 0, opacity: 1 - out }}>
       <Card r={CARD}><CardShot s={tail} ripples={false} /></Card>
     </div>
   );
 };
 
-/** iPad / phone segments, each in its own device frame; grows out of the card, fades out into the next card. */
+/** iPad / phone segments, each in its own device frame: it fades in over what came before and out into what follows, at
+ *  its own size (no scaling while pictures cross); one device take after another keeps the frame and crossfades the screen. */
 const DeviceFlash: React.FC<{ segs: Seg[] }> = ({ segs }) => {
   const t = useT();
   const { fps } = useVideoConfig();
@@ -142,17 +142,14 @@ const DeviceFlash: React.FC<{ segs: Seg[] }> = ({ segs }) => {
   // one device take after another on the same device: the frame stays, the screen crossfades
   const before = prevSeg(segs, s);
   const same = before?.kind === s.kind ? before : null;
-  const k = same ? 1 : pop(t, s.at, fps, 170, 17);
+  const inn = same ? 1 : ramp(t, s.at, s.at + FADE, 0, 1, ease.inOut);
   const swap = same ? ramp(t, s.at, s.at + XFADE, 0, 1, ease.inOut) : 1;
   const fw = ipad ? 2388 : 1170, fh = ipad ? 1668 : 2532;
   const r = ipad ? { w: 1180, h: 1180 * (fh / fw), bezel: 22, radius: 44 } : { w: 880 * (fw / fh), h: 880, bezel: 16, radius: 56 };
-  // coming straight from the desktop card, the frame grows out of it (the page "moves to the iPad")
-  const fromCard = prevSeg(segs, s)?.kind === 'card';
-  const m = fromCard ? Easing.inOut(Easing.cubic)(Math.min(1, (t - s.at) / 0.4)) : 1;
-  const box = { x: lerp(CARD.x, 960 - r.w / 2, m), y: lerp(CARD.y, 500 - r.h / 2, m), w: lerp(CARD.w, r.w, m), h: lerp(CARD.h, r.h, m) };
-  const out = tail ? ramp(t, s.end, s.end + FADE, 0, 1, ease.in) : 0;
+  const box = { x: 960 - r.w / 2, y: 500 - r.h / 2, w: r.w, h: r.h };
+  const out = tail ? ramp(t, s.end, s.end + FADE, 0, 1, ease.inOut) : 0;
   return (
-    <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: lerp(14, r.radius, m), background: C.plate, boxShadow: SHADOW, opacity: 1 - out, transform: fromCard ? `scale(${1 - 0.04 * out})` : `scale(${(0.95 + 0.05 * k) * (1 - 0.04 * out)})` }}>
+    <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: r.radius, background: C.plate, boxShadow: SHADOW, opacity: inn * (1 - out) }}>
       <div style={{ position: 'absolute', inset: r.bezel, borderRadius: r.radius - r.bezel * 0.6, overflow: 'hidden', background: C.white }}>
         {same && swap < 1 && <Footage shot={same.shot} anchors={anchorsOf(same)} fit="cover" />}
         <div style={{ position: 'absolute', inset: 0, opacity: swap }}><Footage shot={s.shot} anchors={anchorsOf(s)} fit="cover" /></div>

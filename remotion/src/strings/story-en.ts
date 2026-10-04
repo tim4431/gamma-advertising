@@ -10,8 +10,7 @@ import type { ConnLabels, Format } from '../story/Connections';
 export type StoryText = {
   intro: IntroText; bridge: BridgeText; mcpScene: McpText; free: FreeText; apps: ConnLabels; formats: Format[];
   tagline: string; url: string; availableOn: string; platforms: string[]; repo: string;
-  /** the end card's music credit, per music the film can carry (story/real.ts MUSIC) */
-  music: string; musicPiano: string;
+  music: string;
   /** caption letter spacing (px at the caption size) */
   captionSpacing: number;
 };
@@ -59,8 +58,7 @@ export const storyEn: StoryText = {
   availableOn: 'Available on',
   platforms: ['Windows', 'macOS', 'Linux'],
   repo: 'github.com/tim4431/Gamma',
-  music: 'Music: “笼中鸟 Caged Wings” · HOYO-MiX',
-  musicPiano: 'Music: “Minimal Piano” · leberch (Pixabay)',
+  music: 'Music: “Minimal Piano” · leberch (Pixabay)',
   // the connections scene (README: import Zotero, Obsidian, Notion; export Zotero, Obsidian; formats)
   apps: { zotero: 'Zotero', obsidian: 'Obsidian', notion: 'Notion', logseq: 'Logseq', importOnly: 'import' },
   formats: [

@@ -47,7 +47,6 @@ export const storyZh: StoryText = {
   availableOn: '支持平台',
   platforms: ['Windows', 'macOS', 'Linux'],
   repo: 'github.com/tim4431/Gamma',
-  music: '音乐：《笼中鸟 Caged Wings》· HOYO-MiX',
-  musicPiano: '音乐：《Minimal Piano》· leberch（Pixabay）',
+  music: '音乐：《Minimal Piano》· leberch（Pixabay）',
   captionSpacing: 1,
 };

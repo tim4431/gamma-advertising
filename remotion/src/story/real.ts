@@ -54,13 +54,9 @@ export const SEGS: Seg[] = [
 ];
 
 type Lang = 'en' | 'zh';
-/** The music a cut can carry (tools/music-bed.py): the film's track, whose beats the cuts sit on, or the piano version's
- *  (its own tempo, one passage repeated to reach 1:32); each with its end-card credit. */
-export type MusicId = 'track' | 'piano';
-const MUSIC: Record<MusicId, { full: string; bed: string; credit: (t: StoryText) => string }> = {
-  track: { full: 'audio/music/track.mp3', bed: 'audio/music/track-bed.wav', credit: (t) => t.music },
-  piano: { full: 'audio/music/piano.wav', bed: 'audio/music/piano-bed.wav', credit: (t) => t.musicPiano },
-};
+/** The music (tools/music-bed.py): "Minimal Piano" by leberch, one passage repeated to reach 1:32. The cuts keep the beat
+ *  grid of the film's first track (timeline.ts); the piano has its own tempo. */
+const MUSIC = { full: 'audio/music/piano.wav', bed: 'audio/music/piano-bed.wav' };
 type VoData = { lines?: Vo['lines']; words?: { text: string; startMs: number }[] };
 const VO_DATA: Record<Lang, VoData> = { en: voStoryEn as VoData, zh: voStoryZh as VoData };
 const TEXT: Record<Lang, StoryText> = { en: storyEn, zh: storyZh };
@@ -77,11 +73,10 @@ const badgesAt = (lang: Lang): number[] => {
   });
 };
 
-const specFor = (lang: Lang, voice: boolean, musicId: MusicId = 'track'): FilmSpec => {
+const specFor = (lang: Lang, voice: boolean): FilmSpec => {
   const lines = VO_DATA[lang].lines ?? [];
   const vo: Vo | undefined = lines.length ? { src: `audio/vo/story-${lang}/vo.wav`, lines, gain: VOICE_GAIN[lang] } : undefined;
-  const music = MUSIC[musicId];
-  const text = { ...TEXT[lang], music: music.credit(TEXT[lang]) };
+  const text = TEXT[lang];
   const at = badgesAt(lang);
   // the music-only cut shows the same words at the same times
   const cues: Cue[] = vo ? voCues(vo, R.FOLD) : [];
@@ -95,7 +90,7 @@ const specFor = (lang: Lang, voice: boolean, musicId: MusicId = 'track'): FilmSp
     fold: R.FOLD,
     line: R.LOCKUP,
     fadeFrom: STORY_FADE_FROM,
-    music: { full: music.full, bed: music.bed },
+    music: MUSIC,
     end: STORY_END,
     scenes: { free: ({ seg }) => React.createElement(FreeScene, { from: seg.at, to: seg.end, text: text.free, badgesAt: at }) },
     vo: voice ? vo : undefined,
@@ -103,9 +98,9 @@ const specFor = (lang: Lang, voice: boolean, musicId: MusicId = 'track'): FilmSp
   };
 };
 
-export const SPECS: Record<Lang, Record<MusicId, { voice: FilmSpec; music: FilmSpec }>> = {
-  en: { track: { voice: specFor('en', true), music: specFor('en', false) }, piano: { voice: specFor('en', true, 'piano'), music: specFor('en', false, 'piano') } },
-  zh: { track: { voice: specFor('zh', true), music: specFor('zh', false) }, piano: { voice: specFor('zh', true, 'piano'), music: specFor('zh', false, 'piano') } },
+export const SPECS: Record<Lang, { voice: FilmSpec; music: FilmSpec }> = {
+  en: { voice: specFor('en', true), music: specFor('en', false) },
+  zh: { voice: specFor('zh', true), music: specFor('zh', false) },
 };
-export const SPEC = SPECS.en.track.voice;
-export const SPEC_MUSIC = SPECS.en.track.music;
+export const SPEC = SPECS.en.voice;
+export const SPEC_MUSIC = SPECS.en.music;

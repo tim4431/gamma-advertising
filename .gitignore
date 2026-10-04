@@ -26,3 +26,5 @@ workspace.json
 # Claude Code local state
 .claude/
 footage/*/cache/
+# local TTS (F5-TTS) env: tools/tts-f5.py
+.venv-tts/

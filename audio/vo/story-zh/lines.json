@@ -1,339 +1,339 @@
 [
  {
   "startMs": 400,
-  "endMs": 1531,
+  "endMs": 1682,
   "text": "你有没有过这样的经历？",
   "chunks": [
    {
     "text": "你有没有过这样的经历？",
-    "startMs": 215,
-    "endMs": 1584
+    "startMs": 300,
+    "endMs": 1681
    }
   ]
  },
  {
   "startMs": 2560,
-  "endMs": 3076,
+  "endMs": 3107,
   "text": "读论文，",
   "chunks": [
    {
     "text": "读论文，",
-    "startMs": 2458,
-    "endMs": 3077
+    "startMs": 2502,
+    "endMs": 3097
    }
   ]
  },
  {
   "startMs": 3610,
-  "endMs": 6156,
+  "endMs": 6107,
   "text": "截图问 AI，再把回答存进笔记。",
   "chunks": [
    {
     "text": "截图问 AI，",
-    "startMs": 3525,
-    "endMs": 4656
+    "startMs": 3539,
+    "endMs": 4527
    },
    {
     "text": "再把回答存进笔记。",
-    "startMs": 4823,
-    "endMs": 6144
+    "startMs": 4646,
+    "endMs": 6098
    }
   ]
  },
  {
   "startMs": 7400,
-  "endMs": 10219,
+  "endMs": 9858,
   "text": "过了一周，那段 AI 对话去哪了？",
   "chunks": [
    {
     "text": "过了一周，",
-    "startMs": 7312,
-    "endMs": 7955
+    "startMs": 7298,
+    "endMs": 7977
    },
    {
     "text": "那段 AI 对话去哪了？",
-    "startMs": 8264,
-    "endMs": 10217
+    "startMs": 8155,
+    "endMs": 9894
    }
   ]
  },
  {
   "startMs": 10670,
-  "endMs": 11746,
+  "endMs": 11514,
   "text": "似曾相识？",
   "chunks": [
    {
     "text": "似曾相识？",
-    "startMs": 10561,
-    "endMs": 11727
+    "startMs": 10580,
+    "endMs": 11521
    }
   ]
  },
  {
   "startMs": 12200,
-  "endMs": 13843,
+  "endMs": 13735,
   "text": "试试 Gamma PDF。",
   "chunks": [
    {
     "text": "试试 Gamma PDF。",
-    "startMs": 12116,
-    "endMs": 13818
+    "startMs": 12124,
+    "endMs": 13731
    }
   ]
  },
  {
   "startMs": 14300,
-  "endMs": 17830,
+  "endMs": 17554,
   "text": "论文、笔记和 AI 对话，全都连在一起。",
   "chunks": [
    {
     "text": "论文、笔记和 AI 对话，",
-    "startMs": 14211,
-    "endMs": 16640
+    "startMs": 14190,
+    "endMs": 16238
    },
    {
     "text": "全都连在一起。",
-    "startMs": 16842,
-    "endMs": 17830
+    "startMs": 16369,
+    "endMs": 17547
    }
   ]
  },
  {
   "startMs": 19510,
-  "endMs": 20660,
+  "endMs": 20618,
   "text": "贴上论文链接，",
   "chunks": [
    {
     "text": "贴上论文链接，",
-    "startMs": 19412,
-    "endMs": 20674
+    "startMs": 19416,
+    "endMs": 20606
    }
   ]
  },
  {
   "startMs": 21130,
-  "endMs": 26138,
+  "endMs": 25975,
   "text": "Gamma 自动下载 PDF，标题、作者、期刊也一并补全。",
   "chunks": [
    {
     "text": "Gamma 自动下载 PDF，",
-    "startMs": 21039,
-    "endMs": 22967
+    "startMs": 21047,
+    "endMs": 22916
    },
    {
     "text": "标题、作者、期刊也一并补全。",
-    "startMs": 23134,
-    "endMs": 26122
+    "startMs": 23095,
+    "endMs": 25964
    }
   ]
  },
  {
   "startMs": 27600,
-  "endMs": 30153,
+  "endMs": 29826,
   "text": "选中文字或图表，直接提问。",
   "chunks": [
    {
     "text": "选中文字或图表，直接提问。",
-    "startMs": 27516,
-    "endMs": 30147
+    "startMs": 27571,
+    "endMs": 29845
    }
   ]
  },
  {
   "startMs": 31150,
-  "endMs": 32719,
+  "endMs": 32740,
   "text": "回答会注明出处页码。",
   "chunks": [
    {
     "text": "回答会注明出处页码。",
-    "startMs": 31007,
-    "endMs": 32734
+    "startMs": 31065,
+    "endMs": 32756
    }
   ]
  },
  {
   "startMs": 34400,
-  "endMs": 37254,
+  "endMs": 37227,
   "text": "点一下高亮，就能追问它引用的论文。",
   "chunks": [
    {
     "text": "点一下高亮，",
-    "startMs": 34309,
-    "endMs": 35083
+    "startMs": 34330,
+    "endMs": 35163
    },
    {
     "text": "就能追问它引用的论文。",
-    "startMs": 35416,
-    "endMs": 37238
+    "startMs": 35306,
+    "endMs": 37235
    }
   ]
  },
  {
   "startMs": 38540,
-  "endMs": 41382,
+  "endMs": 41234,
   "text": "Gamma 会阅读这些论文，再回答你的问题。",
   "chunks": [
    {
     "text": "Gamma 会阅读这些论文，",
-    "startMs": 38449,
-    "endMs": 40223
+    "startMs": 38447,
+    "endMs": 40066
    },
    {
     "text": "再回答你的问题。",
-    "startMs": 40401,
-    "endMs": 41366
+    "startMs": 40174,
+    "endMs": 41221
    }
   ]
  },
  {
   "startMs": 43250,
-  "endMs": 45844,
+  "endMs": 45535,
   "text": "每一步都看得见，不用离开这一页。",
   "chunks": [
    {
     "text": "每一步都看得见，",
-    "startMs": 43161,
-    "endMs": 44364
+    "startMs": 43142,
+    "endMs": 44273
    },
    {
     "text": "不用离开这一页。",
-    "startMs": 44685,
-    "endMs": 45852
+    "startMs": 44392,
+    "endMs": 45535
    }
   ]
  },
  {
   "startMs": 48550,
-  "endMs": 51212,
+  "endMs": 50818,
   "text": "在笔记里写公式，所见即所得。",
   "chunks": [
    {
     "text": "在笔记里写公式，",
-    "startMs": 48468,
-    "endMs": 49766
+    "startMs": 48438,
+    "endMs": 49665
    },
    {
     "text": "所见即所得。",
-    "startMs": 49992,
-    "endMs": 51183
+    "startMs": 49772,
+    "endMs": 50819
    }
   ]
  },
  {
   "startMs": 53900,
-  "endMs": 56891,
+  "endMs": 56376,
   "text": "支持AI原生编辑，提升效率。",
   "chunks": [
    {
     "text": "支持AI原生编辑，提升效率。",
-    "startMs": 53808,
-    "endMs": 56879
+    "startMs": 53799,
+    "endMs": 56382
    }
   ]
  },
  {
   "startMs": 59500,
-  "endMs": 61722,
+  "endMs": 61424,
   "text": "添一页，随手画下你的想法。",
   "chunks": [
    {
     "text": "添一页，随手画下你的想法。",
-    "startMs": 59407,
-    "endMs": 61717
+    "startMs": 59411,
+    "endMs": 61435
    }
   ]
  },
  {
   "startMs": 64030,
-  "endMs": 65380,
+  "endMs": 65428,
   "text": "还能多人实时协作。",
   "chunks": [
    {
     "text": "还能多人实时协作。",
-    "startMs": 63935,
-    "endMs": 65387
+    "startMs": 63998,
+    "endMs": 65426
    }
   ]
  },
  {
   "startMs": 69200,
-  "endMs": 71648,
+  "endMs": 71502,
   "text": "支持与常用笔记工具互相导入。",
   "chunks": [
    {
     "text": "支持与常用笔记工具互相导入。",
-    "startMs": 69081,
-    "endMs": 71665
+    "startMs": 69085,
+    "endMs": 71490
    }
   ]
  },
  {
   "startMs": 72150,
-  "endMs": 74313,
+  "endMs": 74031,
   "text": "可以直接导入 Zotero 文献库。",
   "chunks": [
    {
     "text": "可以直接导入 Zotero 文献库。",
-    "startMs": 72060,
-    "endMs": 74298
+    "startMs": 72032,
+    "endMs": 74032
    }
   ]
  },
  {
   "startMs": 78780,
-  "endMs": 82649,
+  "endMs": 82439,
   "text": "通过 Gamma mcp，AI 助手也能读取你的文献库。",
   "chunks": [
    {
     "text": "通过 Gamma mcp，",
-    "startMs": 78687,
-    "endMs": 80175
+    "startMs": 78688,
+    "endMs": 80069
    },
    {
     "text": "AI 助手也能读取你的文献库。",
-    "startMs": 80544,
-    "endMs": 82639
+    "startMs": 80272,
+    "endMs": 82438
    }
   ]
  },
  {
   "startMs": 83260,
-  "endMs": 86179,
+  "endMs": 85538,
   "text": "免费、开源，还能自己部署。",
   "chunks": [
    {
     "text": "免费、开源，",
-    "startMs": 83171,
-    "endMs": 84778
+    "startMs": 83161,
+    "endMs": 84352
    },
    {
     "text": "还能自己部署。",
-    "startMs": 85123,
-    "endMs": 86147
+    "startMs": 84435,
+    "endMs": 85530
    }
   ]
  },
  {
   "startMs": 87400,
-  "endMs": 89431,
+  "endMs": 88958,
   "text": "读懂论文，留住所学。",
   "chunks": [
    {
     "text": "读懂论文，留住所学。",
-    "startMs": 87308,
-    "endMs": 89415
+    "startMs": 87273,
+    "endMs": 88964
    }
   ]
  },
  {
   "startMs": 89900,
-  "endMs": 90956,
+  "endMs": 90852,
   "text": "Gamma PDF。",
   "chunks": [
    {
     "text": "Gamma PDF。",
-    "startMs": 89809,
-    "endMs": 90904
+    "startMs": 89798,
+    "endMs": 90869
    }
   ]
  }
