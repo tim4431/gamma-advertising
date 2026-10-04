@@ -1,73 +1,73 @@
 [
  {
   "startMs": 400,
-  "endMs": 1200,
-  "text": "Have you been here before?",
+  "endMs": 1229,
+  "text": "Ever had this happen?",
   "chunks": [
    {
-    "text": "Have you been here before?",
-    "startMs": 356,
-    "endMs": 1178
+    "text": "Ever had this happen?",
+    "startMs": 360,
+    "endMs": 1194
    }
   ]
  },
  {
   "startMs": 2560,
-  "endMs": 3137,
-  "text": "Read a paper.",
+  "endMs": 3251,
+  "text": "You read a paper,",
   "chunks": [
    {
-    "text": "Read a paper.",
-    "startMs": 2514,
-    "endMs": 3116
+    "text": "You read a paper,",
+    "startMs": 2520,
+    "endMs": 3226
    }
   ]
  },
  {
   "startMs": 3710,
-  "endMs": 4527,
-  "text": "Ask a chatbot.",
+  "endMs": 4320,
+  "text": "ask AI,",
   "chunks": [
    {
-    "text": "Ask a chatbot.",
-    "startMs": 3670,
-    "endMs": 4468
+    "text": "ask AI,",
+    "startMs": 3669,
+    "endMs": 4271
    }
   ]
  },
  {
   "startMs": 5060,
-  "endMs": 6546,
-  "text": "Paste the answer into your notes.",
+  "endMs": 6397,
+  "text": "and save the answer in your notes.",
   "chunks": [
    {
-    "text": "Paste the answer into your notes.",
+    "text": "and save the answer in your notes.",
     "startMs": 5014,
-    "endMs": 6484
+    "endMs": 6357
    }
   ]
  },
  {
   "startMs": 7560,
-  "endMs": 9431,
-  "text": "A week later, where did that answer go?",
+  "endMs": 9591,
+  "text": "A week later, where's that AI chat?",
   "chunks": [
    {
-    "text": "A week later, where did that answer go?",
-    "startMs": 7520,
-    "endMs": 9395
+    "text": "A week later, where's that AI chat?",
+    "startMs": 7511,
+    "endMs": 9559
    }
   ]
  },
  {
   "startMs": 10600,
-  "endMs": 11223,
-  "text": "Sound familiar?",
+  "endMs": 11393,
+  "text": "Sounds familiar?",
   "chunks": [
    {
-    "text": "Sound familiar?",
-    "startMs": 10563,
-    "endMs": 11200
+    "text": "Sounds familiar?",
+    "startMs": 10561,
+    "endMs": 11348
    }
   ]
  },
@@ -97,7 +97,7 @@
  },
  {
   "startMs": 19560,
-  "endMs": 20791,
+  "endMs": 20793,
   "text": "Paste a link to a paper.",
   "chunks": [
    {
@@ -120,62 +120,62 @@
   ]
  },
  {
-  "startMs": 28880,
-  "endMs": 30639,
+  "startMs": 27600,
+  "endMs": 29359,
   "text": "Ask about any text or figure.",
   "chunks": [
    {
     "text": "Ask about any text or figure.",
-    "startMs": 28839,
-    "endMs": 30610
+    "startMs": 27559,
+    "endMs": 29330
    }
   ]
  },
  {
-  "startMs": 32070,
-  "endMs": 33360,
+  "startMs": 31150,
+  "endMs": 32440,
   "text": "The answer cites the page.",
   "chunks": [
    {
     "text": "The answer cites the page.",
-    "startMs": 32027,
-    "endMs": 33312
+    "startMs": 31107,
+    "endMs": 32392
    }
   ]
  },
  {
-  "startMs": 36320,
-  "endMs": 39119,
+  "startMs": 34400,
+  "endMs": 37199,
   "text": "Click a highlight, and ask about the papers it cites.",
   "chunks": [
    {
     "text": "Click a highlight, and ask about the papers it cites.",
-    "startMs": 36279,
-    "endMs": 39103
+    "startMs": 34359,
+    "endMs": 37183
    }
   ]
  },
  {
-  "startMs": 40460,
-  "endMs": 42746,
+  "startMs": 38540,
+  "endMs": 40826,
   "text": "Gamma reads them, and answers your questions.",
   "chunks": [
    {
     "text": "Gamma reads them, and answers your questions.",
-    "startMs": 40419,
-    "endMs": 42723
+    "startMs": 38499,
+    "endMs": 40803
    }
   ]
  },
  {
-  "startMs": 45220,
-  "endMs": 47903,
+  "startMs": 43300,
+  "endMs": 45983,
   "text": "Every step is shown, and you never leave the page.",
   "chunks": [
    {
     "text": "Every step is shown, and you never leave the page.",
-    "startMs": 45182,
-    "endMs": 47879
+    "startMs": 43262,
+    "endMs": 45959
    }
   ]
  },
@@ -264,38 +264,38 @@
   ]
  },
  {
-  "startMs": 84180,
-  "endMs": 87215,
+  "startMs": 83260,
+  "endMs": 86295,
   "text": "It's free and open source, and you can host it yourself.",
   "chunks": [
    {
     "text": "It's free and open source, and you can host it yourself.",
-    "startMs": 84136,
-    "endMs": 87203
+    "startMs": 83216,
+    "endMs": 86283
    }
   ]
  },
  {
-  "startMs": 87950,
-  "endMs": 89566,
+  "startMs": 87450,
+  "endMs": 89065,
   "text": "Read papers, keep what you learn.",
   "chunks": [
    {
     "text": "Read papers, keep what you learn.",
-    "startMs": 87910,
-    "endMs": 89518
+    "startMs": 87410,
+    "endMs": 89018
    }
   ]
  },
  {
-  "startMs": 90100,
-  "endMs": 91394,
+  "startMs": 89600,
+  "endMs": 90894,
   "text": "Gamma PDF.",
   "chunks": [
    {
     "text": "Gamma PDF.",
-    "startMs": 90050,
-    "endMs": 91346
+    "startMs": 89550,
+    "endMs": 90846
    }
   ]
  }

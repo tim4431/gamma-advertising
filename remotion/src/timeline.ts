@@ -7,5 +7,5 @@ export const PERIOD = grid.beat_period_s; // 0.923 s at 65 BPM
 export const beat = (k: number) => grid.first_beat_s + k * PERIOD;
 // The story cut runs to 1:32: silent and faded out just before the track's outro starts (92.02).
 export const STORY_END = 92.0;
-export const STORY_FADE_FROM = 89.6;
+export const STORY_FADE_FROM = 90.2;
 export const STORY_DURATION = Math.round(STORY_END * FPS);

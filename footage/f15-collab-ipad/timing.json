@@ -1,0 +1,116 @@
+{
+ "fps": 30,
+ "width": 1194,
+ "height": 834,
+ "scale": 2,
+ "marks": {
+  "start": 0.068,
+  "peer_typing": 0.419,
+  "peer_text_visible": 0.65,
+  "paste": 0.772,
+  "picture_visible": 0.88,
+  "commit": 1.305,
+  "rendered": 1.318,
+  "sam_typing": 1.721,
+  "sam_text_visible": 1.95,
+  "resize_start": 1.975,
+  "resize_end": 3.316,
+  "peers_typed": 4.878,
+  "end": 4.893
+ },
+ "framing": {
+  "presence": {
+   "x": 22,
+   "y": 103,
+   "width": 1083,
+   "height": 25
+  },
+  "peer_block": {
+   "x": 30,
+   "y": 319.3,
+   "width": 1142,
+   "height": 50.2
+  },
+  "peer_block_sam": {
+   "x": 30,
+   "y": 216.9,
+   "width": 1142,
+   "height": 50.2
+  },
+  "picture_pasted": {
+   "x": 250.5,
+   "y": 391.5,
+   "width": 700,
+   "height": 360
+  },
+  "picture_initial": {
+   "x": 250.5,
+   "y": 391.5,
+   "width": 700,
+   "height": 360
+  },
+  "handle_start": {
+   "x": 947.5,
+   "y": 550.5,
+   "width": 6,
+   "height": 42
+  },
+  "handle_end": {
+   "x": 797.5,
+   "y": 473.4,
+   "width": 6,
+   "height": 42
+  },
+  "picture": {
+   "x": 400.5,
+   "y": 394.5,
+   "width": 400,
+   "height": 205.7
+  },
+  "block": {
+   "x": 30,
+   "y": 370.5,
+   "width": 1142,
+   "height": 241.9
+  },
+  "page": {
+   "x": 30,
+   "y": 165.8,
+   "width": 1142,
+   "height": 446.6
+  }
+ },
+ "verified": {
+  "device": "iPad landscape, touch, interface 1.25",
+  "pageId": "E_sWrgZn3gYc",
+  "workspace": "Quantum lab (shared; Alex owner, Maya + Sam editors)",
+  "camera": "Alex",
+  "peers": [
+   "Maya",
+   "Sam"
+  ],
+  "pictureBlock": "7z0btJrZHVcF",
+  "content": "![|400](/api/uploads/10a6b8af4352a0122879688b.png)",
+  "storedWidth": 400,
+  "draggedWidth": 400,
+  "pastedWidth": 700,
+  "upload": "/api/uploads/10a6b8af4352a0122879688b.png",
+  "mayaBlock": "Q1: Does the move heat the atoms?",
+  "samBlock": "Takeaway: two-atom entanglement survives a 110 µm move, and ==coherence is unaffected by transport==. See Fig. 1c, d.",
+  "widthSeenBy": {
+   "Alex": {
+    "attr": 400,
+    "width": 400
+   },
+   "Maya": {
+    "attr": 400,
+    "width": 400
+   },
+   "Sam": {
+    "attr": 400,
+    "width": 400
+   }
+  },
+  "peerTextOnOtherPages": true
+ }
+}

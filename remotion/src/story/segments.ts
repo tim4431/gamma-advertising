@@ -206,6 +206,15 @@ export const takeZoteroImport = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'
   };
 };
 
+/** Edit together on the iPad (f15, f8's take recorded there): a finger sizes the pasted picture while Maya and Sam type;
+ *  the whole take at its own speed, its last frame held. Null until the take exists. */
+export const takeCollabIpad = (at: number, end: number): Seg | null => {
+  const s = 'f15-collab-ipad';
+  if (!has(s)) return null;
+  const start = m(s, 'start', 0.07), last = m(s, 'end', 4.89);
+  return { kind: 'ipad', shot: s, at, end, edit: [{ dt: 0, src: start + 0.05 }, { dt: last - start - 0.05, src: last - 0.02, hold: true }] };
+};
+
 /** On iPad, the same notes page: a new block becomes a page to write on, and the pen draws the Rabi curve (f10). */
 export const takeIpadPage = (len = 2.8): Pick<Seg, 'shot' | 'edit'> => {
   const s = 'f10-ipad-page';
@@ -226,7 +235,9 @@ export const takeIpadPage = (len = 2.8): Pick<Seg, 'shot' | 'edit'> => {
 // a little fast (1.2–1.3×), the answers' streaming at 2.2×; the stops (the passage, the pills, the table) hold.
 export type AiTimes = { send1: number; cite1: number; partB: number; hl: number; send2: number; search: number; answer: number; done: number; expand: number };
 /** Pace of the AI take: how fast pointer moves and streamed text play, and how long each stop holds. */
-export type AiPace = { lead: number; move: number; stream: number; hover: number; passage: number; chip: number; search: number; fetch: number; table: number };
+export type AiPace = { lead: number; move: number; stream: number; hover: number; passage: number; chip: number; search: number; fetch: number; table: number;
+  /** expand the steps as soon as the table has held (the steps view then holds to the slot's end), not 3.2 s before it */
+  stepsEarly?: boolean };
 export const AI_PACE: AiPace = { lead: 0.3, move: 1.15, stream: 1.8, hover: 0.75, passage: 1.4, chip: 0.5, search: 0.85, fetch: 0.75, table: 1.2 };
 export const takeAiDemo = (len: number, P: AiPace = AI_PACE): Pick<Seg, 'shot' | 'edit' | 'cam'> & { times: AiTimes } => {
   const lead = P.lead;
@@ -259,7 +270,7 @@ export const takeAiDemo = (len: number, P: AiPace = AI_PACE): Pick<Seg, 'shot' |
   const tFetch = t.search + P.search;
   t.answer = tFetch + P.fetch;
   t.done = t.answer + (a2done - a2 + 0.05) / P.stream;
-  t.expand = Math.max(t.done + P.table, len - 3.2);
+  t.expand = P.stepsEarly ? t.done + P.table : Math.max(t.done + P.table, len - 3.2);
   const edit: Edit[] = [
     ...(lead > 0 ? [{ dt: 0, src: drag0, hold: true }] : []), // the paper and the chat, side by side
     { dt: lead, src: drag0, rate: P.move }, // part A: Ctrl+drag the figure into the chat

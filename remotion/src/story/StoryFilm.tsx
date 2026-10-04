@@ -31,6 +31,8 @@ export type FilmSpec = {
   line: number;
   /** music: fade start and film end (seconds) */
   fadeFrom: number;
+  /** the music (tools/music-bed.py): the track at full level, for the music-only cut, and the bed under a voice */
+  music: { full: string; bed: string };
   end: number;
   /** extra built scenes keyed by Seg.shot for kind 'scene' */
   scenes?: Record<string, React.FC<{ seg: Seg }>>;
@@ -65,10 +67,10 @@ export const voCues = (vo: Vo, until: number): Cue[] => {
   return cues;
 };
 
-const Music: React.FC<{ fadeFrom: number; end: number; vo?: Vo }> = ({ fadeFrom, end, vo }) => {
+const Music: React.FC<{ fadeFrom: number; end: number; vo?: Vo; music: FilmSpec['music'] }> = ({ fadeFrom, end, vo, music }) => {
   const { fps } = useVideoConfig();
   const level = vo ? MUSIC_UNDER_VO : MUSIC;
-  const track = vo ? 'audio/music/track-bed.wav' : 'audio/music/track.mp3';
+  const track = vo ? music.bed : music.full;
   return (
     <>
       {/* silent by the last frame: the fade ends on the film's end */}
@@ -137,7 +139,11 @@ const DeviceFlash: React.FC<{ segs: Seg[] }> = ({ segs }) => {
   const s = active ?? tail;
   if (!s) return null;
   const ipad = s.kind === 'ipad';
-  const k = pop(t, s.at, fps, 170, 17);
+  // one device take after another on the same device: the frame stays, the screen crossfades
+  const before = prevSeg(segs, s);
+  const same = before?.kind === s.kind ? before : null;
+  const k = same ? 1 : pop(t, s.at, fps, 170, 17);
+  const swap = same ? ramp(t, s.at, s.at + XFADE, 0, 1, ease.inOut) : 1;
   const fw = ipad ? 2388 : 1170, fh = ipad ? 1668 : 2532;
   const r = ipad ? { w: 1180, h: 1180 * (fh / fw), bezel: 22, radius: 44 } : { w: 880 * (fw / fh), h: 880, bezel: 16, radius: 56 };
   // coming straight from the desktop card, the frame grows out of it (the page "moves to the iPad")
@@ -148,7 +154,8 @@ const DeviceFlash: React.FC<{ segs: Seg[] }> = ({ segs }) => {
   return (
     <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: lerp(14, r.radius, m), background: C.plate, boxShadow: SHADOW, opacity: 1 - out, transform: fromCard ? `scale(${1 - 0.04 * out})` : `scale(${(0.95 + 0.05 * k) * (1 - 0.04 * out)})` }}>
       <div style={{ position: 'absolute', inset: r.bezel, borderRadius: r.radius - r.bezel * 0.6, overflow: 'hidden', background: C.white }}>
-        <Footage shot={s.shot} anchors={anchorsOf(s)} fit="cover" />
+        {same && swap < 1 && <Footage shot={same.shot} anchors={anchorsOf(same)} fit="cover" />}
+        <div style={{ position: 'absolute', inset: 0, opacity: swap }}><Footage shot={s.shot} anchors={anchorsOf(s)} fit="cover" /></div>
       </div>
     </div>
   );
@@ -212,7 +219,7 @@ export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
       <Flash at={[spec.bridge.snap, ...spec.segs.slice(1).map((x) => x.at), spec.fold]} />
       <Captions cues={cues} size={56} bottom={44} spacing={T.captionSpacing} />
       <FadeOut end={spec.end} />
-      <Music fadeFrom={spec.fadeFrom} end={spec.end} vo={spec.vo} />
+      <Music fadeFrom={spec.fadeFrom} end={spec.end} vo={spec.vo} music={spec.music} />
     </AbsoluteFill>
   );
 };

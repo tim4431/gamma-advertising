@@ -26,15 +26,16 @@ export const EndCard: React.FC<{ fold: number; line: number } & EndCardText> = (
   const t = useT();
   const { fps } = useVideoConfig();
   if (t < fold) return null; // starts on the break, as the MCP scene finishes fading: no empty frames between them
-  const grow = pop(t, fold, fps, 130, 15);
-  const plate = ramp(t, fold + 0.1, fold + 0.4, 0, 1, ease.out);
-  const draw = ramp(t, fold + 0.2, fold + 0.9, 0, 1, ease.out);
-  const word = ramp(t, fold + 0.4, fold + 1.0, 0, 1, ease.soft);
-  const tl = pop(t, line, fps, 140, 18);
-  const lbl = ramp(t, line + 0.25, line + 0.55, 0, 1, ease.out);
-  const ps = platforms.map((_, i) => pop(t, line + 0.3 + i * 0.1, fps, 170, 16));
-  const ln = ramp(t, line + 0.7, line + 1.1, 0, 1, ease.out);
-  const mu = ramp(t, line + 0.9, line + 1.3, 0, 1, ease.out);
+  // unhurried: each piece eases in over about half a second, one after another
+  const grow = pop(t, fold, fps, 70, 13);
+  const plate = ramp(t, fold + 0.15, fold + 0.6, 0, 1, ease.out);
+  const draw = ramp(t, fold + 0.3, fold + 1.35, 0, 1, ease.out);
+  const word = ramp(t, fold + 0.6, fold + 1.5, 0, 1, ease.soft);
+  const tl = pop(t, line, fps, 75, 15);
+  const lbl = ramp(t, line + 0.45, line + 0.9, 0, 1, ease.out);
+  const ps = platforms.map((_, i) => pop(t, line + 0.55 + i * 0.16, fps, 95, 14));
+  const ln = ramp(t, line + 1.15, line + 1.75, 0, 1, ease.out);
+  const mu = ramp(t, line + 1.4, line + 2.0, 0, 1, ease.out);
   const size = 150 * grow;
   const icons: React.ReactNode[] = [
     <PlatformMark key="w" name="windows" size={30} />, <PlatformMark key="a" name="apple" size={30} />,

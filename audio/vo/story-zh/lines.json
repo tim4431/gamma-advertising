@@ -25,42 +25,47 @@
  },
  {
   "startMs": 3610,
-  "endMs": 6140,
-  "text": "截图问 AI，再把回答贴进笔记。",
+  "endMs": 6156,
+  "text": "截图问 AI，再把回答存进笔记。",
   "chunks": [
    {
     "text": "截图问 AI，",
-    "startMs": 3523,
-    "endMs": 4642
+    "startMs": 3525,
+    "endMs": 4656
    },
    {
-    "text": "再把回答贴进笔记。",
-    "startMs": 4809,
-    "endMs": 6130
+    "text": "再把回答存进笔记。",
+    "startMs": 4823,
+    "endMs": 6144
    }
   ]
  },
  {
-  "startMs": 7560,
-  "endMs": 9576,
-  "text": "一周后，那个回答去哪了？",
+  "startMs": 7400,
+  "endMs": 10219,
+  "text": "过了一周，那段 AI 对话去哪了？",
   "chunks": [
    {
-    "text": "一周后，那个回答去哪了？",
-    "startMs": 7464,
-    "endMs": 9572
+    "text": "过了一周，",
+    "startMs": 7312,
+    "endMs": 7955
+   },
+   {
+    "text": "那段 AI 对话去哪了？",
+    "startMs": 8264,
+    "endMs": 10217
    }
   ]
  },
  {
-  "startMs": 10500,
-  "endMs": 11542,
-  "text": "是不是很熟悉？",
+  "startMs": 10670,
+  "endMs": 11746,
+  "text": "似曾相识？",
   "chunks": [
    {
-    "text": "是不是很熟悉？",
-    "startMs": 10416,
-    "endMs": 11535
+    "text": "似曾相识？",
+    "startMs": 10561,
+    "endMs": 11727
    }
   ]
  },
@@ -95,7 +100,7 @@
  },
  {
   "startMs": 19510,
-  "endMs": 20666,
+  "endMs": 20660,
   "text": "贴上论文链接，",
   "chunks": [
    {
@@ -106,94 +111,94 @@
   ]
  },
  {
-  "startMs": 21260,
-  "endMs": 26268,
+  "startMs": 21130,
+  "endMs": 26138,
   "text": "Gamma 自动下载 PDF，标题、作者、期刊也一并补全。",
   "chunks": [
    {
     "text": "Gamma 自动下载 PDF，",
-    "startMs": 21169,
-    "endMs": 23097
+    "startMs": 21039,
+    "endMs": 22967
    },
    {
     "text": "标题、作者、期刊也一并补全。",
-    "startMs": 23264,
-    "endMs": 26252
+    "startMs": 23134,
+    "endMs": 26122
    }
   ]
  },
  {
-  "startMs": 28880,
-  "endMs": 31433,
+  "startMs": 27600,
+  "endMs": 30153,
   "text": "选中文字或图表，直接提问。",
   "chunks": [
    {
     "text": "选中文字或图表，直接提问。",
-    "startMs": 28796,
-    "endMs": 31427
+    "startMs": 27516,
+    "endMs": 30147
    }
   ]
  },
  {
-  "startMs": 32070,
-  "endMs": 33639,
+  "startMs": 31150,
+  "endMs": 32719,
   "text": "回答会注明出处页码。",
   "chunks": [
    {
     "text": "回答会注明出处页码。",
-    "startMs": 31927,
-    "endMs": 33654
+    "startMs": 31007,
+    "endMs": 32734
    }
   ]
  },
  {
-  "startMs": 36320,
-  "endMs": 39174,
+  "startMs": 34400,
+  "endMs": 37254,
   "text": "点一下高亮，就能追问它引用的论文。",
   "chunks": [
    {
     "text": "点一下高亮，",
-    "startMs": 36229,
-    "endMs": 37003
+    "startMs": 34309,
+    "endMs": 35083
    },
    {
     "text": "就能追问它引用的论文。",
-    "startMs": 37336,
-    "endMs": 39158
+    "startMs": 35416,
+    "endMs": 37238
    }
   ]
  },
  {
-  "startMs": 40460,
-  "endMs": 43302,
+  "startMs": 38540,
+  "endMs": 41382,
   "text": "Gamma 会阅读这些论文，再回答你的问题。",
   "chunks": [
    {
     "text": "Gamma 会阅读这些论文，",
-    "startMs": 40369,
-    "endMs": 42143
+    "startMs": 38449,
+    "endMs": 40223
    },
    {
     "text": "再回答你的问题。",
-    "startMs": 42321,
-    "endMs": 43286
+    "startMs": 40401,
+    "endMs": 41366
    }
   ]
  },
  {
-  "startMs": 45170,
-  "endMs": 47764,
+  "startMs": 43250,
+  "endMs": 45844,
   "text": "每一步都看得见，不用离开这一页。",
   "chunks": [
    {
     "text": "每一步都看得见，",
-    "startMs": 45081,
-    "endMs": 46284
+    "startMs": 43161,
+    "endMs": 44364
    },
    {
     "text": "不用离开这一页。",
-    "startMs": 46605,
-    "endMs": 47772
+    "startMs": 44685,
+    "endMs": 45852
    }
   ]
  },
@@ -292,43 +297,43 @@
   ]
  },
  {
-  "startMs": 84180,
-  "endMs": 87099,
+  "startMs": 83260,
+  "endMs": 86179,
   "text": "免费、开源，还能自己部署。",
   "chunks": [
    {
     "text": "免费、开源，",
-    "startMs": 84091,
-    "endMs": 85698
+    "startMs": 83171,
+    "endMs": 84778
    },
    {
     "text": "还能自己部署。",
-    "startMs": 86043,
-    "endMs": 87067
+    "startMs": 85123,
+    "endMs": 86147
    }
   ]
  },
  {
-  "startMs": 87900,
-  "endMs": 89931,
+  "startMs": 87400,
+  "endMs": 89431,
   "text": "读懂论文，留住所学。",
   "chunks": [
    {
     "text": "读懂论文，留住所学。",
-    "startMs": 87808,
-    "endMs": 89915
+    "startMs": 87308,
+    "endMs": 89415
    }
   ]
  },
  {
-  "startMs": 90400,
-  "endMs": 91426,
+  "startMs": 89900,
+  "endMs": 90956,
   "text": "Gamma PDF。",
   "chunks": [
    {
     "text": "Gamma PDF。",
-    "startMs": 90309,
-    "endMs": 91404
+    "startMs": 89809,
+    "endMs": 90904
    }
   ]
  }

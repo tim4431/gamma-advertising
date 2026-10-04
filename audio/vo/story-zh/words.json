@@ -41,93 +41,103 @@
 },
 {
 "text": "截图",
-"startMs": 3523,
-"endMs": 3868
+"startMs": 3525,
+"endMs": 3882
 },
 {
 "text": "问",
-"startMs": 3868,
-"endMs": 4047
+"startMs": 3882,
+"endMs": 4061
 },
 {
 "text": "AI",
-"startMs": 4059,
-"endMs": 4642
+"startMs": 4073,
+"endMs": 4656
 },
 {
 "text": "再",
-"startMs": 4809,
-"endMs": 4963
+"startMs": 4823,
+"endMs": 4978
 },
 {
 "text": "把",
-"startMs": 4963,
-"endMs": 5047
+"startMs": 4978,
+"endMs": 5061
 },
 {
 "text": "回答",
-"startMs": 5059,
-"endMs": 5380
+"startMs": 5073,
+"endMs": 5370
 },
 {
-"text": "贴进",
-"startMs": 5380,
-"endMs": 5749
+"text": "存进",
+"startMs": 5370,
+"endMs": 5751
 },
 {
 "text": "笔记",
-"startMs": 5761,
-"endMs": 6130
+"startMs": 5763,
+"endMs": 6144
 },
 {
-"text": "一周",
-"startMs": 7464,
-"endMs": 7786
-},
-{
-"text": "后",
-"startMs": 7786,
-"endMs": 8179
-},
-{
-"text": "那个",
-"startMs": 8524,
-"endMs": 8798
-},
-{
-"text": "回答",
-"startMs": 8810,
-"endMs": 9060
-},
-{
-"text": "去",
-"startMs": 9083,
-"endMs": 9202
-},
-{
-"text": "哪",
-"startMs": 9202,
-"endMs": 9345
+"text": "过",
+"startMs": 7312,
+"endMs": 7467
 },
 {
 "text": "了",
-"startMs": 9345,
-"endMs": 9572
+"startMs": 7467,
+"endMs": 7538
 },
 {
-"text": "是不是",
-"startMs": 10416,
-"endMs": 10820
+"text": "一",
+"startMs": 7550,
+"endMs": 7657
 },
 {
-"text": "很",
-"startMs": 10844,
-"endMs": 11011
+"text": "周",
+"startMs": 7657,
+"endMs": 7955
 },
 {
-"text": "熟悉",
-"startMs": 11011,
-"endMs": 11535
+"text": "那",
+"startMs": 8264,
+"endMs": 8431
+},
+{
+"text": "段",
+"startMs": 8431,
+"endMs": 8776
+},
+{
+"text": "AI",
+"startMs": 8871,
+"endMs": 9443
+},
+{
+"text": "对话",
+"startMs": 9455,
+"endMs": 9740
+},
+{
+"text": "去",
+"startMs": 9752,
+"endMs": 9883
+},
+{
+"text": "哪",
+"startMs": 9883,
+"endMs": 10026
+},
+{
+"text": "了",
+"startMs": 10026,
+"endMs": 10217
+},
+{
+"text": "似曾相识",
+"startMs": 10561,
+"endMs": 11727
 },
 {
 "text": "试试",
@@ -206,268 +216,268 @@
 },
 {
 "text": "Gamma",
-"startMs": 21169,
-"endMs": 21538
+"startMs": 21039,
+"endMs": 21408
 },
 {
 "text": "自动",
-"startMs": 21562,
-"endMs": 21812
+"startMs": 21432,
+"endMs": 21682
 },
 {
 "text": "下载",
-"startMs": 21824,
-"endMs": 22288
+"startMs": 21694,
+"endMs": 22158
 },
 {
 "text": "PDF",
-"startMs": 22395,
-"endMs": 23097
+"startMs": 22265,
+"endMs": 22967
 },
 {
 "text": "标题",
-"startMs": 23264,
-"endMs": 23859
+"startMs": 23134,
+"endMs": 23729
 },
 {
 "text": "作者",
-"startMs": 24133,
-"endMs": 24562
+"startMs": 24003,
+"endMs": 24432
 },
 {
 "text": "期刊",
-"startMs": 24728,
-"endMs": 25252
+"startMs": 24598,
+"endMs": 25122
 },
 {
 "text": "也",
-"startMs": 25347,
-"endMs": 25478
+"startMs": 25217,
+"endMs": 25348
 },
 {
 "text": "一并",
-"startMs": 25490,
-"endMs": 25776
+"startMs": 25360,
+"endMs": 25646
 },
 {
 "text": "补全",
-"startMs": 25788,
-"endMs": 26252
+"startMs": 25658,
+"endMs": 26122
 },
 {
 "text": "选中",
-"startMs": 28796,
-"endMs": 29260
+"startMs": 27516,
+"endMs": 27980
 },
 {
 "text": "文字",
-"startMs": 29272,
-"endMs": 29724
+"startMs": 27992,
+"endMs": 28444
 },
 {
 "text": "或",
-"startMs": 29748,
-"endMs": 29903
+"startMs": 28468,
+"endMs": 28623
 },
 {
 "text": "图表",
-"startMs": 29915,
-"endMs": 30367
+"startMs": 28635,
+"endMs": 29087
 },
 {
 "text": "直接",
-"startMs": 30593,
-"endMs": 30986
+"startMs": 29313,
+"endMs": 29706
 },
 {
 "text": "提问",
-"startMs": 30998,
-"endMs": 31427
+"startMs": 29718,
+"endMs": 30147
 },
 {
 "text": "回答",
-"startMs": 31927,
-"endMs": 32356
+"startMs": 31007,
+"endMs": 31436
 },
 {
 "text": "会",
-"startMs": 32368,
-"endMs": 32534
+"startMs": 31448,
+"endMs": 31614
 },
 {
 "text": "注明",
-"startMs": 32546,
-"endMs": 32892
+"startMs": 31626,
+"endMs": 31972
 },
 {
 "text": "出处",
-"startMs": 32915,
-"endMs": 33213
+"startMs": 31995,
+"endMs": 32293
 },
 {
 "text": "页码",
-"startMs": 33225,
-"endMs": 33654
+"startMs": 32305,
+"endMs": 32734
 },
 {
 "text": "点",
-"startMs": 36229,
-"endMs": 36372
+"startMs": 34309,
+"endMs": 34452
 },
 {
 "text": "一下",
-"startMs": 36372,
-"endMs": 36586
+"startMs": 34452,
+"endMs": 34666
 },
 {
 "text": "高亮",
-"startMs": 36598,
-"endMs": 37003
+"startMs": 34678,
+"endMs": 35083
 },
 {
 "text": "就",
-"startMs": 37336,
-"endMs": 37491
+"startMs": 35416,
+"endMs": 35571
 },
 {
 "text": "能",
-"startMs": 37491,
-"endMs": 37610
+"startMs": 35571,
+"endMs": 35690
 },
 {
 "text": "追问",
-"startMs": 37622,
-"endMs": 37931
+"startMs": 35702,
+"endMs": 36011
 },
 {
 "text": "它",
-"startMs": 37931,
-"endMs": 38229
+"startMs": 36011,
+"endMs": 36309
 },
 {
 "text": "引用",
-"startMs": 38324,
-"endMs": 38634
+"startMs": 36404,
+"endMs": 36714
 },
 {
 "text": "的",
-"startMs": 38634,
-"endMs": 38717
+"startMs": 36714,
+"endMs": 36797
 },
 {
 "text": "论文",
-"startMs": 38729,
-"endMs": 39158
+"startMs": 36809,
+"endMs": 37238
 },
 {
 "text": "Gamma",
-"startMs": 40369,
-"endMs": 40905
+"startMs": 38449,
+"endMs": 38985
 },
 {
 "text": "会",
-"startMs": 41012,
-"endMs": 41167
+"startMs": 39092,
+"endMs": 39247
 },
 {
 "text": "阅读",
-"startMs": 41179,
-"endMs": 41452
+"startMs": 39259,
+"endMs": 39532
 },
 {
 "text": "这些",
-"startMs": 41476,
-"endMs": 41667
+"startMs": 39556,
+"endMs": 39747
 },
 {
 "text": "论文",
-"startMs": 41679,
-"endMs": 42143
+"startMs": 39759,
+"endMs": 40223
 },
 {
 "text": "再",
-"startMs": 42321,
-"endMs": 42488
+"startMs": 40401,
+"endMs": 40568
 },
 {
 "text": "回答",
-"startMs": 42488,
-"endMs": 42750
+"startMs": 40568,
+"endMs": 40830
 },
 {
 "text": "你",
-"startMs": 42762,
-"endMs": 42833
+"startMs": 40842,
+"endMs": 40913
 },
 {
 "text": "的",
-"startMs": 42833,
-"endMs": 42905
+"startMs": 40913,
+"endMs": 40985
 },
 {
 "text": "问题",
-"startMs": 42917,
-"endMs": 43286
+"startMs": 40997,
+"endMs": 41366
 },
 {
 "text": "每",
-"startMs": 45081,
-"endMs": 45295
+"startMs": 43161,
+"endMs": 43375
 },
 {
 "text": "一",
-"startMs": 45295,
-"endMs": 45450
+"startMs": 43375,
+"endMs": 43530
 },
 {
 "text": "步",
-"startMs": 45450,
-"endMs": 45593
+"startMs": 43530,
+"endMs": 43673
 },
 {
 "text": "都",
-"startMs": 45605,
-"endMs": 45724
+"startMs": 43685,
+"endMs": 43804
 },
 {
 "text": "看",
-"startMs": 45724,
-"endMs": 45891
+"startMs": 43804,
+"endMs": 43971
 },
 {
 "text": "得",
-"startMs": 45891,
-"endMs": 45974
+"startMs": 43971,
+"endMs": 44054
 },
 {
 "text": "见",
-"startMs": 45974,
-"endMs": 46284
+"startMs": 44054,
+"endMs": 44364
 },
 {
 "text": "不用",
-"startMs": 46605,
-"endMs": 46962
+"startMs": 44685,
+"endMs": 45042
 },
 {
 "text": "离开",
-"startMs": 46974,
-"endMs": 47272
+"startMs": 45054,
+"endMs": 45352
 },
 {
 "text": "这",
-"startMs": 47284,
-"endMs": 47379
+"startMs": 45364,
+"endMs": 45459
 },
 {
 "text": "一",
-"startMs": 47379,
-"endMs": 47534
+"startMs": 45459,
+"endMs": 45614
 },
 {
 "text": "页",
-"startMs": 47534,
-"endMs": 47772
+"startMs": 45614,
+"endMs": 45852
 },
 {
 "text": "在",
@@ -726,62 +736,62 @@
 },
 {
 "text": "免费",
-"startMs": 84091,
-"endMs": 84733
+"startMs": 83171,
+"endMs": 83813
 },
 {
 "text": "开源",
-"startMs": 85031,
-"endMs": 85698
+"startMs": 84111,
+"endMs": 84778
 },
 {
 "text": "还",
-"startMs": 86043,
-"endMs": 86210
+"startMs": 85123,
+"endMs": 85290
 },
 {
 "text": "能",
-"startMs": 86210,
-"endMs": 86329
+"startMs": 85290,
+"endMs": 85409
 },
 {
 "text": "自己",
-"startMs": 86352,
-"endMs": 86662
+"startMs": 85432,
+"endMs": 85742
 },
 {
 "text": "部署",
-"startMs": 86674,
-"endMs": 87067
+"startMs": 85754,
+"endMs": 86147
 },
 {
 "text": "读懂",
-"startMs": 87808,
-"endMs": 88177
+"startMs": 87308,
+"endMs": 87677
 },
 {
 "text": "论文",
-"startMs": 88189,
-"endMs": 88653
+"startMs": 87689,
+"endMs": 88153
 },
 {
 "text": "留住所",
-"startMs": 88974,
-"endMs": 89534
+"startMs": 88474,
+"endMs": 89034
 },
 {
 "text": "学",
-"startMs": 89534,
-"endMs": 89915
+"startMs": 89034,
+"endMs": 89415
 },
 {
 "text": "Gamma",
-"startMs": 90309,
-"endMs": 90654
+"startMs": 89809,
+"endMs": 90154
 },
 {
 "text": "PDF",
-"startMs": 90666,
-"endMs": 91404
+"startMs": 90166,
+"endMs": 90904
 }
 ]
