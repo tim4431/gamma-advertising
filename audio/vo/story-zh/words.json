@@ -306,58 +306,53 @@
 },
 {
 "text": "点",
-"startMs": 36226,
-"endMs": 36381
+"startMs": 36229,
+"endMs": 36372
 },
 {
 "text": "一下",
-"startMs": 36381,
-"endMs": 36583
+"startMs": 36372,
+"endMs": 36586
 },
 {
 "text": "高亮",
-"startMs": 36595,
-"endMs": 37035
+"startMs": 36598,
+"endMs": 37003
 },
 {
 "text": "就",
-"startMs": 37250,
-"endMs": 37404
+"startMs": 37336,
+"endMs": 37491
 },
 {
 "text": "能",
-"startMs": 37404,
-"endMs": 37535
+"startMs": 37491,
+"endMs": 37610
 },
 {
-"text": "继续",
-"startMs": 37559,
-"endMs": 37833
+"text": "追问",
+"startMs": 37622,
+"endMs": 37931
 },
 {
-"text": "了解",
-"startMs": 37845,
-"endMs": 38333
-},
-{
-"text": "其中",
-"startMs": 38428,
-"endMs": 38809
+"text": "它",
+"startMs": 37931,
+"endMs": 38229
 },
 {
 "text": "引用",
-"startMs": 38821,
-"endMs": 39059
+"startMs": 38324,
+"endMs": 38634
 },
 {
 "text": "的",
-"startMs": 39059,
-"endMs": 39131
+"startMs": 38634,
+"endMs": 38717
 },
 {
 "text": "论文",
-"startMs": 39142,
-"endMs": 39559
+"startMs": 38729,
+"endMs": 39158
 },
 {
 "text": "Gamma",
@@ -471,53 +466,48 @@
 },
 {
 "text": "在",
-"startMs": 48459,
-"endMs": 48626
+"startMs": 48468,
+"endMs": 48647
 },
 {
 "text": "笔记",
-"startMs": 48638,
-"endMs": 48876
+"startMs": 48659,
+"endMs": 48932
 },
 {
 "text": "里",
-"startMs": 48876,
-"endMs": 48971
+"startMs": 48933,
+"endMs": 49087
 },
 {
 "text": "写",
-"startMs": 48995,
-"endMs": 49138
+"startMs": 49111,
+"endMs": 49302
 },
 {
 "text": "公式",
-"startMs": 49138,
-"endMs": 49578
+"startMs": 49302,
+"endMs": 49766
 },
 {
-"text": "边",
-"startMs": 49888,
-"endMs": 50078
+"text": "所",
+"startMs": 49992,
+"endMs": 50278
 },
 {
-"text": "输入",
-"startMs": 50078,
-"endMs": 50435
+"text": "见",
+"startMs": 50278,
+"endMs": 50552
 },
 {
-"text": "边",
-"startMs": 50745,
-"endMs": 50899
+"text": "即",
+"startMs": 50575,
+"endMs": 50718
 },
 {
-"text": "看",
-"startMs": 50899,
-"endMs": 51019
-},
-{
-"text": "效果",
-"startMs": 51030,
-"endMs": 51471
+"text": "所得",
+"startMs": 50730,
+"endMs": 51183
 },
 {
 "text": "支持",
@@ -615,79 +605,64 @@
 "endMs": 65387
 },
 {
-"text": "还",
-"startMs": 69359,
-"endMs": 69573
+"text": "支持",
+"startMs": 69081,
+"endMs": 69534
 },
 {
-"text": "能",
-"startMs": 69573,
-"endMs": 69680
-},
-{
-"text": "导入",
-"startMs": 69692,
-"endMs": 69990
+"text": "与",
+"startMs": 69557,
+"endMs": 69676
 },
 {
 "text": "常用",
-"startMs": 70014,
-"endMs": 70347
+"startMs": 69688,
+"endMs": 70034
+},
+{
+"text": "笔记",
+"startMs": 70046,
+"endMs": 70284
 },
 {
 "text": "工具",
-"startMs": 70359,
-"endMs": 70645
+"startMs": 70296,
+"endMs": 70736
 },
 {
-"text": "里",
-"startMs": 70645,
-"endMs": 70716
+"text": "互相",
+"startMs": 70843,
+"endMs": 71260
 },
 {
-"text": "的",
-"startMs": 70716,
-"endMs": 70788
+"text": "导入",
+"startMs": 71272,
+"endMs": 71665
 },
 {
-"text": "内容",
-"startMs": 70799,
-"endMs": 71157
+"text": "可以",
+"startMs": 72060,
+"endMs": 72298
 },
 {
-"text": "整个",
-"startMs": 71956,
-"endMs": 72372
+"text": "直接",
+"startMs": 72310,
+"endMs": 72572
+},
+{
+"text": "导入",
+"startMs": 72583,
+"endMs": 73012
 },
 {
 "text": "Zotero",
-"startMs": 72396,
-"endMs": 72860
+"startMs": 73107,
+"endMs": 73703
 },
 {
 "text": "文献库",
-"startMs": 72872,
-"endMs": 73420
-},
-{
-"text": "都",
-"startMs": 73598,
-"endMs": 73765
-},
-{
-"text": "能",
-"startMs": 73765,
-"endMs": 73884
-},
-{
-"text": "导",
-"startMs": 73896,
-"endMs": 74027
-},
-{
-"text": "进来",
-"startMs": 74027,
-"endMs": 74384
+"startMs": 73703,
+"endMs": 74298
 },
 {
 "text": "分类",
@@ -726,53 +701,58 @@
 },
 {
 "text": "通过",
-"startMs": 78688,
-"endMs": 79093
+"startMs": 78687,
+"endMs": 79092
 },
 {
 "text": "Gamma",
-"startMs": 79116,
-"endMs": 79604
+"startMs": 79115,
+"endMs": 79413
+},
+{
+"text": "mcp",
+"startMs": 79425,
+"endMs": 80175
 },
 {
 "text": "AI",
-"startMs": 79914,
-"endMs": 80319
+"startMs": 80544,
+"endMs": 80961
 },
 {
 "text": "助手",
-"startMs": 80331,
-"endMs": 80759
+"startMs": 80973,
+"endMs": 81425
 },
 {
 "text": "也",
-"startMs": 80843,
-"endMs": 80985
+"startMs": 81449,
+"endMs": 81568
 },
 {
 "text": "能",
-"startMs": 80985,
-"endMs": 81116
+"startMs": 81568,
+"endMs": 81687
 },
 {
 "text": "读取",
-"startMs": 81128,
-"endMs": 81426
+"startMs": 81699,
+"endMs": 81961
 },
 {
 "text": "你",
-"startMs": 81450,
-"endMs": 81521
+"startMs": 81984,
+"endMs": 82056
 },
 {
 "text": "的",
-"startMs": 81521,
-"endMs": 81593
+"startMs": 82056,
+"endMs": 82127
 },
 {
 "text": "文献库",
-"startMs": 81604,
-"endMs": 82128
+"startMs": 82139,
+"endMs": 82639
 },
 {
 "text": "免费",

@@ -66,7 +66,7 @@
  },
  {
   "startMs": 12200,
-  "endMs": 13843,
+  "endMs": 13846,
   "text": "试试 Gamma PDF。",
   "chunks": [
    {
@@ -148,18 +148,18 @@
  },
  {
   "startMs": 36320,
-  "endMs": 39572,
-  "text": "点一下高亮，就能继续了解其中引用的论文。",
+  "endMs": 39174,
+  "text": "点一下高亮，就能追问它引用的论文。",
   "chunks": [
    {
     "text": "点一下高亮，",
-    "startMs": 36226,
-    "endMs": 37035
+    "startMs": 36229,
+    "endMs": 37003
    },
    {
-    "text": "就能继续了解其中引用的论文。",
-    "startMs": 37250,
-    "endMs": 39559
+    "text": "就能追问它引用的论文。",
+    "startMs": 37336,
+    "endMs": 39158
    }
   ]
  },
@@ -199,18 +199,18 @@
  },
  {
   "startMs": 48550,
-  "endMs": 51487,
-  "text": "在笔记里写公式，边输入，边看效果。",
+  "endMs": 51212,
+  "text": "在笔记里写公式，所见即所得。",
   "chunks": [
    {
     "text": "在笔记里写公式，",
-    "startMs": 48459,
-    "endMs": 49578
+    "startMs": 48468,
+    "endMs": 49766
    },
    {
-    "text": "边输入，边看效果。",
-    "startMs": 49888,
-    "endMs": 51471
+    "text": "所见即所得。",
+    "startMs": 49992,
+    "endMs": 51183
    }
   ]
  },
@@ -251,31 +251,26 @@
   ]
  },
  {
-  "startMs": 69480,
-  "endMs": 71132,
-  "text": "还能导入常用工具里的内容。",
+  "startMs": 69200,
+  "endMs": 71648,
+  "text": "支持与常用笔记工具互相导入。",
   "chunks": [
    {
-    "text": "还能导入常用工具里的内容。",
-    "startMs": 69359,
-    "endMs": 71157
+    "text": "支持与常用笔记工具互相导入。",
+    "startMs": 69081,
+    "endMs": 71665
    }
   ]
  },
  {
-  "startMs": 72050,
-  "endMs": 74391,
-  "text": "整个 Zotero 文献库，都能导进来。",
+  "startMs": 72150,
+  "endMs": 74313,
+  "text": "可以直接导入 Zotero 文献库。",
   "chunks": [
    {
-    "text": "整个 Zotero 文献库，",
-    "startMs": 71956,
-    "endMs": 73420
-   },
-   {
-    "text": "都能导进来。",
-    "startMs": 73598,
-    "endMs": 74384
+    "text": "可以直接导入 Zotero 文献库。",
+    "startMs": 72060,
+    "endMs": 74298
    }
   ]
  },
@@ -298,18 +293,18 @@
  },
  {
   "startMs": 78780,
-  "endMs": 82144,
-  "text": "通过 Gamma，AI 助手也能读取你的文献库。",
+  "endMs": 82649,
+  "text": "通过 Gamma mcp，AI 助手也能读取你的文献库。",
   "chunks": [
    {
-    "text": "通过 Gamma，",
-    "startMs": 78688,
-    "endMs": 79604
+    "text": "通过 Gamma mcp，",
+    "startMs": 78687,
+    "endMs": 80175
    },
    {
     "text": "AI 助手也能读取你的文献库。",
-    "startMs": 79914,
-    "endMs": 82128
+    "startMs": 80544,
+    "endMs": 82639
    }
   ]
  },

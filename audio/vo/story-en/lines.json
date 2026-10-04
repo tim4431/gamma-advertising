@@ -85,13 +85,13 @@
  },
  {
   "startMs": 14300,
-  "endMs": 17965,
-  "text": "Papers, notes, and AI conversations, all linked.",
+  "endMs": 17611,
+  "text": "Papers, notes, and chat sessions, all linked.",
   "chunks": [
    {
-    "text": "Papers, notes, and AI conversations, all linked.",
-    "startMs": 14255,
-    "endMs": 17936
+    "text": "Papers, notes, and chat sessions, all linked.",
+    "startMs": 14264,
+    "endMs": 17586
    }
   ]
  },
@@ -109,13 +109,13 @@
  },
  {
   "startMs": 21260,
-  "endMs": 24973,
-  "text": "Gamma downloads the PDF and fills in the paper’s details.",
+  "endMs": 24593,
+  "text": "Gamma downloads the PDF, and fetches the metadata.",
   "chunks": [
    {
-    "text": "Gamma downloads the PDF and fills in the paper’s details.",
-    "startMs": 21216,
-    "endMs": 24966
+    "text": "Gamma downloads the PDF, and fetches the metadata.",
+    "startMs": 21215,
+    "endMs": 24548
    }
   ]
  },
@@ -289,7 +289,7 @@
  },
  {
   "startMs": 87950,
-  "endMs": 89566,
+  "endMs": 89565,
   "text": "Read papers, keep what you learn.",
   "chunks": [
    {

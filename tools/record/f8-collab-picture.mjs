@@ -4,8 +4,11 @@
 // bar, their carets and name flags over the blocks they have open): Maya types
 // a question into the list, Sam adds a few words to the takeaway. Meanwhile
 // Alex pastes a screenshot of Fig. 1c, d into the empty block under the list
-// with a real Ctrl+V, commits it with a click in the page's blank margin, and
-// drags the picture's right grip inward to size it.
+// with a real Ctrl+V and drags the picture's right grip inward to size it (the
+// block commits as the pointer heads for the picture: no click elsewhere).
+// The peers' edits go out 40 ms after a keystroke instead of the app's 350 ms
+// typing pause, so their words arrive key by key (their sessions only; Alex's
+// view, the one recorded, runs the app as it is).
 //
 // Merges gamma/tools/readme-media/record-collab.mjs (shared workspace, peer
 // sessions in a browser of their own) with f5-picture.mjs (the figure rendered
@@ -133,6 +136,11 @@ im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(out)
   const open = async (account) => {
     const ctx = await account.context(peers, { locale: 'en-US', colorScheme: 'light' });
     await ctx.addInitScript(() => { try { localStorage.setItem('gamma-suggest-tours', '0'); } catch {} });
+    // collabSession's typing debounce (TYPING_DEBOUNCE_MS = 350) as a 40 ms one: each key goes out almost at once
+    await ctx.addInitScript(() => {
+      const st = window.setTimeout;
+      window.setTimeout = function (fn, ms, ...rest) { return st.call(this, fn, ms === 350 ? 40 : ms, ...rest); };
+    });
     const p = await ctx.newPage();
     p.setDefaultTimeout(15000);
     await settle(p);
@@ -279,11 +287,9 @@ im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(out)
   framing.picture_pasted = round(await picRow.locator('img.mdImg').boundingBox());
   await page.waitForTimeout(450);
 
-  // Commit: a click on the page's blank margin.
-  await glide(commitAt, 500);
-  await page.waitForTimeout(80);
-  marks.commit_click = at();
-  await press();
+  // Commit: the block leaves edit mode (its editor blurs, as a click elsewhere would) while the pointer stays put.
+  marks.commit = at();
+  await page.evaluate(() => document.activeElement?.blur());
   await page.waitForFunction(() => window.__f8.rendered, null, { timeout: 8000 });
   marks.rendered = toClock(await page.evaluate(() => window.__f8.rendered));
   const frame = picRow.locator('.mdImgFrame');
@@ -392,7 +398,7 @@ for f in json.load(open(os.path.join(d, 'frames.json')))['frames']:
 
   const { width, height, scale } = VIEW;
   for (const [k, v] of Object.entries(marks).sort((a, b) => a[1] - b[1])) { delete marks[k]; marks[k] = v; }
-  const times = [marks.start + 0.2, marks.peer_typing + 0.3, marks.picture_visible + 0.1, marks.commit_click, marks.rendered + 0.15,
+  const times = [marks.start + 0.2, marks.peer_typing + 0.3, marks.picture_visible + 0.1, marks.commit, marks.rendered + 0.15,
     marks.resize_start + 0.05, (marks.resize_start + marks.resize_end) / 2, marks.resize_end, (marks.resize_end + marks.end) / 2, marks.end - 0.05];
   execFileSync(SHEET_PYTHON, [path.join(PROJECT, 'tools/frames-sheet.py'), path.join(OUT, 'frames'), '--times', times.map(t => t.toFixed(3)).join(','),
     '--out', path.join(OUT, 'contact.png'), '--cols', '5', '--w', '576'], { stdio: 'inherit', cwd: PROJECT });

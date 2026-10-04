@@ -9,9 +9,9 @@
 | 04 |  7.56–10.15 | 2.59 | 1.87 | +0.72 | ok | A week later, where did that answer go? |
 | 05 | 10.60–11.78 | 1.18 | 0.62 | +0.56 | ok | Sound familiar? |
 | 06 | 12.23–13.85 | 1.62 | 1.60 | +0.02 | ok | Meet Gamma PDF. |
-| 07 | 14.30–19.11 | 4.81 | 3.67 | +1.14 | ok | Papers, notes, and AI conversations, all linked. |
+| 07 | 14.30–19.11 | 4.81 | 3.31 | +1.50 | ok | Papers, notes, and chat sessions, all linked. |
 | 08 | 19.56–20.81 | 1.25 | 1.23 | +0.02 | ok | Paste a link to a paper. |
-| 09 | 21.26–28.43 | 7.17 | 3.71 | +3.46 | ok | Gamma downloads the PDF and fills in the paper’s details. |
+| 09 | 21.26–28.43 | 7.17 | 3.33 | +3.84 | ok | Gamma downloads the PDF, and fetches the metadata. |
 | 10 | 28.88–31.62 | 2.74 | 1.76 | +0.98 | ok | Ask about any text or figure. |
 | 11 | 32.07–35.87 | 3.80 | 1.29 | +2.51 | ok | The answer cites the page. |
 | 12 | 36.32–40.01 | 3.69 | 2.80 | +0.89 | ok | Click a highlight, and ask about the papers it cites. |

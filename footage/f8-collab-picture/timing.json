@@ -6,17 +6,17 @@
  "marks": {
   "start": 0.051,
   "peer_typing": 0.414,
-  "paste": 0.778,
-  "picture_visible": 0.864,
-  "peer_text_visible": 1.261,
-  "sam_typing": 1.723,
-  "commit_click": 1.923,
-  "rendered": 1.941,
-  "sam_text_visible": 2.526,
-  "resize_start": 2.979,
-  "resize_end": 4.018,
-  "peers_typed": 5.382,
-  "end": 5.394
+  "peer_text_visible": 0.622,
+  "paste": 0.779,
+  "picture_visible": 0.888,
+  "commit": 1.308,
+  "rendered": 1.321,
+  "sam_typing": 1.721,
+  "sam_text_visible": 1.938,
+  "resize_start": 2.259,
+  "resize_end": 3.301,
+  "peers_typed": 4.83,
+  "end": 4.831
  },
  "framing": {
   "presence": {
@@ -81,14 +81,14 @@
   }
  },
  "verified": {
-  "pageId": "80rBk73mcpMQ",
+  "pageId": "q1dukFCu0uLW",
   "workspace": "Quantum lab (shared; Alex owner, Maya + Sam editors)",
   "camera": "Alex",
   "peers": [
    "Maya",
    "Sam"
   ],
-  "pictureBlock": "e_vhAvJn56Ko",
+  "pictureBlock": "lJlpyoQb76Wx",
   "content": "![|500](/api/uploads/f8728091cd9b24d3141f8818.png)",
   "storedWidth": 500,
   "draggedWidth": 500,
