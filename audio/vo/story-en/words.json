@@ -1,23 +1,28 @@
 [
 {
-"text": "Exploring",
-"startMs": 358,
-"endMs": 798
+"text": "Have",
+"startMs": 356,
+"endMs": 414
 },
 {
-"text": "a",
-"startMs": 798,
-"endMs": 821
+"text": "you",
+"startMs": 414,
+"endMs": 472
 },
 {
-"text": "new",
-"startMs": 821,
-"endMs": 1075
+"text": "been",
+"startMs": 472,
+"endMs": 587
 },
 {
-"text": "field",
-"startMs": 1087,
-"endMs": 1527
+"text": "here",
+"startMs": 587,
+"endMs": 749
+},
+{
+"text": "before",
+"startMs": 749,
+"endMs": 1178
 },
 {
 "text": "Read",
@@ -658,41 +663,6 @@
 "text": "library",
 "startMs": 73719,
 "endMs": 74344
-},
-{
-"text": "Collections",
-"startMs": 74843,
-"endMs": 75248
-},
-{
-"text": "become",
-"startMs": 75248,
-"endMs": 75584
-},
-{
-"text": "folders",
-"startMs": 75584,
-"endMs": 76336
-},
-{
-"text": "and",
-"startMs": 76671,
-"endMs": 76822
-},
-{
-"text": "tags",
-"startMs": 76822,
-"endMs": 77285
-},
-{
-"text": "become",
-"startMs": 77296,
-"endMs": 77667
-},
-{
-"text": "labels",
-"startMs": 77678,
-"endMs": 78222
 },
 {
 "text": "With",

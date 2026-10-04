@@ -3,7 +3,7 @@
 // and its caption.
 import { Anchor, frameBox, has, mark } from '../footage/shots';
 import { Key } from '../stage/Camera';
-import { Box, Cam, HOME, W, clearCaption, focus, pad, toStage, union } from '../stage/geom';
+import { Box, Cam, HOME, clearCaption, focus, pad, union } from '../stage/geom';
 import { Easing } from 'remotion';
 
 export type SegKind = 'card' | 'ipad' | 'phone' | 'full' | 'scene';
@@ -148,22 +148,25 @@ export const takeCollabPicture = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam
 };
 
 /** Add a paper by its link (f13): + → the Nature link pasted → Enter; Gamma downloads the PDF itself and the DOI lookup
- *  fills in its details (the title turns from the file name into the paper's; the (i) record: authors, year, journal). */
+ *  fills in its details (the title turns from the file name into the paper's; the (i) record: authors, year, journal).
+ *  The pointer moves little: a short glide to +, a short hop to (i), then it stays still while the record holds. */
 export const takePasteNature = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
   const s = 'f13-paste-nature';
   const M = (n: string, fb: number) => m(s, n, fb);
-  const add = M('add_click', 2.16), enter = M('enter', 3.77), opened = M('opened', 8.12), pdf = M('pdf_open', 10.23), metaOpen = M('meta_open', 12.04);
+  const add = M('add_click', 1.82), enter = M('enter', 3.41), opened = M('opened', 7.56), metaOpen = M('meta_open', 11.15);
+  // the paper appears: its title fills in and its first page draws (whichever comes first, a moment after the cut)
+  const shown = Math.min(M('pdf_open', 9.93), M('title_visible', 9.75));
   const pop = b(s, 'add_popover', { x: 1058, y: 44, width: 220, height: 193 });
   const meta = b(s, 'meta_popover', { x: 1060, y: 122, width: 340, height: 328 });
   const t1 = 0.66 + (enter - add) + 0.28; // a moment after Enter: the "Opening PDF…" wait is cut
   const t2 = t1 + 0.75; // the viewer opens; the wait for the first page is cut
-  const tMeta = t2 + (metaOpen - (pdf - 0.28)); // the (i) record opens
+  const tMeta = t2 + (metaOpen - (shown - 0.28)); // the (i) record opens
   return {
     shot: s,
     edit: [
       { dt: 0, src: add - 0.66 }, // the pointer on its way to +
       { dt: t1, src: opened - 0.22 },
-      { dt: t2, src: pdf - 0.28 }, // the PDF appears; the title becomes the paper's
+      { dt: t2, src: shown - 0.28 }, // the PDF appears; the title becomes the paper's
     ],
     cam: [
       { dt: 0, c: HOME }, // from the bridge, which grows into the card at its normal framing
@@ -174,35 +177,32 @@ export const takePasteNature = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'>
   };
 };
 
-/** A framing kept inside a dialog's right edge: the tree sits by it, and past it the dimmed page behind would show. */
-const inside = (c: Cam, box: Box): Cam => {
-  const d = toStage(box);
-  return { ...c, x: Math.min(c.x, d.x + d.w - W / 2 / c.z + 4) };
-};
-
-/** A Zotero library comes in (f14): the .zip chosen, the review shows the library after the import (collections as
- *  folders), Import to library, then the library with the new folders and the papers' labels. */
+/** A Zotero library comes in (f14): the .zip chosen, the review (the library after the import), a short hop to Import to
+ *  library; the library with the new folders and the papers' labels; a double-click opens the first paper: its PDF with
+ *  the highlights made in Zotero, and beside it their comments and its note. */
 export const takeZoteroImport = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'> => {
   const s = 'f14-zotero-import';
   const M = (n: string, fb: number) => m(s, n, fb);
-  const choose = M('choose', 7.61), review = M('review_ready', 8.31), click = M('import_click', 11.52), lib = M('library', 16.58);
+  const choose = M('choose', 7.63), click = M('import_click', 9.7), lib = M('library', 15.08), open = M('paper_click', 15.99);
+  const shown = Math.max(M('pdf_open', 16.75), M('notes_visible', 16.76)); // the PDF with its highlights, the notes beside it
   const dlg = b(s, 'review_dialog', { x: 160, y: 83, width: 1120, height: 733 });
-  const tree = b(s, 'review_tree', { x: 728, y: 292, width: 535, height: 370 });
-  const tClick = Math.max(2.4, len * 0.42); // the review holds, then Import to library
-  const tLib = tClick + 0.65; // the import's progress, then the library
+  const page = union(b(s, 'highlights', { x: 265, y: 336, width: 605, height: 147 }), b(s, 'notes_items', { x: 1101, y: 218, width: 289, height: 234 }));
+  const tClick = 0.36 + (click - choose); // Choose .zip…, the review, the hop to Import to library: as recorded
+  const tLib = tClick + 0.5; // the import's progress and Done are cut
+  const tOpen = tLib + (open + 0.1 - (lib + 0.15)); // the pointer is on the paper's row: a short glide, the double-click
   return {
     shot: s,
     edit: [
-      { dt: 0, src: choose - 0.36 }, // Choose .zip… — the archive uploads and is read
-      { dt: tClick - 0.35, src: click - 0.35 }, // onto Import to library
-      { dt: tLib, src: lib - 0.15 }, // the library: three new folders, ten papers with their labels
+      { dt: 0, src: choose - 0.36 }, // Choose .zip… — the archive uploads and is read; the review; Import to library
+      { dt: tLib, src: lib + 0.15 }, // the library: three new folders, ten papers with their labels
+      { dt: tOpen, src: shown - 0.02 }, // the paper's page (its loading cut)
     ],
     cam: [
       { dt: 0, c: z(pad(dlg, 20, 20), 0.95, 1.2) },
-      { dt: review - choose + 0.36 + 0.5, c: inside(z(pad(tree, 30, 30), 0.92, 1.55), dlg) }, // the folders the collections become
-      { dt: tClick - 0.35, c: z(pad(dlg, 20, 20), 0.95, 1.2), jump: true },
       { dt: tLib, c: z({ x: 0, y: 186, width: 1440, height: 400 }, 0.96, 1.3), jump: true },
-    ],
+      { dt: tOpen, c: HOME, jump: true },
+      { dt: tOpen + 0.75, c: z(pad(page, 30, 30), 0.95, 1.3) }, // the highlights on the abstract and the notes with their comments
+    ].filter((k) => k.dt < len),
   };
 };
 

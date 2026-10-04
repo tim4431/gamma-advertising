@@ -3,11 +3,14 @@
 
 Ten real papers on neutral atoms, quantum simulation and error correction, with their published
 metadata, in three collections, with tags and one note. The PDFs are the authors' arXiv copies,
-downloaded once into footage/f14-zotero-import/cache/ (not in git).
+downloaded once into footage/f14-zotero-import/cache/ (not in git). The first paper's copy carries
+the highlights made in Zotero's reader, as the export's "Include Annotations" embeds them: standard
+PDF highlight annotations in Zotero's colours, a comment in /Contents (ANNOTS; PyMuPDF writes them).
 
     .venv/Scripts/python tools/make-zotero-export.py   ->  footage/f14-zotero-import/My Library.zip
 """
 import io, os, time, urllib.request, zipfile
+import pymupdf
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,6 +51,37 @@ P = [
      [("Preskill", "John")],
      "2018", "Quantum", "2521-327X", "2", "79", "10.22331/q-2018-08-06-79", "", ["review"], ""),
 ]
+
+# arxiv -> (the abstract's box in points, [(page, the text highlighted, Zotero colour, comment)]): on the abstract, so
+# they show as the paper opens (the box keeps a phrase the body repeats to the abstract's).
+# Each starts mid-line: Gamma reads a highlight's quote from the text runs that start inside it, which on this PDF
+# picks the line above for a highlight starting at a line's start; mid-line ones show just their comment.
+ANNOTS = {
+    "1908.06101": ((0, 160, 612, 300), [
+        (1, "universal two- and three-qubit entangling gates", "#ffd400", "Two- and three-qubit gates on one platform."),
+        (1, "a novel, fast protocol involving only global coupling of two qubits to Rydberg states", "#5fb236",
+         "Only global pulses: no single-atom addressing."),
+        (1, "the three-qubit Toﬀoli gate", "#2ea8e5", "Two controls constrain one target at once."),
+    ]),
+}
+
+
+def annotate(data, box, marks):
+    """The PDF with Zotero-style highlight annotations on the given text (a phrase found once in ``box``)."""
+    doc = pymupdf.open(stream=data, filetype="pdf")
+    for page, text, colour, comment in marks:
+        pg = doc[page - 1]
+        quads = pg.search_for(text, quads=True, clip=pymupdf.Rect(*box))
+        if not quads:
+            raise SystemExit(f"not on p. {page}: {text!r}")
+        a = pg.add_highlight_annot(quads)
+        rgb = tuple(int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        a.set_colors(stroke=rgb)
+        a.set_info(content=comment, title="Alex")
+        a.update()
+    out = doc.tobytes(garbage=0, deflate=True)
+    doc.close()
+    return out
 
 
 def pdf(arxiv):
@@ -101,7 +135,7 @@ def main():
             items.append(f"""    <bib:Memo rdf:about="{memo}">
         <rdf:value>{escape(note)}</rdf:value>
     </bib:Memo>""")
-        files.append((fpath, pdf(ax)))
+        files.append((fpath, annotate(pdf(ax), *ANNOTS[ax]) if ax in ANNOTS else pdf(ax)))
         if coll:
             colls.setdefault(coll, []).append(about)
         print(f"{n:2d} {ax:18s} {title[:60]}")

@@ -1,13 +1,13 @@
 [
  {
   "startMs": 400,
-  "endMs": 1612,
-  "text": "刚接触一个新领域？",
+  "endMs": 1531,
+  "text": "你有没有过这样的经历？",
   "chunks": [
    {
-    "text": "刚接触一个新领域？",
-    "startMs": 310,
-    "endMs": 1632
+    "text": "你有没有过这样的经历？",
+    "startMs": 215,
+    "endMs": 1584
    }
   ]
  },
@@ -54,7 +54,7 @@
  },
  {
   "startMs": 10500,
-  "endMs": 11543,
+  "endMs": 11542,
   "text": "是不是很熟悉？",
   "chunks": [
    {
@@ -66,7 +66,7 @@
  },
  {
   "startMs": 12200,
-  "endMs": 13846,
+  "endMs": 13843,
   "text": "试试 Gamma PDF。",
   "chunks": [
    {
@@ -95,7 +95,7 @@
  },
  {
   "startMs": 19510,
-  "endMs": 20659,
+  "endMs": 20666,
   "text": "贴上论文链接，",
   "chunks": [
    {
@@ -271,23 +271,6 @@
     "text": "可以直接导入 Zotero 文献库。",
     "startMs": 72060,
     "endMs": 74298
-   }
-  ]
- },
- {
-  "startMs": 74880,
-  "endMs": 77630,
-  "text": "分类变成文件夹，标签也原样保留。",
-  "chunks": [
-   {
-    "text": "分类变成文件夹，",
-    "startMs": 74799,
-    "endMs": 76037
-   },
-   {
-    "text": "标签也原样保留。",
-    "startMs": 76239,
-    "endMs": 77632
    }
   ]
  },

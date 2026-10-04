@@ -1,13 +1,13 @@
 [
  {
   "startMs": 400,
-  "endMs": 1553,
-  "text": "Exploring a new field?",
+  "endMs": 1200,
+  "text": "Have you been here before?",
   "chunks": [
    {
-    "text": "Exploring a new field?",
-    "startMs": 358,
-    "endMs": 1527
+    "text": "Have you been here before?",
+    "startMs": 356,
+    "endMs": 1178
    }
   ]
  },
@@ -37,7 +37,7 @@
  },
  {
   "startMs": 5060,
-  "endMs": 6521,
+  "endMs": 6546,
   "text": "Paste the answer into your notes.",
   "chunks": [
    {
@@ -97,7 +97,7 @@
  },
  {
   "startMs": 19560,
-  "endMs": 20793,
+  "endMs": 20791,
   "text": "Paste a link to a paper.",
   "chunks": [
    {
@@ -252,18 +252,6 @@
   ]
  },
  {
-  "startMs": 74880,
-  "endMs": 78246,
-  "text": "Collections become folders, and tags become labels.",
-  "chunks": [
-   {
-    "text": "Collections become folders, and tags become labels.",
-    "startMs": 74843,
-    "endMs": 78222
-   }
-  ]
- },
- {
   "startMs": 78780,
   "endMs": 81535,
   "text": "With Gamma, AI agents can read your library, too.",
@@ -289,7 +277,7 @@
  },
  {
   "startMs": 87950,
-  "endMs": 89565,
+  "endMs": 89566,
   "text": "Read papers, keep what you learn.",
   "chunks": [
    {

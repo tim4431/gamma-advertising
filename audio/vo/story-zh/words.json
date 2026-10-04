@@ -1,28 +1,33 @@
 [
 {
-"text": "刚",
-"startMs": 310,
-"endMs": 548
+"text": "你",
+"startMs": 215,
+"endMs": 453
 },
 {
-"text": "接触",
-"startMs": 560,
-"endMs": 822
+"text": "有没有",
+"startMs": 465,
+"endMs": 762
 },
 {
-"text": "一个",
-"startMs": 834,
-"endMs": 977
+"text": "过",
+"startMs": 774,
+"endMs": 857
 },
 {
-"text": "新",
-"startMs": 1001,
-"endMs": 1191
+"text": "这样",
+"startMs": 881,
+"endMs": 1072
 },
 {
-"text": "领域",
-"startMs": 1191,
-"endMs": 1632
+"text": "的",
+"startMs": 1072,
+"endMs": 1143
+},
+{
+"text": "经历",
+"startMs": 1155,
+"endMs": 1584
 },
 {
 "text": "读",
@@ -663,41 +668,6 @@
 "text": "文献库",
 "startMs": 73703,
 "endMs": 74298
-},
-{
-"text": "分类",
-"startMs": 74799,
-"endMs": 75144
-},
-{
-"text": "变成",
-"startMs": 75156,
-"endMs": 75418
-},
-{
-"text": "文件夹",
-"startMs": 75442,
-"endMs": 76037
-},
-{
-"text": "标签",
-"startMs": 76239,
-"endMs": 76727
-},
-{
-"text": "也",
-"startMs": 76751,
-"endMs": 76870
-},
-{
-"text": "原样",
-"startMs": 76870,
-"endMs": 77180
-},
-{
-"text": "保留",
-"startMs": 77192,
-"endMs": 77632
 },
 {
 "text": "通过",

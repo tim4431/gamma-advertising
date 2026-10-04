@@ -4,18 +4,22 @@
   "height": 900,
   "scale": 2,
   "marks": {
-    "start": 0.093,
-    "menu_open": 1.905,
-    "import_dialog": 3.082,
-    "next": 5.564,
-    "choose": 7.627,
-    "file_set": 7.64,
-    "review_ready": 8.307,
-    "import_click": 11.497,
-    "import_done": 13.341,
-    "done_click": 15.654,
-    "library": 16.562,
-    "end": 20.109
+    "start": 0.053,
+    "menu_open": 1.861,
+    "import_dialog": 3.047,
+    "next": 5.549,
+    "choose": 7.629,
+    "file_set": 7.647,
+    "review_ready": 8.249,
+    "import_click": 9.699,
+    "import_done": 11.555,
+    "done_click": 13.86,
+    "library": 15.084,
+    "paper_click": 15.987,
+    "page_open": 16.315,
+    "pdf_open": 16.746,
+    "notes_visible": 16.758,
+    "end": 20.105
   },
   "framing": {
     "view_button": {
@@ -77,6 +81,37 @@
       "y": 204,
       "width": 1120,
       "height": 17
+    },
+    "paper_row": {
+      "x": 16,
+      "y": 231.5,
+      "width": 1398,
+      "height": 36
+    },
+    "highlights": {
+      "x": 264.6,
+      "y": 336.2,
+      "width": 604.6,
+      "height": 146.7
+    },
+    "notes": {
+      "x": 1038.203125,
+      "y": 47,
+      "width": 401.796875,
+      "height": 853
+    },
+    "notes_items": {
+      "n": 4,
+      "x": 1101.2,
+      "y": 218.5,
+      "width": 288.8,
+      "height": 234
+    },
+    "pdf_page": {
+      "x": 0.1,
+      "y": 47,
+      "width": 1033,
+      "height": 1336.8
     }
   },
   "verified": {
@@ -97,12 +132,34 @@
       "Quantum Computing in the NISQ era and beyond"
     ],
     "folders": "\"<!doctype html>\\r\\n<html lang=\\\"en\\\">\\r\\n  <head>\\r\\n    <meta charset=\\\"UTF-8\\\" />\\r\\n    <!-- No browser zoom: the app has its own pinch-zoom on the PDF, and a\\r\\n         zoomed-in page puts the toolbars out of reach. -->\\r\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover\\\" />\\r\\n    <link rel=\\\"icon\\\" type=\\\"",
+    "paper": {
+      "id": "fjohaKAFSucm",
+      "url": "/?block=fjohaKAFSucm&ws=VWZM-tSangs1",
+      "highlights": [
+        {
+          "color": "rgba(255, 212, 0, 0.45)",
+          "quote": "",
+          "comment": "Two- and three-qubit gates on one platform."
+        },
+        {
+          "color": "rgba(95, 178, 54, 0.45)",
+          "quote": "",
+          "comment": "Only global pulses: no single-atom addressing."
+        },
+        {
+          "color": "rgba(46, 168, 228, 0.45)",
+          "quote": "",
+          "comment": "Two controls constrain one target at once."
+        }
+      ],
+      "note": "CZ gate from **two global pulses**, run on several pairs at once."
+    },
     "ok": true
   },
   "frames": {
     "dir": "frames",
-    "count": 609,
-    "first": 0.11152392578125,
-    "last": 17.509239990234374
+    "count": 601,
+    "first": 0.083331787109375,
+    "last": 17.4928720703125
   }
 }

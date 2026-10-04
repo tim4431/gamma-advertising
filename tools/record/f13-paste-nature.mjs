@@ -2,7 +2,10 @@
 // the film's paper (Bluvstein et al. 2022, open access), Enter. Gamma finds
 // the PDF itself (the article page, or an open-access copy) and opens it; the
 // DOI lookup fills the page title, then the (i) metadata popover shows the
-// fetched Title / Authors / Year / Venue. Nothing is hand-edited.
+// fetched Title / Authors / Year / Venue. Nothing is hand-edited. The pointer
+// moves little: a short glide to +, and while the paper downloads (the film
+// cuts the wait) it settles just below where (i) appears, so the hop to (i) is
+// short; once the record is open it stays still.
 //
 // The curated workspace is imported and that paper removed for good first
 // (trash, then purge), so the add is a real first fetch. Pre-warm: the same
@@ -101,7 +104,7 @@ try {
   if (await closeChat.isVisible()) { await closeChat.click(); await page.waitForTimeout(400); }
 
   // Time-paced eased pointer (as record-ink.mjs): smooth on any machine.
-  let pointer = [720, 600];
+  let pointer = [1190, 300]; // the library's empty space, a short glide from +
   async function motion(points, duration, ease = true) {
     const t0 = performance.now(), n = Math.ceil(duration / 16);
     for (let i = 1; i <= n; i++) {
@@ -154,7 +157,7 @@ try {
 
   // ---- add_click --------------------------------------------------------------
   const add = page.locator('[aria-label="Add"]');
-  framing.add_control = await glideTo(add, 850);
+  framing.add_control = await glideTo(add, 550);
   await beat(150);
   await press();
   marks.add_click = r3(clock());
@@ -173,8 +176,9 @@ try {
   await beat(700);
   await page.keyboard.press('Enter');
   marks.enter = r3(clock());
-  // The cursor drifts off the toolbar while the paper downloads.
-  await glide([1180, 330], 700);
+  // While the paper downloads, the pointer settles in the notes beside it, just below where (i) appears.
+  await beat(400);
+  await glide([1372, 200], 700);
 
   // ---- the paper opens; arXiv lookup fills the title --------------------------
   await page.waitForFunction(() => window.__f2.pdf_open && window.__f2.title_visible, null, { timeout: 90000 });
@@ -187,7 +191,7 @@ try {
   framing.info_button = await box('[aria-label="Paper metadata"]');
 
   // ---- (i): the fetched record — Title / Authors / Year -----------------------
-  await glideTo(page.locator('[aria-label="Paper metadata"]'), 750);
+  await glideTo(page.locator('[aria-label="Paper metadata"]'), 380);
   await beat(150);
   await press();
   marks.meta_open = r3(clock());
@@ -203,13 +207,8 @@ try {
   framing.meta_authors = await box(row('Authors'));
   framing.meta_year = await box(row('Year'));
   framing.meta_venue = await box(row('Venue'));
-  // read the fetched record; the pointer eases down the field names (clear
-  // of the panel divider, whose hover paints a blue line)
-  await glide([framing.meta_popover.x + 46, (framing.meta_venue || framing.meta_year).y + (framing.meta_venue || framing.meta_year).height + 4], 900);
-  await beat(1600);
-
-  await glide([pointer[0] + 160, pointer[1] + 140], 700);
-  await beat(2000);
+  // the record holds; the pointer stays on (i)
+  await beat(3600);
   marks.end = r3(clock());
   await capture.stop();
   capture = null;

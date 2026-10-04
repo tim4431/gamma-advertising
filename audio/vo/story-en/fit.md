@@ -2,10 +2,10 @@
 
 | # | window (s) | avail | spoken | slack | verdict | text |
 |---|---|---|---|---|---|---|
-| 00 |  0.40– 2.11 | 1.71 | 1.15 | +0.56 | ok | Exploring a new field? |
+| 00 |  0.40– 2.11 | 1.71 | 0.80 | +0.91 | ok | Have you been here before? |
 | 01 |  2.56– 3.26 | 0.70 | 0.58 | +0.12 | ok | Read a paper. |
 | 02 |  3.71– 4.61 | 0.90 | 0.82 | +0.08 | ok | Ask a chatbot. |
-| 03 |  5.06– 7.11 | 2.05 | 1.46 | +0.59 | ok | Paste the answer into your notes. |
+| 03 |  5.06– 7.11 | 2.05 | 1.49 | +0.56 | ok | Paste the answer into your notes. |
 | 04 |  7.56–10.15 | 2.59 | 1.87 | +0.72 | ok | A week later, where did that answer go? |
 | 05 | 10.60–11.78 | 1.18 | 0.62 | +0.56 | ok | Sound familiar? |
 | 06 | 12.23–13.85 | 1.62 | 1.60 | +0.02 | ok | Meet Gamma PDF. |
@@ -22,9 +22,8 @@
 | 17 | 59.50–63.58 | 4.08 | 1.94 | +2.14 | ok | Add a page and sketch out an idea. |
 | 18 | 64.03–69.03 | 5.00 | 1.89 | +3.11 | ok | Work together with others in real time. |
 | 19 | 69.48–71.78 | 2.30 | 1.61 | +0.69 | ok | It works with the apps you already use. |
-| 20 | 72.23–74.43 | 2.20 | 2.15 | +0.05 | ok | Bring in your whole Zotero library. |
-| 21 | 74.88–78.33 | 3.45 | 3.37 | +0.08 | ok | Collections become folders, and tags become labels. |
-| 22 | 78.78–83.73 | 4.95 | 2.76 | +2.19 | ok | With Gamma, AI agents can read your library, too. |
-| 23 | 84.18–87.50 | 3.32 | 3.04 | +0.28 | ok | It's free and open source, and you can host it yourself. |
-| 24 | 87.95–89.65 | 1.70 | 1.62 | +0.08 | ok | Read papers, keep what you learn. |
-| 25 | 90.10–91.95 | 1.85 | 1.29 | +0.56 | ok | Gamma PDF. |
+| 20 | 72.23–78.33 | 6.10 | 2.15 | +3.95 | ok | Bring in your whole Zotero library. |
+| 21 | 78.78–83.73 | 4.95 | 2.76 | +2.19 | ok | With Gamma, AI agents can read your library, too. |
+| 22 | 84.18–87.50 | 3.32 | 3.04 | +0.28 | ok | It's free and open source, and you can host it yourself. |
+| 23 | 87.95–89.65 | 1.70 | 1.62 | +0.08 | ok | Read papers, keep what you learn. |
+| 24 | 90.10–91.95 | 1.85 | 1.29 | +0.56 | ok | Gamma PDF. |

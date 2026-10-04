@@ -20,7 +20,7 @@ export const R = {
   // names papers, notes and AI conversations; it grows into the real app on the beat (18.42)
   SNAP: beat(12), THREAD1: 14.25, THREAD2: 15.0,
   PASTE: beat(19), // 18.42: a paper added by its link, its details filled in (the record holds)
-  AI: beat(29), // 27.65: a figure, its cited answer, one click back (the passage holds); then a highlight's cited papers
+  AI: beat(28), // 26.73: the first frame holds (AI_LEAD); a figure, its cited answer, one click back (the passage holds); then a highlight's cited papers
   // notes 47.95, as the chorus comes in: the formula editor, then AI-native editing
   NOTES: beat(51), N_PASTE: beat(51) + 3.0, N_SEND: beat(51) + 5.0, N_CARD: beat(51) + 6.8, N_ALLOW: beat(51) + 8.6,
   IPAD: beat(63), // 59.05
@@ -32,8 +32,11 @@ export const R = {
   FOLD: beat(94), LOCKUP: beat(94) + 0.36, // 87.64 the end card; the tagline 88.0; music and picture fade out by 92.0
 };
 
-// the AI take: the cited passage holds 2 s after the click; the answers stream at 2x; the comparison holds 1.5 s
-const ai = takeAiDemo(R.NOTES - R.AI, { ...AI_PACE, passage: 2.5, stream: 2.0, search: 0.7, fetch: 0.6, table: 1.5 });
+// the AI take: its first frame holds ~1.2 s (the crossfade in it), so the eye finds the paper and the chat before the
+// drag (27.95, as when the take came in a beat later); the cited passage holds 2 s after the click; the answers stream
+// at 2x; the comparison holds 1.5 s
+const AI_LEAD = 0.3 + (beat(29) - beat(28));
+const ai = takeAiDemo(R.NOTES - R.AI, { ...AI_PACE, lead: AI_LEAD, passage: 2.5, stream: 2.0, search: 0.7, fetch: 0.6, table: 1.5 });
 const notes = takeNotesFlow(R.IPAD - R.NOTES, { paste: R.N_PASTE - R.NOTES, send: R.N_SEND - R.NOTES, approval: R.N_CARD - R.NOTES, allow: R.N_ALLOW - R.NOTES });
 
 export const SEGS: Seg[] = [
