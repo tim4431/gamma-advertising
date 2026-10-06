@@ -4,36 +4,36 @@
  "height": 900,
  "scale": 2,
  "marks": {
-  "start": 0.091,
-  "drag_start": 1.552,
-  "drop": 2.551,
-  "figure_attached": 2.551,
-  "input_click": 3.903,
-  "type_start": 3.92,
-  "ask_typed": 4.756,
-  "ask_sent": 5.82,
-  "answer1_start": 6.586,
-  "answer1_done": 9.432,
-  "cite1_hover": 11.316,
-  "cite1_click": 12.469,
-  "cite1_jump": 12.596,
-  "scroll_to_claim": 13.569,
-  "claim_in_view": 15.086,
-  "hl_click": 16.52,
-  "passage_chip": 16.603,
-  "type2_start": 18.301,
-  "ask2_typed": 19.818,
-  "ask2_sent": 20.835,
-  "chat_wheel": 21.266,
-  "search_pill": 21.803,
-  "fetch_pill": 30.132,
-  "fetch_done": 30.483,
-  "steps_done": 30.483,
-  "answer2_start": 31.119,
-  "answer2_done": 35.517,
-  "steps_expanded": 37.733,
-  "chat_wheel2": 38.318,
-  "end": 40.883
+  "start": 0.082,
+  "drag_start": 1.557,
+  "drop": 2.548,
+  "figure_attached": 2.548,
+  "input_click": 3.945,
+  "type_start": 3.945,
+  "ask_typed": 4.794,
+  "ask_sent": 5.836,
+  "answer1_start": 6.599,
+  "answer1_done": 9.547,
+  "cite1_hover": 11.328,
+  "cite1_click": 12.479,
+  "cite1_jump": 12.588,
+  "scroll_to_claim": 13.542,
+  "claim_in_view": 15.093,
+  "hl_click": 16.54,
+  "passage_chip": 16.626,
+  "type2_start": 18.306,
+  "ask2_typed": 19.743,
+  "ask2_sent": 20.845,
+  "chat_wheel": 21.293,
+  "search_pill": 21.813,
+  "fetch_pill": 23.174,
+  "fetch_done": 23.476,
+  "steps_done": 23.476,
+  "answer2_start": 24.143,
+  "answer2_done": 28.526,
+  "steps_expanded": 30.711,
+  "chat_wheel2": 31.328,
+  "end": 33.874
  },
  "framing": {
   "pdf": {
@@ -116,22 +116,22 @@
   },
   "pills": [
    {
-    "t": 21.8,
+    "t": 21.805,
     "live": true,
     "label": "Searching papers, 3 queries…"
    },
    {
-    "t": 29.364,
+    "t": 22.419,
     "live": false,
     "label": "3 steps · searched online 3 times"
    },
    {
-    "t": 30.096,
+    "t": 23.169,
     "live": true,
     "label": "Fetching 3 documents…"
    },
    {
-    "t": 30.48,
+    "t": 23.473,
     "live": false,
     "label": "6 steps · searched online 3 times, fetched 3 documents"
    }
@@ -175,14 +175,14 @@
  },
  "verified": {
   "highlight": {
-   "id": "XbwKIBOD6HDm",
+   "id": "dAJTgWiuX5_3",
    "selected": "hyperfine states are used for robust quantum information storage, and excitation into Rydberg states is used for entanglement generation3–5",
    "page": "1",
    "color": "rgba(255, 226, 143, 0.65)",
    "tipLeft": 0,
    "notesOpened": false,
    "chips": [],
-   "block": "XbwKIBOD6HDm",
+   "block": "dAJTgWiuX5_3",
    "blockText": "",
    "inFirstView": false
   },
@@ -191,8 +191,8 @@
    "passages": 0
   },
   "typing": {
-   "msPerKey1": 29.974,
-   "msPerKey2": 31.329
+   "msPerKey1": 29.634,
+   "msPerKey2": 31.268
   },
   "cite1": {
    "page": 2,
@@ -254,9 +254,9 @@
    "expanded": true
   },
   "stepChips": [
-   "Searched papers for “Fast quantum gates for neutral atoms” — 8 results\n7.5s",
-   "Searched papers for “Observation of Rydberg blockade between two atoms” — 8 results\n7.6s",
-   "Searched papers for “Parallel implementation of high-fidelity multiqubit gates wi” — 8 results\n7.5s",
+   "Searched papers for “Fast quantum gates for neutral atoms” — 8 results",
+   "Searched papers for “Observation of Rydberg blockade between two atoms” — 8 results",
+   "Searched papers for “Parallel implementation of high-fidelity multiqubit gates wi” — 8 results",
    "Fetched “https://arxiv.org/pdf/quant-ph/0004038”\narXiv preprint",
    "Fetched “https://arxiv.org/pdf/0805.0758”\narXiv preprint",
    "Fetched “https://arxiv.org/pdf/1908.06101”\narXiv preprint"
@@ -273,7 +273,7 @@
     },
     "error": false,
     "summary": "Searched papers for “Fast quantum gates for neutral atoms” — 8 results",
-    "ms": 7497,
+    "ms": 609,
     "resultChars": 4085
    },
    {
@@ -284,7 +284,7 @@
     },
     "error": false,
     "summary": "Searched papers for “Observation of Rydberg blockade between two atoms” — 8 results",
-    "ms": 7560,
+    "ms": 548,
     "resultChars": 4085
    },
    {
@@ -295,7 +295,7 @@
     },
     "error": false,
     "summary": "Searched papers for “Parallel implementation of high-fidelity multiqubit gates wi” — 8 results",
-    "ms": 7483,
+    "ms": 581,
     "resultChars": 4086
    },
    {
@@ -308,7 +308,7 @@
     "summary": "Fetched “https://arxiv.org/pdf/quant-ph/0004038”",
     "url": "https://arxiv.org/pdf/quant-ph/0004038",
     "version": "preprint",
-    "ms": 195,
+    "ms": 156,
     "resultChars": 4086
    },
    {
@@ -321,7 +321,7 @@
     "summary": "Fetched “https://arxiv.org/pdf/0805.0758”",
     "url": "https://arxiv.org/pdf/0805.0758",
     "version": "preprint",
-    "ms": 214,
+    "ms": 171,
     "resultChars": 4086
    },
    {
@@ -334,7 +334,7 @@
     "summary": "Fetched “https://arxiv.org/pdf/1908.06101”",
     "url": "https://arxiv.org/pdf/1908.06101",
     "version": "preprint",
-    "ms": 376,
+    "ms": 298,
     "resultChars": 4086
    }
   ],
@@ -389,7 +389,7 @@
      "summary": "Fetched “https://arxiv.org/pdf/quant-ph/0004038”",
      "url": "https://arxiv.org/pdf/quant-ph/0004038",
      "version": "preprint",
-     "ms": 195,
+     "ms": 156,
      "resultChars": 4086
     },
     {
@@ -401,7 +401,7 @@
      "summary": "Fetched “https://arxiv.org/pdf/0805.0758”",
      "url": "https://arxiv.org/pdf/0805.0758",
      "version": "preprint",
-     "ms": 214,
+     "ms": 171,
      "resultChars": 4086
     },
     {
@@ -413,7 +413,7 @@
      "summary": "Fetched “https://arxiv.org/pdf/1908.06101”",
      "url": "https://arxiv.org/pdf/1908.06101",
      "version": "preprint",
-     "ms": 376,
+     "ms": 298,
      "resultChars": 4086
     }
    ],
@@ -547,7 +547,7 @@
   "figureSent": true,
   "modelLog": [
    {
-    "at": 1791054924099,
+    "at": 1791184408788,
     "stream": true,
     "tools": 14,
     "images": 1,
@@ -557,7 +557,7 @@
     "kind": "answer:figure"
    },
    {
-    "at": 1791054939377,
+    "at": 1791184423983,
     "stream": true,
     "tools": 14,
     "images": 0,
@@ -567,7 +567,7 @@
     "kind": "call:search_papers×3"
    },
    {
-    "at": 1791054947548,
+    "at": 1791184425260,
     "stream": true,
     "tools": 14,
     "images": 0,
@@ -582,7 +582,7 @@
     "kind": "call:fetch_paper×3"
    },
    {
-    "at": 1791054948677,
+    "at": 1791184426327,
     "stream": true,
     "tools": 14,
     "images": 0,
@@ -626,120 +626,39 @@
   "connection": {
    "protocol": "openai",
    "model": "demo-model",
-   "test": "ok, 35 ms",
+   "test": "ok, 15 ms",
    "endpoint": "tools/record/mock/ai-demo-model.mjs (local, scripted words)"
   },
   "capture": {
    "quality": 85,
-   "frames": 1249,
-   "fps": 30.6,
-   "maxGap": 0.106,
-   "minWindowFps": 23.9,
-   "worstGap": 0.106,
-   "worstMotionGap": 0.106,
+   "frames": 1121,
+   "fps": 33.1,
+   "maxGap": 0.101,
+   "minWindowFps": 24.8,
+   "worstGap": 0.101,
+   "worstMotionGap": 0.1,
    "gapsOver100ms": [
     {
-     "t": 12.805,
+     "t": 12.846,
      "gap": 0.101,
-     "changedPx": 2,
+     "changedPx": 1,
      "box": [
       556,
-      132,
-      626,
+      135,
+      557,
       136
      ],
      "during": "still"
     },
     {
-     "t": 22.467,
-     "gap": 0.102,
-     "changedPx": 59,
-     "box": [
-      818,
-      770,
-      824,
-      778
-     ],
-     "during": "still"
-    },
-    {
-     "t": 25.695,
-     "gap": 0.104,
-     "changedPx": 60,
-     "box": [
-      818,
-      770,
-      828,
-      780
-     ],
-     "during": "still"
-    },
-    {
-     "t": 26.536,
-     "gap": 0.101,
-     "changedPx": 69,
-     "box": [
-      818,
-      770,
-      828,
-      780
-     ],
-     "during": "still"
-    },
-    {
-     "t": 34.7,
-     "gap": 0.103,
-     "changedPx": 872,
-     "box": [
-      884,
-      756,
-      1127,
-      793
-     ],
-     "during": "scroll/stream"
-    },
-    {
-     "t": 35.051,
-     "gap": 0.102,
-     "changedPx": 1399,
-     "box": [
-      892,
-      754,
-      1392,
-      794
-     ],
-     "during": "scroll/stream"
-    },
-    {
-     "t": 35.665,
-     "gap": 0.106,
-     "changedPx": 0,
-     "box": null,
-     "during": "still"
-    },
-    {
-     "t": 35.803,
-     "gap": 0.101,
-     "changedPx": 0,
-     "box": null,
-     "during": "still"
-    },
-    {
-     "t": 36.168,
+     "t": 20.877,
      "gap": 0.1,
-     "changedPx": 0,
-     "box": null,
-     "during": "still"
-    },
-    {
-     "t": 36.735,
-     "gap": 0.106,
-     "changedPx": 1109,
+     "changedPx": 1372,
      "box": [
-      1348,
-      487,
-      1423,
-      510
+      1397,
+      802,
+      1426,
+      887
      ],
      "during": "input"
     }
@@ -748,184 +667,184 @@
     {
      "from": "start",
      "to": "drag_start",
-     "frames": 57,
-     "fps": 38.5,
-     "maxGap": 0.064
+     "frames": 62,
+     "fps": 41.4,
+     "maxGap": 0.065
     },
     {
      "from": "drag_start",
      "to": "drop",
-     "frames": 34,
-     "fps": 35.8,
-     "maxGap": 0.097
+     "frames": 38,
+     "fps": 39.1,
+     "maxGap": 0.069
     },
     {
      "from": "figure_attached",
      "to": "input_click",
-     "frames": 51,
-     "fps": 36.7,
-     "maxGap": 0.097
+     "frames": 57,
+     "fps": 40.9,
+     "maxGap": 0.083
     },
     {
      "from": "type_start",
      "to": "ask_typed",
-     "frames": 32,
-     "fps": 38.1,
-     "maxGap": 0.066
+     "frames": 34,
+     "fps": 41,
+     "maxGap": 0.06
     },
     {
      "from": "ask_typed",
      "to": "ask_sent",
-     "frames": 40,
-     "fps": 38.7,
-     "maxGap": 0.067
+     "frames": 41,
+     "fps": 39.3,
+     "maxGap": 0.08
     },
     {
      "from": "ask_sent",
      "to": "answer1_start",
-     "frames": 25,
-     "fps": 33.2,
-     "maxGap": 0.076
+     "frames": 29,
+     "fps": 38.3,
+     "maxGap": 0.064
     },
     {
      "from": "answer1_start",
      "to": "answer1_done",
-     "frames": 96,
-     "fps": 33.2,
-     "maxGap": 0.076
+     "frames": 106,
+     "fps": 35.9,
+     "maxGap": 0.086
     },
     {
      "from": "answer1_done",
      "to": "cite1_hover",
-     "frames": 59,
-     "fps": 31.4,
-     "maxGap": 0.088
+     "frames": 61,
+     "fps": 33.8,
+     "maxGap": 0.086
     },
     {
      "from": "cite1_hover",
      "to": "cite1_click",
-     "frames": 34,
-     "fps": 30.5,
-     "maxGap": 0.083
+     "frames": 37,
+     "fps": 33.1,
+     "maxGap": 0.084
     },
     {
      "from": "cite1_click",
      "to": "cite1_jump",
      "frames": 3,
      "fps": 26.1,
-     "maxGap": 0.096
+     "maxGap": 0.076
     },
     {
      "from": "cite1_jump",
      "to": "scroll_to_claim",
-     "frames": 27,
-     "fps": 26.4,
+     "frames": 29,
+     "fps": 29.7,
      "maxGap": 0.101
     },
     {
      "from": "scroll_to_claim",
      "to": "claim_in_view",
-     "frames": 44,
-     "fps": 28.9,
-     "maxGap": 0.093
+     "frames": 45,
+     "fps": 29.4,
+     "maxGap": 0.091
     },
     {
      "from": "claim_in_view",
      "to": "hl_click",
-     "frames": 45,
-     "fps": 31.8,
-     "maxGap": 0.084
+     "frames": 44,
+     "fps": 31,
+     "maxGap": 0.083
     },
     {
      "from": "hl_click",
      "to": "passage_chip",
      "frames": 3,
-     "fps": 30.9,
-     "maxGap": 0.062
+     "fps": 24.8,
+     "maxGap": 0.08
     },
     {
      "from": "passage_chip",
      "to": "type2_start",
-     "frames": 55,
-     "fps": 32.5,
-     "maxGap": 0.087
+     "frames": 54,
+     "fps": 32.4,
+     "maxGap": 0.082
     },
     {
      "from": "type2_start",
      "to": "ask2_typed",
-     "frames": 45,
-     "fps": 30.5,
+     "frames": 46,
+     "fps": 31.3,
      "maxGap": 0.088
     },
     {
      "from": "ask2_typed",
      "to": "ask2_sent",
-     "frames": 30,
-     "fps": 29,
-     "maxGap": 0.091
+     "frames": 35,
+     "fps": 33.5,
+     "maxGap": 0.083
     },
     {
      "from": "ask2_sent",
      "to": "chat_wheel",
      "frames": 12,
-     "fps": 26,
-     "maxGap": 0.086
+     "fps": 25.7,
+     "maxGap": 0.1
     },
     {
      "from": "chat_wheel",
      "to": "search_pill",
      "frames": 17,
-     "fps": 30.6,
+     "fps": 30.7,
      "maxGap": 0.083
     },
     {
      "from": "search_pill",
      "to": "fetch_pill",
-     "frames": 237,
-     "fps": 28.6,
-     "maxGap": 0.104
+     "frames": 44,
+     "fps": 32.3,
+     "maxGap": 0.083
     },
     {
      "from": "fetch_pill",
      "to": "fetch_done",
      "frames": 10,
-     "fps": 26,
-     "maxGap": 0.08
+     "fps": 32.9,
+     "maxGap": 0.077
     },
     {
      "from": "steps_done",
      "to": "answer2_start",
      "frames": 20,
-     "fps": 32.5,
-     "maxGap": 0.084
+     "fps": 31.7,
+     "maxGap": 0.08
     },
     {
      "from": "answer2_start",
      "to": "answer2_done",
-     "frames": 126,
-     "fps": 28.6,
-     "maxGap": 0.103
+     "frames": 134,
+     "fps": 30.3,
+     "maxGap": 0.099
     },
     {
      "from": "answer2_done",
      "to": "steps_expanded",
-     "frames": 56,
-     "fps": 25.8,
-     "maxGap": 0.106
+     "frames": 66,
+     "fps": 30.9,
+     "maxGap": 0.088
     },
     {
      "from": "steps_expanded",
      "to": "chat_wheel2",
-     "frames": 15,
-     "fps": 23.9,
-     "maxGap": 0.096
+     "frames": 20,
+     "fps": 31.8,
+     "maxGap": 0.081
     },
     {
      "from": "chat_wheel2",
      "to": "end",
-     "frames": 75,
-     "fps": 29.1,
-     "maxGap": 0.096
+     "frames": 74,
+     "fps": 28.7,
+     "maxGap": 0.098
     }
    ]
   },

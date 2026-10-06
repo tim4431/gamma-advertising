@@ -1,5 +1,5 @@
 // F15 collab-ipad: f8's collaboration take on an iPad held landscape (1194 x
-// 834 CSS at 2x, touch, iPad Safari's desktop-class UA; interface 125%, as
+// 834 CSS at 2x, touch, iPad Safari's desktop-class UA; interface 100%, as
 // f10), so the film shows it in the iPad frame after f10. The shared page
 // "Reading group: atom arrays" (workspace "Quantum lab": Alex owns it, Maya
 // and Sam edit), seen by Alex: Maya and Sam are present (avatars, carets and
@@ -46,7 +46,7 @@ const TAKEAWAY = 'Takeaway: two-atom entanglement survives a 110 µm move, and =
 const MAYA0 = 'Q1:';
 const MAYAS = ' Does the move heat the atoms?';
 const SAMS = ' See Fig. 1c, d.';
-const UI_SCALE = process.env.F15_UI_SCALE || '1.25';
+const UI_SCALE = process.env.F15_UI_SCALE || '1.0';
 const FIG_W = Number(process.env.F8_FIG_W || 700);   // pasted width (CSS px = image px)
 const TARGET_W = Number(process.env.F8_TARGET_W || 400);
 const CROP = [310, 219, 567, 352];   // panels c and d on page 2, PDF points

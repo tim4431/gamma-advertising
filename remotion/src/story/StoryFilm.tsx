@@ -4,9 +4,10 @@ import { C, SHADOW } from '../brand';
 import { Ground } from '../stage/Ground';
 import { Camera } from '../stage/Camera';
 import { Card, CaptureSpace } from '../stage/Card';
-import { CARD } from '../stage/geom';
+import { CARD, Cam, HOME, contain } from '../stage/geom';
 import { Captions, Cue } from '../text/Captions';
 import { Footage } from '../footage/Footage';
+import { srcAt } from '../footage/shots';
 import { Ripples } from '../footage/Ripples';
 import { LostAnswer, LostTimes } from './LostAnswer';
 import { Bridge, BridgeTimes } from './Bridge';
@@ -14,7 +15,7 @@ import { Free, Pill } from './Free';
 import { EndCard } from './EndCard';
 import { McpScene } from './McpScene';
 import { Connections } from './Connections';
-import { FADE, Seg, XFADE, activeSeg, anchorsOf, camKeys, nextSeg, prevSeg } from './segments';
+import { Seg, XFADE, activeSeg, anchorsOf, camKeys, lastCam, nextSeg, prevSeg } from './segments';
 import { CLAMP, ease, lerp, pop, ramp, useT } from '../lib/anim';
 import { StoryText } from '../strings/story-en';
 import '../fonts';
@@ -98,8 +99,15 @@ const CardShot: React.FC<{ s: Seg; ripples?: boolean }> = ({ s, ripples = true }
   );
 };
 
-/** The real app on its card: one recording per card segment, with click ripples. Card to card: a crossfade under a still
- *  camera; next to a scene or a device the card fades in or out (no scaling while pictures cross). */
+/** A layer drawn in the framing `was` while the camera shows `now`: the outgoing shot keeps its own framing as it fades. */
+const keepFraming = (was: Cam, now: Cam) => {
+  const a = contain(was), b = contain(now);
+  return `translate(${b.x}px, ${b.y}px) scale(${a.z / b.z}) translate(${-a.x}px, ${-a.y}px)`;
+};
+
+/** The real app on its card: one recording per card segment, with click ripples. Every cut is the same crossfade (XFADE):
+ *  card to card each shot keeps its own framing; next to a scene or a device the card fades in, or plays on as it fades
+ *  out under what follows (no camera move, no scaling while pictures cross). */
 const RealCard: React.FC<{ segs: Seg[]; firstAt: number }> = ({ segs, firstAt }) => {
   const t = useT();
   const s = activeSeg(segs, t, ['card']);
@@ -107,21 +115,31 @@ const RealCard: React.FC<{ segs: Seg[]; firstAt: number }> = ({ segs, firstAt })
     const prev = prevSeg(segs, s);
     const fromCard = prev?.kind === 'card' && !s.glide;
     const fromOther = !!prev && prev.kind !== 'card' && !s.glide;
-    const inn = s.at <= firstAt + 1e-3 ? ramp(t, firstAt, firstAt + 0.25, 0, 1, ease.out) : fromOther ? ramp(t, s.at, s.at + FADE, 0, 1, ease.out) : 1;
+    const inn = s.at <= firstAt + 1e-3 ? ramp(t, firstAt, firstAt + 0.25, 0, 1, ease.out) : fromOther ? ramp(t, s.at, s.at + XFADE, 0, 1, ease.inOut) : 1;
     const x = fromCard ? ramp(t, s.at, s.at + XFADE, 0, 1, ease.inOut) : 1;
+    // a cut inside the take (the camera jumps): the moment before it, held in its framing, fades out over the new one
+    const cams = s.cam ?? [];
+    const ji = cams.findIndex((k, i) => i > 0 && k.jump && t >= s.at + k.dt && t < s.at + k.dt + XFADE);
+    const cut = ji > 0 ? (() => {
+      const dt = cams[ji].dt;
+      const held = srcAt(anchorsOf(s).filter((a) => a.at < s.at + dt), s.at + dt - 1 / 30);
+      return { seg: { ...s, edit: [...s.edit.filter((e) => e.dt < dt), { dt, src: held, hold: true }] }, frame: keepFraming(cams[ji - 1].c, cams[ji].c), x: ramp(t, s.at + dt, s.at + dt + XFADE, 0, 1, ease.inOut) };
+    })() : null;
     return (
       <div style={{ position: 'absolute', inset: 0, opacity: inn }}>
         <Card r={CARD}>
-          {fromCard && x < 1 && <CardShot s={prev!} ripples={false} />}
-          <div style={{ position: 'absolute', inset: 0, opacity: x }}><CardShot s={s} /></div>
+          <CardShot s={s} />
         </Card>
+        {/* the outgoing shot, in its own framing, fades out over the incoming one (each card's plate is opaque) */}
+        {fromCard && x < 1 && <div style={{ position: 'absolute', inset: 0, transformOrigin: '0 0', transform: keepFraming(lastCam(prev!), s.cam?.[0]?.c ?? HOME), opacity: 1 - x }}><Card r={CARD}><CardShot s={prev!} ripples={false} /></Card></div>}
+        {cut && cut.x < 1 && <div style={{ position: 'absolute', inset: 0, transformOrigin: '0 0', transform: cut.frame, opacity: 1 - cut.x }}><Card r={CARD}><CardShot s={cut.seg} ripples={false} /></Card></div>}
       </div>
     );
   }
   // just after a card shot that hands over to a scene or a device: fade the card out under it
-  const tail = segs.find((p) => p.kind === 'card' && t >= p.end && t < p.end + FADE && ['scene', 'ipad', 'phone'].includes(nextSeg(segs, p)?.kind ?? ''));
+  const tail = segs.find((p) => p.kind === 'card' && t >= p.end && t < p.end + XFADE && ['scene', 'ipad', 'phone'].includes(nextSeg(segs, p)?.kind ?? ''));
   if (!tail) return null;
-  const out = ramp(t, tail.end, tail.end + FADE, 0, 1, ease.inOut);
+  const out = ramp(t, tail.end, tail.end + XFADE, 0, 1, ease.inOut);
   return (
     <div style={{ position: 'absolute', inset: 0, opacity: 1 - out }}>
       <Card r={CARD}><CardShot s={tail} ripples={false} /></Card>
@@ -135,19 +153,19 @@ const DeviceFlash: React.FC<{ segs: Seg[] }> = ({ segs }) => {
   const t = useT();
   const { fps } = useVideoConfig();
   const active = activeSeg(segs, t, ['ipad', 'phone']);
-  const tail = active ? null : segs.find((p) => (p.kind === 'ipad' || p.kind === 'phone') && t >= p.end && t < p.end + FADE);
+  const tail = active ? null : segs.find((p) => (p.kind === 'ipad' || p.kind === 'phone') && t >= p.end && t < p.end + XFADE);
   const s = active ?? tail;
   if (!s) return null;
   const ipad = s.kind === 'ipad';
   // one device take after another on the same device: the frame stays, the screen crossfades
   const before = prevSeg(segs, s);
   const same = before?.kind === s.kind ? before : null;
-  const inn = same ? 1 : ramp(t, s.at, s.at + FADE, 0, 1, ease.inOut);
+  const inn = same ? 1 : ramp(t, s.at, s.at + XFADE, 0, 1, ease.inOut);
   const swap = same ? ramp(t, s.at, s.at + XFADE, 0, 1, ease.inOut) : 1;
   const fw = ipad ? 2388 : 1170, fh = ipad ? 1668 : 2532;
   const r = ipad ? { w: 1180, h: 1180 * (fh / fw), bezel: 22, radius: 44 } : { w: 880 * (fw / fh), h: 880, bezel: 16, radius: 56 };
   const box = { x: 960 - r.w / 2, y: 500 - r.h / 2, w: r.w, h: r.h };
-  const out = tail ? ramp(t, s.end, s.end + FADE, 0, 1, ease.inOut) : 0;
+  const out = tail ? ramp(t, s.end, s.end + XFADE, 0, 1, ease.inOut) : 0;
   return (
     <div style={{ position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, borderRadius: r.radius, background: C.plate, boxShadow: SHADOW, opacity: inn * (1 - out) }}>
       <div style={{ position: 'absolute', inset: r.bezel, borderRadius: r.radius - r.bezel * 0.6, overflow: 'hidden', background: C.white }}>
@@ -170,26 +188,33 @@ const FullFrame: React.FC<{ segs: Seg[] }> = ({ segs }) => {
   );
 };
 
+/** The built scenes: each crossfades in over what came before and plays on as it fades out under what follows. */
 const Scenes: React.FC<{ segs: Seg[]; scenes: Record<string, React.FC<{ seg: Seg }>> }> = ({ segs, scenes }) => {
   const t = useT();
   const s = activeSeg(segs, t, ['scene']);
-  if (!s) return null;
-  const Scene = scenes[s.shot];
-  return Scene ? <Scene seg={s} /> : null;
+  const tail = segs.find((p) => p.kind === 'scene' && t >= p.end && t < p.end + XFADE);
+  const layer = (seg: Seg, opacity: number) => {
+    const Scene = scenes[seg.shot];
+    return Scene ? <div key={seg.at} style={{ position: 'absolute', inset: 0, opacity }}><Scene seg={seg} /></div> : null;
+  };
+  return (
+    <>
+      {s && layer(s, prevSeg(segs, s) ? ramp(t, s.at, s.at + XFADE, 0, 1, ease.inOut) : 1)}
+      {tail && layer(tail, 1 - ramp(t, tail.end, tail.end + XFADE, 0, 1, ease.inOut))}
+    </>
+  );
+};
+
+/** The end card crossfades in over the last scene (its pieces then come in one after another). */
+const EndCardIn: React.FC<{ fold: number; children: React.ReactNode }> = ({ fold, children }) => {
+  const t = useT();
+  return <AbsoluteFill style={{ opacity: ramp(t, fold, fold + XFADE, 0, 1, ease.inOut) }}>{children}</AbsoluteFill>;
 };
 
 export const defaultScenes = (T: StoryText): Record<string, React.FC<{ seg: Seg }>> => ({
   mcp: ({ seg }) => <McpScene from={seg.at} to={seg.end} text={T.mcpScene} />,
   connections: ({ seg }) => <Connections from={seg.at} to={seg.end} labels={T.apps} formats={T.formats} />,
 });
-
-/** A very short flash at each scene change: a warm white veil, 0.05 s in, 0.22 s out. */
-const Flash: React.FC<{ at: number[] }> = ({ at }) => {
-  const t = useT();
-  const k = at.reduce((m, a) => Math.max(m, t < a ? ramp(t, a - 0.05, a, 0, 1, ease.out) : ramp(t, a, a + 0.22, 1, 0, ease.out)), 0);
-  if (k <= 0.001) return null;
-  return <AbsoluteFill style={{ background: '#fffdf7', opacity: 0.55 * k, pointerEvents: 'none' }} />;
-};
 
 /** The story film: abstract problems, the bridge, real footage segments, promises, end card. */
 export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
@@ -212,8 +237,7 @@ export const StoryFilm: React.FC<{ spec: FilmSpec }> = ({ spec }) => {
       <FullFrame segs={spec.segs} />
       <Scenes segs={spec.segs} scenes={scenes} />
       <Free pills={spec.pills} gather={spec.gather} fold={spec.fold} />
-      <EndCard fold={spec.fold} line={spec.line} tagline={T.tagline} available={T.availableOn} platforms={T.platforms} url={T.url} repo={T.repo} music={T.music} />
-      <Flash at={[spec.bridge.snap, ...spec.segs.slice(1).map((x) => x.at), spec.fold]} />
+      <EndCardIn fold={spec.fold}><EndCard fold={spec.fold} line={spec.line} tagline={T.tagline} available={T.availableOn} platforms={T.platforms} url={T.url} repo={T.repo} music={T.music} /></EndCardIn>
       <Captions cues={cues} size={56} bottom={44} spacing={T.captionSpacing} />
       <FadeOut end={spec.end} />
       <Music fadeFrom={spec.fadeFrom} end={spec.end} vo={spec.vo} music={spec.music} />

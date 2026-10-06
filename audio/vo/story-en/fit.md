@@ -2,7 +2,7 @@
 
 | # | window (s) | avail | spoken | slack | verdict | text |
 |---|---|---|---|---|---|---|
-| 00 |  0.40– 2.11 | 1.71 | 0.83 | +0.88 | ok | Ever had this happen? |
+| 00 |  0.40– 2.11 | 1.71 | 0.82 | +0.89 | ok | Ever had this happen? |
 | 01 |  2.56– 3.26 | 0.70 | 0.69 | +0.01 | ok | You read a paper, |
 | 02 |  3.71– 4.61 | 0.90 | 0.61 | +0.29 | ok | ask AI, |
 | 03 |  5.06– 7.11 | 2.05 | 1.34 | +0.71 | ok | and save the answer in your notes. |
@@ -19,11 +19,11 @@
 | 14 | 43.30–48.10 | 4.80 | 2.68 | +2.12 | ok | Every step is shown, and you never leave the page. |
 | 15 | 48.55–53.45 | 4.90 | 2.67 | +2.23 | ok | In your notes, equations render as you type. |
 | 16 | 53.90–59.05 | 5.15 | 1.68 | +3.47 | ok | AI can help edit your notes, too. |
-| 17 | 59.50–63.58 | 4.08 | 1.94 | +2.14 | ok | Add a page and sketch out an idea. |
-| 18 | 64.03–69.03 | 5.00 | 1.89 | +3.11 | ok | Work together with others in real time. |
-| 19 | 69.48–71.78 | 2.30 | 1.61 | +0.69 | ok | It works with the apps you already use. |
-| 20 | 72.23–78.33 | 6.10 | 2.15 | +3.95 | ok | Bring in your whole Zotero library. |
-| 21 | 78.78–82.81 | 4.03 | 2.76 | +1.27 | ok | With Gamma, AI agents can read your library, too. |
-| 22 | 83.26–87.00 | 3.74 | 3.04 | +0.70 | ok | It's free and open source, and you can host it yourself. |
-| 23 | 87.45–89.15 | 1.70 | 1.62 | +0.08 | ok | Read papers, keep what you learn. |
-| 24 | 89.60–91.95 | 2.35 | 1.29 | +1.06 | ok | Gamma PDF. |
+| 17 | 59.50–62.66 | 3.16 | 1.94 | +1.22 | ok | Add a page and sketch out an idea. |
+| 18 | 63.11–66.27 | 3.16 | 1.89 | +1.27 | ok | Work together with others in real time. |
+| 19 | 66.72–69.02 | 2.30 | 1.61 | +0.69 | ok | It works with the apps you already use. |
+| 20 | 69.47–76.49 | 7.02 | 2.15 | +4.87 | ok | Bring in your whole Zotero library. |
+| 21 | 76.94–81.89 | 4.95 | 2.76 | +2.19 | ok | With Gamma, AI agents can read your library, too. |
+| 22 | 82.34–86.08 | 3.74 | 3.04 | +0.70 | ok | It's free and open source, and you can host it yourself. |
+| 23 | 86.53–88.55 | 2.02 | 1.62 | +0.40 | ok | Read papers, keep what you learn. |
+| 24 | 89.00–91.95 | 2.95 | 1.29 | +1.66 | ok | Gamma PDF. |

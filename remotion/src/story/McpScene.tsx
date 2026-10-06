@@ -2,6 +2,7 @@ import React from 'react';
 import { useVideoConfig } from 'remotion';
 import { C, FONT } from '../brand';
 import { ease, pop, ramp, useT } from '../lib/anim';
+import { XFADE } from './segments';
 import { Mark } from './Mark';
 import { BrandMark } from './Brands';
 import { rnd } from './kf';
@@ -22,7 +23,7 @@ export type McpText = {
 const INK = '#0d0d0d', GREY = '#8f8f8f', LINE = '#e5e5e5', SIDE = '#f9f9f9';
 const WIN = { x: 130, y: 96, w: 1110, h: 760 };
 const SIDE_W = 250;
-const PANEL = { x: 1320, y: 130, w: 470, h: 690 };
+const PANEL = { x: 1320, y: WIN.y, w: 470, h: WIN.h }; // as tall as the chat window beside it
 const GRID = { cols: 5, rows: 4, w: 70, h: 88, gx: 22, gy: 14 };
 const HITS = [1, 7, 13, 18]; // the papers the search finds (grid indices)
 
@@ -58,11 +59,9 @@ const NoteCard: React.FC<{ s: number; read: number; k: number }> = ({ s, read, k
 export const McpScene: React.FC<{ from: number; to: number; text: McpText }> = ({ from, to, text }) => {
   const t = useT();
   const { fps } = useVideoConfig();
-  if (t < from - 0.05 || t > to + 0.05) return null;
+  if (t < from - 0.05 || t > to + XFADE) return null; // the film crossfades it in and out (Scenes)
   const u = t - from;
   const L = to - from;
-  const inn = pop(t, from, fps, 200, 19);
-  const out = ramp(t, to - 0.22, to, 0, 1, ease.in);
   // beats inside the scene (seconds from its start), scaled to its length
   const k = Math.min(2, L / 3.7); // a longer slot plays every step slower, then holds on the answer
   const B = { type0: 0.15 * k, type1: 0.6 * k, send: 0.66 * k, search: 0.78 * k, papers: (0.78 + 0.45) * k, notes: (0.78 + 0.85) * k, done: (0.78 + 1.25) * k };
@@ -76,14 +75,13 @@ export const McpScene: React.FC<{ from: number; to: number; text: McpText }> = (
   const shown = Math.round(ramp(u, B.done + 0.02, B.done + 0.27, 0, 1, (x) => x) * text.answer.length);
   const chips = text.papers.map((_, i) => pop(t, from + B.done + 0.25 + i * 0.05, fps, 240, 19));
   // Gamma's side
-  const panel = pop(t, from + 0.12, fps, 200, 19);
   const scan = ramp(u, B.search, B.papers - 0.05, 0, 1, ease.inOut); // the search sweeps the grid
   const link = ramp(u, B.send, B.send + 0.18, 0, 1, ease.out);
   const notesIn = [0, 1, 2].map((i) => pop(t, from + B.notes + i * 0.07, fps, 230, 19));
   const shimmer = (u * 1.6) % 1;
   const mid = PANEL.y + PANEL.h / 2;
   return (
-    <div style={{ position: 'absolute', inset: 0, fontFamily: FONT, opacity: Math.min(1, inn * 1.5) * (1 - out), transform: `scale(${0.97 + 0.03 * inn})`, transformOrigin: '960px 470px' }}>
+    <div style={{ position: 'absolute', inset: 0, fontFamily: FONT, }}>
       {/* ---- ChatGPT desktop, light ---- */}
       <div style={{ position: 'absolute', left: WIN.x, top: WIN.y, width: WIN.w, height: WIN.h, borderRadius: 16, background: C.white, overflow: 'hidden', boxShadow: `0 28px 64px rgba(30,30,28,0.16), 0 0 0 1px ${LINE}`, display: 'flex' }}>
         <div style={{ width: SIDE_W, flex: 'none', background: SIDE, borderRight: `1px solid ${LINE}`, padding: '16px 14px', boxSizing: 'border-box' }}>
@@ -163,7 +161,7 @@ export const McpScene: React.FC<{ from: number; to: number; text: McpText }> = (
       </svg>
 
       {/* ---- Gamma at work ---- */}
-      <div style={{ position: 'absolute', left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h, borderRadius: 22, background: C.paper, boxShadow: `0 24px 56px rgba(30,30,28,0.16), 0 0 0 1px ${C.edge}`, overflow: 'hidden', transform: `scale(${0.9 + 0.1 * panel})`, opacity: Math.min(1, panel * 1.5) }}>
+      <div style={{ position: 'absolute', left: PANEL.x, top: PANEL.y, width: PANEL.w, height: PANEL.h, borderRadius: 22, background: C.paper, boxShadow: `0 24px 56px rgba(30,30,28,0.16), 0 0 0 1px ${C.edge}`, overflow: 'hidden' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '20px 24px', borderBottom: `1px solid ${C.edge}`, background: C.white }}>
           <Mark size={44} draw={1} />
           <div>

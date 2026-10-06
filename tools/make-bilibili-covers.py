@@ -1,4 +1,4 @@
-"""Build the two selected 1920 x 1080 Bilibili covers and PNG previews.
+"""Build the selected 1920 x 1080 Bilibili covers and PNG previews.
 
 Run: .venv/Scripts/python tools/make-bilibili-covers.py
 Dependencies: fonttools, resvg-py, Pillow.
@@ -6,6 +6,8 @@ Main SVGs outline their lettering for portable display; .editable.svg keeps text
 Brand paths reuse remotion/src/data/brands.json and public/brand/mark.svg.
 Third-party mark provenance: remotion/public/brand/LICENSE-simple-icons.md.
 Retained layouts: Gamma at the center of a ring; a three-icon ring = Gamma.
+The extra ring variant asks the headline as a question and drops the name;
+every cover also comes as a 1440 x 1080 (4:3) version, each with a PNG.
 """
 
 from functools import lru_cache
@@ -67,22 +69,22 @@ def logo(name, x, y, size, color=None):
             f'<path d="{data["d"]}" fill="{color or data["color"]}"/></svg>')
 
 
-def document(title, desc, elements):
-    return f'''<svg xmlns="{NS}" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+def document(title, desc, elements, width=1920):
+    return f'''<svg xmlns="{NS}" width="{width}" height="1080" viewBox="0 0 {width} 1080" role="img" aria-labelledby="title desc">
 <title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>
 <metadata>Gamma PDF cover concept. Vector artwork and editable text. Third-party marks are reused from the repository's Simple Icons assets.</metadata>
 {''.join(elements)}
 </svg>'''
 
 
-def ring_cover():
-    e = [rect(0, 0, 1920, 1080, PAPER),
-         text(108, 360, "读论文", 162, INK, 850),
-         text(108, 585, "最好用的", 181, "#ca8200", 850),
-         text(108, 810, "笔记软件", 181, INK, 850)]
+def ring_headline(question=False):
+    return [text(108, 360, "读论文", 162, INK, 850),
+            text(108, 585, "最好用的", 181, "#ca8200", 850),
+            text(108, 810, "笔记软件？" if question else "笔记软件", 181, INK, 850)]
 
-    cx, cy, radius = 1420, 542, 330
-    e.append(circle(cx, cy, radius, "none", 'stroke="#ded8cb" stroke-width="4"'))
+
+def ring_nodes(cx=1420, cy=542, radius=330):
+    e = [circle(cx, cy, radius, "none", 'stroke="#ded8cb" stroke-width="4"')]
     nodes = [("notion", -90, "#fff", INK),
              ("obsidian", 150, "#f0e9ff", "#7c3aed"),
              ("openai", 30, "#e6f3eb", "#163c30")]
@@ -95,21 +97,51 @@ def ring_cover():
         e.append(logo(brand, nx - 79, ny - 79, 158, ink))
 
     e += [rect(cx - 163, cy - 163, 326, 326, "#f4b52f", 73),
-          logo("gamma", cx - 152, cy - 152, 304),
-          text(cx, 977, "Gamma PDF", 63, INK, 850, "middle")]
+          logo("gamma", cx - 152, cy - 152, 304)]
+    return e
+
+
+def ring_cover(question=False):
+    e = [rect(0, 0, 1920, 1080, PAPER), *ring_headline(question), *ring_nodes()]
+    if question:
+        return document("读论文最好用的笔记软件？",
+                        "浅色封面，左侧为以问号结尾的三行标题，Notion、Obsidian 和 ChatGPT 沿圆环排列，Gamma 位于圆心。", e)
+    e.append(text(1420, 977, "Gamma PDF", 63, INK, 850, "middle"))
     return document("读论文最好用的笔记软件 — Gamma PDF",
                     "浅色封面，左侧为三行标题，Notion、Obsidian 和 ChatGPT 沿圆环排列，Gamma 位于圆心。", e)
 
 
-def circular_sum_cover():
-    e = [rect(0, 0, 1920, 1080, PAPER),
-         text(135, 290, "读论文", 150, INK, 850),
-         text(585, 290, "最好用的", 150, "#ca8200", 850),
-         text(1185, 290, "笔记软件", 150, INK, 850)]
+def group(elements, x, y, scale):
+    return f'<g transform="translate({x} {y}) scale({scale})">{"".join(elements)}</g>'
 
+
+def ring_cover_4x3(question=False):
+    # The 16:9 artwork on a diagonal: headline up left, ring down right.
+    ring = ring_nodes()
+    if not question:
+        ring.append(text(1420, 977, "Gamma PDF", 63, INK, 850, "middle"))
+    e = [rect(0, 0, 1440, 1080, PAPER),
+         group(ring_headline(question), 7.4, -8.8, 0.82),
+         group(ring, 15, 268 if question else 240, 0.76)]
+    if question:
+        return document("读论文最好用的笔记软件？",
+                        "4:3 浅色封面，左侧为以问号结尾的三行标题，Notion、Obsidian 和 ChatGPT 沿圆环排列，Gamma 位于圆心。",
+                        e, width=1440)
+    return document("读论文最好用的笔记软件 — Gamma PDF",
+                    "4:3 浅色封面，左上为三行标题，右下 Notion、Obsidian 和 ChatGPT 沿圆环排列，Gamma 位于圆心。",
+                    e, width=1440)
+
+
+def circular_headline():
+    return [text(135, 290, "读论文", 150, INK, 850),
+            text(585, 290, "最好用的", 150, "#ca8200", 850),
+            text(1185, 290, "笔记软件", 150, INK, 850)]
+
+
+def circular_body():
     # Only the three operands form the ring; the result stays outside it.
     cx, cy, radius = 600, 650, 230
-    e.append(circle(cx, cy, radius, "none", 'stroke="#ded8cb" stroke-width="4"'))
+    e = [circle(cx, cy, radius, "none", 'stroke="#ded8cb" stroke-width="4"')]
     nodes = [("notion", -150, "#fff", INK),
              ("obsidian", -30, "#f0e9ff", "#7c3aed"),
              ("openai", 90, "#e6f3eb", "#163c30")]
@@ -124,8 +156,22 @@ def circular_sum_cover():
           rect(1320, 434, 432, 432, "#f4b52f", 97),
           logo("gamma", 1335, 449, 402),
           text(1536, 977, "Gamma PDF", 63, INK, 850, "middle")]
+    return e
+
+
+def circular_sum_cover():
+    e = [rect(0, 0, 1920, 1080, PAPER), *circular_headline(), *circular_body()]
     return document("读论文最好用的笔记软件 — Gamma PDF",
                     "左侧 Notion、Obsidian、ChatGPT 沿圆环排列；中间为等号，右侧为 Gamma。标题和图标之间留有宽裕间距。", e)
+
+
+def circular_sum_cover_4x3():
+    e = [rect(0, 0, 1440, 1080, PAPER),
+         group(circular_headline(), 0, 81.5, 0.75),
+         group(circular_body(), -93.3, 88, 0.8)]
+    return document("读论文最好用的笔记软件 — Gamma PDF",
+                    "4:3 浅色封面，上方为一行标题；下方 Notion、Obsidian、ChatGPT 沿圆环排列，等号右侧为 Gamma。",
+                    e, width=1440)
 
 
 @lru_cache(maxsize=16)
@@ -177,18 +223,24 @@ def outline(svg):
 
 if __name__ == "__main__":
     covers = [("cover-b-ring-light", ring_cover),
-              ("cover-b-circular-clean-light", circular_sum_cover)]
+              ("cover-b-circular-clean-light", circular_sum_cover),
+              ("cover-b-ring-question", lambda: ring_cover(question=True)),
+              ("cover-b-ring-light-4x3", ring_cover_4x3),
+              ("cover-b-circular-clean-light-4x3", circular_sum_cover_4x3),
+              ("cover-b-ring-question-4x3", lambda: ring_cover_4x3(question=True))]
     for name, build in covers:
         editable = build()
         portable = outline(editable)
         (DEST / f"{name}.editable.svg").write_text(editable, "utf-8")
         target = DEST / f"{name}.svg"
         target.write_text(portable, "utf-8")
-        (PREVIEW / f"{name}.png").write_bytes(resvg_py.svg_to_bytes(svg_string=portable, skip_system_fonts=True))
+        png = resvg_py.svg_to_bytes(svg_string=portable, skip_system_fonts=True)
+        (DEST / f"{name}.png").write_bytes(png)
+        (PREVIEW / f"{name}.png").write_bytes(png)
         (PREVIEW / f"{name}.320.png").write_bytes(resvg_py.svg_to_bytes(svg_string=portable, width=320, skip_system_fonts=True))
         print(target.relative_to(ROOT))
     # Actual thumbnail size: inspect these alongside the full-resolution covers.
-    contact = Image.new("RGB", (688, 228), "#e9e6de")
+    contact = Image.new("RGB", (16 + 336 * len(covers), 288), "#e9e6de")
     for i, (name, _) in enumerate(covers):
         with Image.open(PREVIEW / f"{name}.320.png") as thumb:
             contact.paste(thumb.convert("RGB"), (16 + i * 336, 24))

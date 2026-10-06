@@ -2,6 +2,7 @@ import React from 'react';
 import { useVideoConfig } from 'remotion';
 import { C, FONT, SHADOW } from '../brand';
 import { ease, pop, ramp, useT } from '../lib/anim';
+import { XFADE } from './segments';
 import { Mark } from './Mark';
 import { AppName, AppTile, FormatIcon, FormatName } from './Brands';
 
@@ -18,9 +19,7 @@ export type Format = { kind: FormatName; label: string };
 export const Connections: React.FC<{ from: number; to: number; labels: ConnLabels; formats: Format[] }> = ({ from, to, labels, formats }) => {
   const t = useT();
   const { fps } = useVideoConfig();
-  if (t < from - 0.05 || t > to + 0.05) return null;
-  const out = ramp(t, to - 0.2, to, 0, 1, ease.in);
-  const hub = pop(t, from, fps, 230, 19);
+  if (t < from - 0.05 || t > to + XFADE) return null; // the film crossfades it in and out (Scenes); the hub and the apps are there from its first frame
   // port: where a thread meets the hub's edge (dy from its centre), so two threads on one side don't share an end
   const nodes: Node[] = [
     { app: 'zotero', label: labels.zotero, x: 430, y: 290, both: true, port: -44 },
@@ -29,7 +28,7 @@ export const Connections: React.FC<{ from: number; to: number; labels: ConnLabel
     { app: 'notion', label: labels.notion, x: 1490, y: 540, both: false, port: 44 },
   ];
   return (
-    <div style={{ position: 'absolute', inset: 0, fontFamily: FONT, opacity: 1 - out }}>
+    <div style={{ position: 'absolute', inset: 0, fontFamily: FONT }}>
       <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
         {nodes.map((n, i) => {
           const draw = ramp(t, from + 0.12 + i * 0.05, from + 0.42 + i * 0.05, 0, 1, ease.out); // fast, then it all holds
@@ -53,15 +52,14 @@ export const Connections: React.FC<{ from: number; to: number; labels: ConnLabel
         })}
       </svg>
       {nodes.map((n, i) => {
-        const s = pop(t, from + 0.04 + i * 0.05, fps, 240, 19);
         return (
-          <div key={n.label} style={{ position: 'absolute', left: n.x - 140, top: n.y - TILE_R, width: 280, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, transformOrigin: `140px ${TILE_R}px`, transform: `scale(${0.7 + 0.3 * s})`, opacity: Math.min(1, s * 1.5) }}>
+          <div key={n.label} style={{ position: 'absolute', left: n.x - 140, top: n.y - TILE_R, width: 280, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 2 * TILE_R, height: 2 * TILE_R, borderRadius: 30, boxShadow: SHADOW, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><AppTile app={n.app} size={2 * TILE_R} /></div>
             <div style={{ fontSize: 30, fontWeight: 600, color: C.ink, whiteSpace: 'nowrap' }}>{n.label}{!n.both && <span style={{ fontSize: 22, fontWeight: 500, color: C.muted }}> · {labels.importOnly}</span>}</div>
           </div>
         );
       })}
-      <div style={{ position: 'absolute', left: HUB.x - HUB_R, top: HUB.y - HUB_R, width: 2 * HUB_R, height: 2 * HUB_R, borderRadius: 48, background: C.white, boxShadow: SHADOW, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.7 + 0.3 * hub})` }}>
+      <div style={{ position: 'absolute', left: HUB.x - HUB_R, top: HUB.y - HUB_R, width: 2 * HUB_R, height: 2 * HUB_R, borderRadius: 48, background: C.white, boxShadow: SHADOW, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <Mark size={140} draw={1} />
       </div>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 742, display: 'flex', justifyContent: 'center', gap: 16 }}>

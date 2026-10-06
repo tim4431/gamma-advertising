@@ -1,6 +1,6 @@
 // F10 ipad-page: the "Rabi oscillations" notes page on an iPad held landscape
 // (1194 x 834 CSS at 2x, touch, iPad Safari's desktop-class UA), Notes alone
-// (a page without a PDF fills the centre; Chat is closed), interface 125%.
+// (a page without a PDF fills the centre; Chat is closed), interface 100%.
 // A finger tap under the last equation starts a new block, `/note` opens the
 // slash menu at "Handwritten note", a tap on it turns the block into a sheet
 // of paper among the notes, and a real PEN (CDP Input.dispatchMouseEvent,
@@ -23,10 +23,11 @@ import {
 
 const OUT = path.join(PROJECT, 'footage/f10-ipad-page');
 const INSPECT = process.argv.includes('--inspect');
-// 125%, not 130%: at 130% the new block's caret sits ~10 px too low for the
-// bare "/" menu (360 px tall) to fit under it, so it flips over the page's
-// title and jumps back under the caret once "/note" filters it.
-const UI_SCALE = process.env.F10_UI_SCALE || '1.25';
+// 100%: the iPad editing bar (a touch strip above the keyboard) takes the screen's
+// foot, and at 110% or more the bare "/" menu (400 px tall at 125%) no longer fits
+// under the new block's caret: it flips over the page and jumps back under the caret
+// once "/note" filters it.
+const UI_SCALE = process.env.F10_UI_SCALE || '1.0';
 const TITLE = 'Rabi oscillations';
 export const BLOCKS = [
   'A **two-level atom** driven on resonance undergoes ==Rabi oscillations==.',
@@ -218,7 +219,7 @@ async function main() {
     await when('slash_menu', async () => (await item.count()) && (await item.locator('.slashMenuLabel').innerText()) === 'Handwritten note');
     framing.slash_menu = plain(await page.locator('.slashMenu').boundingBox());
     framing.slash_item = plain(await item.boundingBox());
-    for (const k of ['slash_open', 'slash_menu']) if (framing[k].y < framing.new_block.y + framing.new_block.height - 30) throw new Error(`The ${k} menu opened above the caret`);
+    for (const k of ['slash_open', 'slash_menu']) if (framing[k].y < framing.new_block.y + framing.new_block.height - 30) throw new Error(`The ${k} menu opened above the caret: ${JSON.stringify({ menu: framing[k], block: framing.new_block })}`);
     await page.waitForTimeout(320);
     const ib = framing.slash_item;
     marks.pick = at();

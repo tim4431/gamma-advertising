@@ -4,22 +4,22 @@
   "height": 900,
   "scale": 2,
   "marks": {
-    "start": 0.053,
-    "menu_open": 1.861,
-    "import_dialog": 3.047,
-    "next": 5.549,
-    "choose": 7.629,
-    "file_set": 7.647,
-    "review_ready": 8.249,
-    "import_click": 9.699,
-    "import_done": 11.555,
-    "done_click": 13.86,
-    "library": 15.084,
-    "paper_click": 15.987,
-    "page_open": 16.315,
-    "pdf_open": 16.746,
-    "notes_visible": 16.758,
-    "end": 20.105
+    "start": 0.048,
+    "menu_open": 1.858,
+    "import_dialog": 3.045,
+    "next": 5.532,
+    "choose": 7.625,
+    "file_set": 7.644,
+    "review_ready": 8.436,
+    "import_click": 9.908,
+    "import_done": 13.323,
+    "done_click": 15.62,
+    "library": 16.88,
+    "paper_click": 17.791,
+    "page_open": 18.076,
+    "pdf_open": 18.48,
+    "notes_visible": 18.49,
+    "end": 21.823
   },
   "framing": {
     "view_button": {
@@ -105,7 +105,7 @@
       "x": 1101.2,
       "y": 218.5,
       "width": 288.8,
-      "height": 234
+      "height": 357.4
     },
     "pdf_page": {
       "x": 0.1,
@@ -133,22 +133,22 @@
     ],
     "folders": "\"<!doctype html>\\r\\n<html lang=\\\"en\\\">\\r\\n  <head>\\r\\n    <meta charset=\\\"UTF-8\\\" />\\r\\n    <!-- No browser zoom: the app has its own pinch-zoom on the PDF, and a\\r\\n         zoomed-in page puts the toolbars out of reach. -->\\r\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover\\\" />\\r\\n    <link rel=\\\"icon\\\" type=\\\"",
     "paper": {
-      "id": "fjohaKAFSucm",
-      "url": "/?block=fjohaKAFSucm&ws=VWZM-tSangs1",
+      "id": "z5zNHQTtYWrA",
+      "url": "/?block=z5zNHQTtYWrA&ws=_13MV1K58fe8",
       "highlights": [
         {
           "color": "rgba(255, 212, 0, 0.45)",
-          "quote": "",
+          "quote": "universal two- and three-qubit entangling gates",
           "comment": "Two- and three-qubit gates on one platform."
         },
         {
           "color": "rgba(95, 178, 54, 0.45)",
-          "quote": "",
+          "quote": "a novel, fast protocol involving only global coupling of two qubits to Rydberg states",
           "comment": "Only global pulses: no single-atom addressing."
         },
         {
           "color": "rgba(46, 168, 228, 0.45)",
-          "quote": "",
+          "quote": "the three-qubit Toffoli gate",
           "comment": "Two controls constrain one target at once."
         }
       ],
@@ -158,8 +158,8 @@
   },
   "frames": {
     "dir": "frames",
-    "count": 601,
-    "first": 0.083331787109375,
-    "last": 17.4928720703125
+    "count": 646,
+    "first": 0.07325,
+    "last": 19.321815185546875
   }
 }

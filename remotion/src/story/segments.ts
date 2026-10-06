@@ -22,18 +22,18 @@ export const activeSeg = (segs: Seg[], t: number, kinds: SegKind[]) => segs.find
 const MOVE = 0.45; // a camera move: quick and decisive, cubic in-out; between moves the camera holds still
 const cubic = Easing.inOut(Easing.cubic);
 
-// One picture gives way to the next with the camera still: no zoom while they cross. Card to card, the camera first
-// eases (on the outgoing shot) to the incoming shot's first framing, then the two crossfade.
-export const XFADE = 0.6; // card-to-card crossfade
-export const FADE = 0.45; // a card, a device or a scene fading in or out next to another kind
+// One picture gives way to the next with no camera move before, during or after: each shot keeps its own framing while
+// they crossfade (the camera cuts to the incoming shot's framing; StoryFilm holds the outgoing one in its own). A cut inside
+// a take (a cam key with `jump`) crossfades too, from its last frame held.
+export const XFADE = 0.5; // every cut: a 0.5 s crossfade (the outgoing shot plays on under the incoming one)
 
 export const prevSeg = (segs: Seg[], s: Seg) => segs.find((p) => Math.abs(p.end - s.at) < 1e-3) ?? null;
 export const nextSeg = (segs: Seg[], s: Seg) => segs.find((p) => Math.abs(p.at - s.end) < 1e-3) ?? null;
-const lastCam = (s: Seg) => (s.cam?.length ? s.cam[s.cam.length - 1].c : HOME);
+export const lastCam = (s: Seg) => (s.cam?.length ? s.cam[s.cam.length - 1].c : HOME);
 
-/** Camera keys for the card segments: each shot holds its framing; before a cut from another card shot the camera eases
- *  (on the outgoing shot, ending as the crossfade starts) to the incoming shot's first framing and holds still through the
- *  crossfade (see StoryFilm); any move within a shot is one short eased move. */
+/** Camera keys for the card segments: each shot holds its framing; a cut from another card shot is a camera cut to the
+ *  incoming shot's first framing (the outgoing shot keeps its own through the crossfade, see StoryFilm); any move within a
+ *  shot is one short eased move. */
 export const camKeys = (segs: Seg[]): Key[] => {
   const keys: Key[] = [{ t: 0, ...HOME }];
   for (const s of segs) {
@@ -41,11 +41,7 @@ export const camKeys = (segs: Seg[]): Key[] => {
     const cams = s.cam?.length ? s.cam : [{ dt: 0, c: HOME }];
     const prev = prevSeg(segs, s);
     if (s.glide) keys.push({ t: s.at, ...cams[0].c, e: cubic });
-    else if (prev?.kind === 'card') {
-      const lastAt = prev.at + (prev.cam?.length ? prev.cam[prev.cam.length - 1].dt : 0);
-      keys.push({ t: Math.max(s.at - MOVE, lastAt + 0.05), ...lastCam(prev), e: cubic });
-      keys.push({ t: s.at, ...cams[0].c, e: cubic });
-    } else keys.push({ t: s.at, ...cams[0].c, jump: true });
+    else keys.push({ t: s.at, ...cams[0].c, jump: true });
     for (let i = 1; i < cams.length; i++) {
       if (cams[i].jump) { keys.push({ t: s.at + cams[i].dt, ...cams[i].c, jump: true }); continue; } // a cut inside the take
       keys.push({ t: s.at + cams[i].dt - MOVE, ...cams[i - 1].c, e: cubic }); // hold until the move starts
@@ -204,18 +200,17 @@ export const takeZoteroImport = (len: number): Pick<Seg, 'shot' | 'edit' | 'cam'
     cam: [
       { dt: 0, c: z(pad(dlg, 20, 20), 0.95, 1.2) },
       { dt: tLib, c: z({ x: 0, y: 186, width: 1440, height: 400 }, 0.96, 1.3), jump: true },
-      { dt: tOpen, c: HOME, jump: true },
-      { dt: tOpen + 0.75, c: z(pad(page, 30, 30), 0.95, 1.3) }, // the highlights on the abstract and the notes with their comments
+      { dt: tOpen, c: z(pad(page, 30, 30), 0.95, 1.3), jump: true }, // the highlights on the abstract and the notes with their comments
     ].filter((k) => k.dt < len),
   };
 };
 
 /** Edit together on the iPad (f15, f8's take recorded there): a finger sizes the pasted picture while Maya and Sam type;
- *  the whole take at its own speed, its last frame held. Null until the take exists. */
+ *  from just before the peers start typing, at its own speed, its last frame held. Null until the take exists. */
 export const takeCollabIpad = (at: number, end: number): Seg | null => {
   const s = 'f15-collab-ipad';
   if (!has(s)) return null;
-  const start = m(s, 'start', 0.07), last = m(s, 'end', 4.89);
+  const start = Math.max(m(s, 'start', 0.07), m(s, 'peer_typing', 0.42) - 0.1), last = m(s, 'end', 4.89);
   return { kind: 'ipad', shot: s, at, end, edit: [{ dt: 0, src: start + 0.05 }, { dt: last - start - 0.05, src: last - 0.02, hold: true }] };
 };
 
@@ -309,13 +304,13 @@ export const takeAiDemo = (len: number, P: AiPace = AI_PACE): Pick<Seg, 'shot' |
     shot: s,
     edit,
     cam: [
-      { dt: 0, c: HOME }, // from the bridge, which grows into the card at its normal framing
-      // the figure and the chat, its composer clear of the caption (the question types there)
-      { dt: lead + 0.5, c: clearCaption(z(union(fig, { x: 794, y: 300, width: 646, height: 600 }), 0.95, 1.25), composer) },
+      // the figure and the chat from the first frame (held through the lead), its composer clear of the caption
+      { dt: 0, c: clearCaption(z(union(fig, { x: 794, y: 300, width: 646, height: 600 }), 0.95, 1.25), composer) },
       { dt: t.cite1 + 0.5, c: z(pad(passage, 90, 70), 0.75, 2.2) }, // after the click: onto the cited passage
       { dt: t.partB, c: clearCaption(z(pad(union(claim, chip), 30, 40), 0.95, 1.3), composer), jump: true }, // the highlight and the chat, together
-      { dt: t.send2 + 0.45, c: clearCaption(z(chatLow, 0.95, 1.5), composer - 40) }, // onto the chat: the agent's steps, then its answer
-      { dt: t.expand + 1.3, c: clearCaption(z(pad(chatEnd, 10, 10), 0.95, 1.5), chatEnd.y + chatEnd.height + 8) },
+      // onto the chat: the agent's steps, its answer, then every step expanded; framed once for all of it, so the camera
+      // holds still through "every step is visible" and into the cut
+      { dt: t.send2 + 0.45, c: clearCaption(z(union(chatLow, pad(chatEnd, 10, 10)), 0.95, 1.5), Math.max(composer - 40, chatEnd.y + chatEnd.height + 8)) },
     ],
     times: t,
   };

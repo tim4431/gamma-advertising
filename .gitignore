@@ -28,3 +28,5 @@ workspace.json
 footage/*/cache/
 # local TTS (F5-TTS) env: tools/tts-f5.py
 .venv-tts/
+# local TTS model environments and repos (Qwen3-TTS, VoxCPM2, IndexTTS2)
+.tts/

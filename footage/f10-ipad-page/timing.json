@@ -4,85 +4,85 @@
   "height": 834,
   "scale": 2,
   "marks": {
-    "start": 0.187,
-    "tap": 0.691,
-    "type_start": 0.921,
-    "pick": 1.636,
-    "draw_start": 2.024,
-    "draw_end": 4.122,
-    "new_block": 0.759,
-    "slash_open": 0.967,
-    "slash_menu": 1.303,
-    "sheet": 1.703,
-    "end": 5.122
+    "start": 0.184,
+    "tap": 0.688,
+    "type_start": 0.916,
+    "pick": 1.622,
+    "draw_start": 2.03,
+    "draw_end": 4.106,
+    "new_block": 0.739,
+    "slash_open": 0.958,
+    "slash_menu": 1.293,
+    "sheet": 1.674,
+    "end": 5.106
   },
   "framing": {
     "equations": {
       "x": 30,
-      "y": 136.8,
+      "y": 121.5,
       "width": 1142,
-      "height": 272
+      "height": 222.2
     },
     "katex": [
       {
         "x": 62,
-        "y": 212.9,
-        "width": 1077,
-        "height": 46.5
+        "y": 184.3,
+        "width": 1082,
+        "height": 37.2
       },
       {
         "x": 62,
-        "y": 338.7,
-        "width": 1077,
-        "height": 68.1
+        "y": 287.2,
+        "width": 1082,
+        "height": 54.4
       }
     ],
     "tail": {
       "x": 12,
-      "y": 409.7,
+      "y": 344.7,
       "width": 1160,
       "height": 48
     },
     "notes": {
       "x": 0,
-      "y": 53,
+      "y": 47,
       "width": 1194,
-      "height": 781
+      "height": 787
     },
     "new_block": {
       "x": 30,
-      "y": 409.7,
+      "y": 344.7,
       "width": 1142,
-      "height": 50.2
+      "height": 40.8
     },
     "slash_open": {
       "x": 62,
-      "y": 461.2,
-      "width": 441.8,
-      "height": 360
+      "y": 376,
+      "width": 320,
+      "height": 400
     },
     "slash_menu": {
       "x": 62,
-      "y": 461.2,
-      "width": 441.8,
-      "height": 192.5
+      "y": 387.2,
+      "width": 320,
+      "height": 195
     },
     "slash_item": {
       "x": 66,
-      "y": 465.2,
-      "width": 433.8,
-      "height": 38
+      "y": 391.2,
+      "width": 312,
+      "height": 40
     },
     "sheet": {
-      "x": 154,
-      "y": 458.5,
+      "x": 156.5,
+      "y": 385.1,
       "width": 892.9,
       "height": 1262.8
     },
     "plot": {
       "origin": [
-        252,
-        707.5
+        254.5,
+        634.1
       ],
       "size": [
         560,
@@ -90,25 +90,25 @@
       ]
     },
     "ink": {
-      "x": 244.8,
-      "y": 487.3,
+      "x": 247.3,
+      "y": 413.9,
       "width": 584.3,
       "height": 226.3
     },
     "ink_points": {
-      "x": 246,
-      "y": 488.5,
+      "x": 248.5,
+      "y": 415.1,
       "width": 582,
       "height": 224
     }
   },
   "verified": {
-    "pageId": "OCBhcVKKAytu",
+    "pageId": "hRtMug_wtDmS",
     "title": "Rabi oscillations",
     "blocks": 4,
     "blocksMatch": true,
     "katex": 2,
-    "sheetBlock": "mSbYRPqCg_3J",
+    "sheetBlock": "UFOrn8Lp9MhQ",
     "sheetPaper": {
       "width": 595.28,
       "height": 841.89,
@@ -146,12 +146,12 @@
     "reload": true,
     "strokesAfterReload": 3,
     "katexAfterReload": 2,
-    "uiScale": 1.25,
+    "uiScale": 1,
     "frameSize": [
       2388,
       1668
     ],
-    "frames": 295,
+    "frames": 292,
     "layout": "iPad landscape: the notes page alone, full width (no PDF, Chat closed)"
   }
 }

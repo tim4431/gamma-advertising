@@ -4,92 +4,92 @@
  "height": 834,
  "scale": 2,
  "marks": {
-  "start": 0.068,
-  "peer_typing": 0.419,
-  "peer_text_visible": 0.65,
-  "paste": 0.772,
-  "picture_visible": 0.88,
-  "commit": 1.305,
-  "rendered": 1.318,
-  "sam_typing": 1.721,
-  "sam_text_visible": 1.95,
-  "resize_start": 1.975,
-  "resize_end": 3.316,
-  "peers_typed": 4.878,
-  "end": 4.893
+  "start": 0.058,
+  "peer_typing": 0.422,
+  "peer_text_visible": 0.637,
+  "paste": 0.776,
+  "picture_visible": 0.86,
+  "commit": 1.281,
+  "rendered": 1.293,
+  "sam_typing": 1.736,
+  "resize_start": 1.921,
+  "sam_text_visible": 2.054,
+  "resize_end": 3.256,
+  "peers_typed": 4.856,
+  "end": 4.858
  },
  "framing": {
   "presence": {
    "x": 22,
-   "y": 103,
-   "width": 1083,
-   "height": 25
+   "y": 91.5,
+   "width": 1096,
+   "height": 20
   },
   "peer_block": {
    "x": 30,
-   "y": 319.3,
+   "y": 271,
    "width": 1142,
-   "height": 50.2
+   "height": 40.8
   },
   "peer_block_sam": {
    "x": 30,
-   "y": 216.9,
+   "y": 187.5,
    "width": 1142,
-   "height": 50.2
+   "height": 40.8
   },
   "picture_pasted": {
-   "x": 250.5,
-   "y": 391.5,
+   "x": 253,
+   "y": 329.8,
    "width": 700,
    "height": 360
   },
   "picture_initial": {
-   "x": 250.5,
-   "y": 391.5,
+   "x": 253,
+   "y": 329.8,
    "width": 700,
    "height": 360
   },
   "handle_start": {
-   "x": 947.5,
-   "y": 550.5,
+   "x": 950,
+   "y": 488.8,
    "width": 6,
    "height": 42
   },
   "handle_end": {
-   "x": 797.5,
-   "y": 473.4,
+   "x": 800,
+   "y": 411.6,
    "width": 6,
    "height": 42
   },
   "picture": {
-   "x": 400.5,
-   "y": 394.5,
+   "x": 403,
+   "y": 332.8,
    "width": 400,
    "height": 205.7
   },
   "block": {
    "x": 30,
-   "y": 370.5,
+   "y": 312.8,
    "width": 1142,
-   "height": 241.9
+   "height": 236.5
   },
   "page": {
    "x": 30,
-   "y": 165.8,
+   "y": 145.5,
    "width": 1142,
-   "height": 446.6
+   "height": 403.7
   }
  },
  "verified": {
-  "device": "iPad landscape, touch, interface 1.25",
-  "pageId": "E_sWrgZn3gYc",
+  "device": "iPad landscape, touch, interface 1.0",
+  "pageId": "SFa6VaV1R4KD",
   "workspace": "Quantum lab (shared; Alex owner, Maya + Sam editors)",
   "camera": "Alex",
   "peers": [
    "Maya",
    "Sam"
   ],
-  "pictureBlock": "7z0btJrZHVcF",
+  "pictureBlock": "ingMsa4F44bE",
   "content": "![|400](/api/uploads/10a6b8af4352a0122879688b.png)",
   "storedWidth": 400,
   "draggedWidth": 400,

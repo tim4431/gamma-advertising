@@ -4,21 +4,21 @@
  "height": 900,
  "scale": 2,
  "marks": {
-  "start": 0.207,
-  "type_start": 0.86,
-  "eq_typed": 6.019,
-  "eq_rendered": 6.622,
-  "caption_typed": 7.993,
-  "ask_start": 10.635,
-  "ask_typed": 12.564,
-  "ask_sent": 13.036,
-  "allowed": 17.386,
-  "autocomplete_1": 1.508,
-  "slide_pasted": 9.718,
-  "approval": 15.131,
-  "inserted": 17.521,
-  "answered": 19.329,
-  "end": 20.529
+  "start": 0.205,
+  "type_start": 0.858,
+  "eq_typed": 5.946,
+  "eq_rendered": 6.555,
+  "caption_typed": 7.801,
+  "ask_start": 10.421,
+  "ask_typed": 12.317,
+  "ask_sent": 12.793,
+  "allowed": 17.137,
+  "autocomplete_1": 1.479,
+  "slide_pasted": 9.493,
+  "approval": 14.994,
+  "inserted": 17.275,
+  "answered": 19.071,
+  "end": 20.271
  },
  "framing": {
   "chat": {
@@ -84,7 +84,7 @@
  },
  "verified": {
   "modelLabel": "scripted-notes",
-  "pageId": "TBMeVxdkqsec",
+  "pageId": "uLWs2Xz1GMfq",
   "title": "Rabi oscillations",
   "blocks": [
    "A **two-level atom** driven on resonance undergoes ==Rabi oscillations==.",
@@ -97,7 +97,7 @@
   "caption": true,
   "insertedLatex": true,
   "insertedAfterCaption": true,
-  "insertedBlockId": "b_pD3CH-jm5S",
+  "insertedBlockId": "fBNRRJunD9Rl",
   "topLevelBlocks": 4,
   "picks": [
    "\\frac{}{}",
@@ -108,7 +108,7 @@
   "chipText": "Excited-state population, from the lecture slide:",
   "approvalText": "Approval needed · Edit note blocks\nAdd a note to “Rabi oscillations”\n$$P_e(t)=\\frac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\left(\\frac{\\sqrt{\\Omega^2+\\Delta^2}}{2}t\\right)$$\nAllow once\nAllow in this chat\nAlways allow\nDon't allow",
   "pastedPicture": {
-   "slide": "d:/Codes/Github/gamma/artifacts/readme-media/agentic-notes/rabi-slide.png",
+   "slide": "D:/Codes/Github/gamma/artifacts/readme-media/agentic-notes/rabi-slide.png",
    "slideSize": [
     1140,
     300
@@ -120,9 +120,9 @@
   },
   "request": {
    "prompt": "Add this equation under the block I'm on, as display math.",
-   "page_id": "TBMeVxdkqsec",
-   "focus_block_id": "n3DgNT1M-gP8",
-   "model": "n8Rj8usl:scripted-notes",
+   "page_id": "uLWs2Xz1GMfq",
+   "focus_block_id": "bLBfuqIOo934",
+   "model": "cynwzcG4:scripted-notes",
    "images": [
     {
      "type": "image/png",
@@ -139,8 +139,8 @@
     {
      "toolTurns": 0,
      "tools": 15,
-     "pageId": "TBMeVxdkqsec",
-     "cursorId": "n3DgNT1M-gP8",
+     "pageId": "uLWs2Xz1GMfq",
+     "cursorId": "bLBfuqIOo934",
      "cursorText": "Excited-state population, from the lecture slide:",
      "images": [
       {
@@ -151,8 +151,8 @@
      "toolCall": {
       "name": "create_block",
       "arguments": {
-       "parent_id": "TBMeVxdkqsec",
-       "after_id": "n3DgNT1M-gP8",
+       "parent_id": "uLWs2Xz1GMfq",
+       "after_id": "bLBfuqIOo934",
        "content": "$$P_e(t)=\\frac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\left(\\frac{\\sqrt{\\Omega^2+\\Delta^2}}{2}t\\right)$$"
       }
      },
@@ -161,8 +161,8 @@
     {
      "toolTurns": 1,
      "tools": 15,
-     "pageId": "TBMeVxdkqsec",
-     "cursorId": "n3DgNT1M-gP8",
+     "pageId": "uLWs2Xz1GMfq",
+     "cursorId": "bLBfuqIOo934",
      "cursorText": "Excited-state population, from the lecture slide:",
      "images": [
       {
@@ -171,7 +171,7 @@
       }
      ],
      "toolResults": [
-      "ok — created block [b_pD3CH-jm5S]"
+      "ok — created block [fBNRRJunD9Rl]"
      ],
      "reply": "Added the display-math equation under “Excited-state population, from the lecture slide:” — the generalized Rabi formula from your slide."
     }
@@ -184,21 +184,21 @@
     {
      "tool": "create_block",
      "args": {
-      "parent_id": "TBMeVxdkqsec",
-      "after_id": "n3DgNT1M-gP8",
+      "parent_id": "uLWs2Xz1GMfq",
+      "after_id": "bLBfuqIOo934",
       "content": "$$P_e(t)=\\frac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\left(\\frac{\\sqrt{\\Omega^2+\\Delta^2}}{2}t\\right)$$"
      },
      "error": false,
      "summary": "Added a note in “Rabi oscillations”",
-     "block_id": "b_pD3CH-jm5S"
+     "block_id": "fBNRRJunD9Rl"
     }
    ]
   },
   "toolCall": {
    "name": "create_block",
    "args": {
-    "parent_id": "TBMeVxdkqsec",
-    "after_id": "n3DgNT1M-gP8",
+    "parent_id": "uLWs2Xz1GMfq",
+    "after_id": "bLBfuqIOo934",
     "content": "$$P_e(t)=\\frac{\\Omega^2}{\\Omega^2+\\Delta^2}\\sin^2\\left(\\frac{\\sqrt{\\Omega^2+\\Delta^2}}{2}t\\right)$$"
    }
   },
@@ -212,13 +212,13 @@
    "protocol": "openai",
    "model": "scripted-notes",
    "base_url": "scripted model (127.0.0.1)",
-   "test": "ok, 14 ms"
+   "test": "ok, 39 ms"
   },
   "uiScale": 1.3,
   "diagnostics": {
    "steps": [
     {
-     "t": 0.86,
+     "t": 0.858,
      "op": "type",
      "arg": "$"
     },
@@ -228,162 +228,162 @@
      "arg": "$"
     },
     {
-     "t": 1.138,
+     "t": 1.131,
      "op": "pause",
      "arg": 120
     },
     {
-     "t": 1.268,
+     "t": 1.253,
      "op": "type",
      "arg": "H = \\fr"
     },
     {
-     "t": 1.52,
+     "t": 1.513,
      "op": "pick",
      "arg": "\\frac{}{}"
     },
     {
-     "t": 1.76,
+     "t": 1.747,
      "op": "type",
      "arg": "\\hbar\\Om"
     },
     {
-     "t": 2.051,
+     "t": 2.038,
      "op": "pick",
      "arg": "\\Omega"
     },
     {
-     "t": 2.288,
+     "t": 2.261,
      "op": "key",
      "arg": "Tab"
     },
     {
-     "t": 2.457,
+     "t": 2.407,
      "op": "type",
      "arg": "2"
     },
     {
-     "t": 2.489,
+     "t": 2.439,
      "op": "key",
      "arg": "Tab"
     },
     {
-     "t": 2.653,
+     "t": 2.606,
      "op": "type",
      "arg": "\\left("
     },
     {
-     "t": 2.884,
+     "t": 2.839,
      "op": "type",
      "arg": "|e\\rang"
     },
     {
-     "t": 3.133,
+     "t": 3.078,
      "op": "pick",
      "arg": "\\rangle"
     },
     {
-     "t": 3.376,
+     "t": 3.308,
      "op": "type",
      "arg": "\\lang"
     },
     {
-     "t": 3.551,
+     "t": 3.462,
      "op": "pick",
      "arg": "\\langle"
     },
     {
-     "t": 3.785,
+     "t": 3.69,
      "op": "type",
      "arg": " g| + |g\\rangle\\langle e|"
     },
     {
-     "t": 4.642,
+     "t": 4.562,
      "op": "key",
      "arg": "Tab"
     },
     {
-     "t": 4.807,
+     "t": 4.714,
      "op": "type",
      "arg": " - \\hbar\\Delta|e\\rangle\\langle e|"
     }
    ]
   },
   "capture": {
-   "frames": 1131,
-   "fps": 54.6,
-   "maxGap": 0.047,
-   "typingMaxGap": 0.047,
+   "frames": 1173,
+   "fps": 57.4,
+   "maxGap": 0.042,
+   "typingMaxGap": 0.042,
    "windows": {
     "start→type_start": {
-     "fps": 59.7,
-     "maxGap": 0.034
+     "fps": 58.2,
+     "maxGap": 0.032
     },
     "type_start→autocomplete_1": {
-     "fps": 52.5,
-     "maxGap": 0.047
+     "fps": 56.4,
+     "maxGap": 0.034
     },
     "autocomplete_1→eq_typed": {
-     "fps": 55.2,
+     "fps": 58.7,
      "maxGap": 0.042
     },
     "eq_typed→eq_rendered": {
-     "fps": 54.7,
-     "maxGap": 0.034
+     "fps": 57.5,
+     "maxGap": 0.035
     },
     "eq_rendered→caption_typed": {
-     "fps": 56.9,
+     "fps": 57,
      "maxGap": 0.035
     },
     "caption_typed→slide_pasted": {
-     "fps": 55.7,
-     "maxGap": 0.04
+     "fps": 59.1,
+     "maxGap": 0.031
     },
     "slide_pasted→ask_typed": {
-     "fps": 56.2,
+     "fps": 58.4,
      "maxGap": 0.039
     },
     "ask_typed→ask_sent": {
-     "fps": 53,
-     "maxGap": 0.038
+     "fps": 58.8,
+     "maxGap": 0.024
     },
     "ask_sent→approval": {
-     "fps": 53.5,
-     "maxGap": 0.046
+     "fps": 58.2,
+     "maxGap": 0.032
     },
     "approval→allowed": {
-     "fps": 51.9,
+     "fps": 55.5,
      "maxGap": 0.04
     },
     "allowed→inserted": {
-     "fps": 59.3,
-     "maxGap": 0.021
+     "fps": 58,
+     "maxGap": 0.022
     },
     "inserted→answered": {
-     "fps": 53.7,
-     "maxGap": 0.042
+     "fps": 55.1,
+     "maxGap": 0.038
     },
     "answered→end": {
-     "fps": 50,
-     "maxGap": 0.04
+     "fps": 51.7,
+     "maxGap": 0.038
     }
    }
   },
   "contactTimes": [
    0.41,
-   1.59,
-   3.7,
-   6.02,
-   6.77,
-   8.04,
-   9.92,
-   12.61,
-   14.08,
-   15.53,
-   17.44,
-   17.67,
-   19.43,
-   20.48
+   1.56,
+   3.66,
+   5.95,
+   6.71,
+   7.85,
+   9.69,
+   12.37,
+   13.89,
+   15.39,
+   17.19,
+   17.42,
+   19.17,
+   20.22
   ],
   "problems": [],
   "ok": true
