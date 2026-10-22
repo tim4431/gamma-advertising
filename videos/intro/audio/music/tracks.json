@@ -1,0 +1,14 @@
+{
+ "_note": "\"Minimal Piano\" by leberch (Pixabay), 84.0 s, 72.5 bpm: 12 of its beats (23.955-33.888 s, two places that sound alike, chroma 0.99) play twice, 93.97 s in all, so its own close falls under the film's fade-out (90.2-92); brought to -15.1 LUFS over the film, the level its first track (HOYO-MiX's \"Caged Wings\", up to v14) had.",
+ "film": 92.0,
+ "tracks": {
+  "piano": {
+   "src": "leberch-minimal-piano-590996.mp3",
+   "repeat": [
+    23.955,
+    33.888
+   ],
+   "lufs": -15.1
+  }
+ }
+}

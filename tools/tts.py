@@ -3,7 +3,7 @@ VO track, word timings and a loudness envelope for Remotion. Two engines:
 edge-tts (--engine edge, the default: --voice a Microsoft voice) and IndexTTS-2.5
 (--engine indextts: a local model that reads every line in the voice of a
 reference clip, --ref; the Chinese narration, cloning Yunxi from
-audio/voices/yunxi.wav). IndexTTS gives no word timings: each line's are read
+voices/yunxi.wav). IndexTTS gives no word timings: each line's are read
 back with faster-whisper (word timestamps, primed with the line's own text).
 A few words are spelled for the model the way it says them best (SPOKEN; the
 captions keep the script's words). For an even delivery every line is read at
@@ -20,12 +20,12 @@ Setup (a venv of this repo, not Gamma's):
     python -m venv .venv && .venv\Scripts\pip install edge-tts numpy imageio-ffmpeg
 List voices:   .venv\Scripts\edge-tts --list-voices | findstr /i "en-US zh-CN"
 
-Run:
-    .venv\Scripts\python tools/tts.py --lang en --voice en-US-AndrewMultilingualNeural --rate +8% --lead 0 --gap 0.45 --tail 0.05 --out audio/vo/story-en
-    .venv\Scripts\python tools/tts.py --lang zh --engine indextts --ref audio/voices/yunxi.wav --lead 0 --gap 0.45 --tail 0.05 --out audio/vo/story-zh
-      (IndexTTS: `uv` on PATH, the model in .tts/index-tts, ffmpeg on PATH for it; faster-whisper in .venv)
+Run from the film's folder (videos/<film>; paths are relative to it):
+    ..\..\.venv\Scripts\python ../../tools/tts.py --lang en --voice en-US-AndrewMultilingualNeural --rate +8% --lead 0 --gap 0.45 --tail 0.05 --beats beats/story-92s.csv --out audio/vo/story-en
+    ..\..\.venv\Scripts\python ../../tools/tts.py --lang zh --engine indextts --ref ../../voices/yunxi.wav --lead 0 --gap 0.45 --tail 0.05 --beats beats/story-92s.csv --out audio/vo/story-zh
+      (IndexTTS: `uv` on PATH, the model in .tts/index-tts at the repo root, ffmpeg on PATH for it; faster-whisper in .venv)
 
-Reads beats/story-92s.csv (columns t_in, vo_<lang>; an optional t_<lang>
+Reads the --beats script (columns t_in, vo_<lang>; an optional t_<lang>
 column moves that language's line, where its words need another start). A "|"
 in a line marks a caption break (not spoken): lines.json gives each piece its
 own timing, for captions that follow the voice. A caption shows the line
@@ -58,7 +58,7 @@ ap.add_argument("--rate", default="+0%")
 ap.add_argument("--lead", type=float, default=0.25)
 ap.add_argument("--gap", type=float, default=0.30)
 ap.add_argument("--tail", type=float, default=0.15, help="silence after the last line")
-ap.add_argument("--beats", default="beats/story-92s.csv")
+ap.add_argument("--beats", required=True, help="the film's script, e.g. beats/story-92s.csv")
 ap.add_argument("--end", type=float, default=92.0)
 ap.add_argument("--fps", type=int, default=30)
 ap.add_argument("--loudness", type=float, default=-21.0, help="vo.wav integrated loudness (LUFS), peaks limited to -1 dBFS")

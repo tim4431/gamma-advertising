@@ -1,0 +1,11 @@
+{
+  "name": "gamma-advertising",
+  "private": true,
+  "workspaces": [
+    "kit",
+    "videos/*/remotion"
+  ],
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}

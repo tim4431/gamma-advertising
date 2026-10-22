@@ -1,30 +1,28 @@
-r"""The film's music, one entry per track in TRACKS: the track at full level for the music-only cuts, and the bed for
-the narrated ones: the track with a wide, static dip around 2.5 kHz (-5 dB), where the voice's words live, so the
-voice reads clearly over the music at one steady level (no ducking, nothing moves).
+r"""A film's music, one entry per track in its audio/music/tracks.json: the track at full level for the music-only
+cuts, and the bed for the narrated ones: the track with a wide, static dip around 2.5 kHz (-5 dB), where the voice's
+words live, so the voice reads clearly over the music at one steady level (no ducking, nothing moves).
 
-    .venv\Scripts\python tools/music-bed.py   ->  remotion/public/audio/music/piano.wav + piano-bed.wav, 48 kHz
+    cd videos/<film> && ..\..\.venv\Scripts\python ../../tools/music-bed.py   ->  remotion/public/audio/music/<name>.wav + <name>-bed.wav, 48 kHz
 
-The piano track (84.0 s) is shorter than the film (92 s): it plays to `repeat[1]`, jumps back to `repeat[0]` and plays
-on to its end, 93.97 s in all, so its own close falls under the film's fade-out (90.2-92). The jump is 12 of its beats
-(0.8277 s, 72.5 bpm) between two places that sound alike (chroma 0.99), on beats, with an 80 ms crossfade. It is then
-brought to -15.1 LUFS over the film's 92 s, the level the film's first track (HOYO-MiX's "Caged Wings", up to v14)
-had, so voice and music sit as they did.
-The tracks are not in git: put them in audio/music/.
+tracks.json: {"film": <film length, s>, "tracks": {<name>: {"src": <file in audio/music/>, "repeat": [a, b], "lufs": L}}}.
+`repeat` (optional) lengthens a track shorter than the film: it plays to b, jumps back to a and plays on to its end, with
+an 80 ms crossfade centred on the jump (pick two beats that sound alike). `lufs` (optional) brings the track to that
+integrated loudness over the film's length.
+The tracks are not in git: put them in the film's audio/music/.
 """
-import os, re, shutil, subprocess
+import json, os, re, shutil, subprocess
 import imageio_ffmpeg
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.getcwd()  # the film's folder
 MUSIC = os.path.join(ROOT, "audio", "music")
 DST = os.path.join(ROOT, "remotion", "public", "audio", "music")
+if not os.path.exists(os.path.join(MUSIC, "tracks.json")): raise SystemExit("run from a film's folder with audio/music/tracks.json")
+CONFIG = json.load(open(os.path.join(MUSIC, "tracks.json"), encoding="utf-8"))
 FF = imageio_ffmpeg.get_ffmpeg_exe()
-FILM = 92.0
+FILM = CONFIG["film"]
 BED = "equalizer=f=2500:t=o:w=1.6:g=-5"
 XF = 0.08  # the splice's crossfade
-TRACKS = {
-    # "Minimal Piano" by leberch (Pixabay): one passage repeated, at the loudness the film's music has had
-    "piano": {"src": "leberch-minimal-piano-590996.mp3", "repeat": (23.955, 33.888), "lufs": -15.1},
-}
+TRACKS = CONFIG["tracks"]
 
 
 def lufs(path, upto=FILM):

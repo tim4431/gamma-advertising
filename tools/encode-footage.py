@@ -6,11 +6,11 @@ holds each frame until the next one's timestamp, so the MP4's time t shows
 exactly what was on screen at capture time t: the marks in timing.json stay
 valid as seconds into the MP4.
 
-    python tools/encode-footage.py footage/<shot>            # frames/ + timing.json inside
-    python tools/encode-footage.py footage/<shot> --frames D:/path/to/frames --crf 14
+    python tools/encode-footage.py videos/<film>/footage/<shot>            # frames/ + timing.json inside
+    python tools/encode-footage.py videos/<film>/footage/<shot> --frames D:/path/to/frames --crf 14
 
 Writes footage/<shot>/shot.mp4 (H.264, yuv420p, 30 fps, GOP 15 for cheap
-seeks) and copies it to remotion/public/footage/<shot>/shot.mp4.
+seeks) and copies it to the film's remotion/public/footage/<shot>/shot.mp4.
 """
 import argparse, json, os, shutil, subprocess, tempfile
 import imageio_ffmpeg
@@ -53,7 +53,7 @@ cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-v", "error", "-f", "concat", "-s
        "-g", "15", "-movflags", "+faststart", "-t", f"{end:.3f}", out]
 subprocess.run(cmd, check=True)
 
-pub = os.path.join(os.path.dirname(__file__), "..", "remotion", "public", "footage", os.path.basename(shot))
+pub = os.path.join(os.path.dirname(os.path.dirname(shot)), "remotion", "public", "footage", os.path.basename(shot))
 os.makedirs(pub, exist_ok=True)
 shutil.copy2(out, os.path.join(pub, "shot.mp4"))
 print(f"{out}: {len(frames)} source frames, {end:.2f} s at {args.fps} fps, {os.path.getsize(out) / 2**20:.1f} MiB")

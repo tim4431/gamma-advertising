@@ -1,23 +1,24 @@
-# renders: reproducible from the code (cd remotion && npx remotion render ...)
+# renders: reproducible from the code (cd videos/<film>/remotion && npx remotion render ...)
 out/
 # raw captures and derived media are large and reproducible
-footage/*/frames/
-footage/*/shot.mp4
-footage/*/pointer.json
-remotion/node_modules/
-remotion/public/footage/
-remotion/public/audio/
-remotion/.cache/
+videos/*/footage/*/frames/
+videos/*/footage/*/shot.mp4
+videos/*/footage/*/pointer.json
+videos/*/footage/*/cache/
+node_modules/
+videos/*/remotion/public/footage/
+videos/*/remotion/public/audio/
+videos/*/remotion/.cache/
 # local Python env and caches
 .venv/
 __pycache__/
 *.pyc
 # TTS intermediates (regenerate with tools/tts.py)
-audio/vo/*/lines/
-audio/vo/*/vo.wav
-# the music track is third-party (HOYO-MiX); keep only the analysis outputs
-audio/music/*.mp3
-audio/music/*.wav
+videos/*/audio/vo/*/lines/
+videos/*/audio/vo/*/vo.wav
+# music tracks are third-party; keep only the analysis outputs and settings
+videos/*/audio/music/*.mp3
+videos/*/audio/music/*.wav
 # never: demo credentials, sessions or workspace exports
 *.zip
 .env
@@ -25,7 +26,6 @@ session.txt
 workspace.json
 # Claude Code local state
 .claude/
-footage/*/cache/
 # local TTS (F5-TTS) env: tools/tts-f5.py
 .venv-tts/
 # local TTS model environments and repos (Qwen3-TTS, VoxCPM2, IndexTTS2)

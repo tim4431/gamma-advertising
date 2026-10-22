@@ -1,6 +1,8 @@
-"""Copy footage frames, narration data and the beat grid into the Remotion project.
+"""Copy a film's footage frames, narration data and beat grid into its Remotion project.
 
-    python tools/sync-footage.py            # all shots and languages present
+    cd videos/<film> && ../../.venv/Scripts/python ../../tools/sync-footage.py   # all shots and languages present
+
+Paths below are relative to the film's folder (the current directory).
 
 For each footage/<shot>/timing.json: the capture frames (footage/<shot>/frames,
 or timing.json's "frames_dir") are copied to remotion/public/footage/<shot>/frames/
@@ -12,7 +14,8 @@ language, audio/vo/<lang>/{words,envelope}.json -> remotion/src/data/vo-<lang>.j
 and vo.wav -> remotion/public/audio/vo/<lang>/vo.wav.
 """
 import json, os, shutil, glob
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.getcwd()
+if not os.path.isdir(os.path.join(ROOT, "remotion")): raise SystemExit("run from a film's folder (videos/<film>)")
 R = os.path.join(ROOT, "remotion")
 data = os.path.join(R, "src", "data"); os.makedirs(data, exist_ok=True)
 shots = {}
@@ -34,7 +37,8 @@ for tp in sorted(glob.glob(os.path.join(ROOT, "footage", "*", "timing.json"))):
                    "t": [round(fr["t"], 4) for fr in fj["frames"]], "files": [fr["file"] for fr in fj["frames"]]}
     print(f"{shot}: {len(fj['frames'])} frames ({copied} copied), marks: {', '.join(tj.get('marks', {}))}")
 json.dump(shots, open(os.path.join(data, "shots.json"), "w", encoding="utf-8"))
-shutil.copy2(os.path.join(ROOT, "audio", "music", "beatgrid.json"), os.path.join(data, "beatgrid.json"))
+grid = os.path.join(ROOT, "audio", "music", "beatgrid.json")
+if os.path.exists(grid): shutil.copy2(grid, os.path.join(data, "beatgrid.json"))
 for vd in glob.glob(os.path.join(ROOT, "audio", "vo", "*")):
     lang = os.path.basename(vd)
     if not os.path.exists(os.path.join(vd, "vo.wav")): continue
