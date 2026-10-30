@@ -1,0 +1,10 @@
+{
+ "_note": "\"Acoustic Upbeat Indie Corporate – Believer (short version)\" by BreakzStudios (Pixabay), 71.06 s: the film is the track, start to end, so no repeat. Brought to -15.1 LUFS over the film, the intro film's level; tools/master.py brings the cut to -14.",
+ "film": 71.0,
+ "tracks": {
+  "believer": {
+   "src": "breakzstudios-acoustic-upbeat-indie-corporate-believer-short-version-537923.mp3",
+   "lufs": -15.1
+  }
+ }
+}

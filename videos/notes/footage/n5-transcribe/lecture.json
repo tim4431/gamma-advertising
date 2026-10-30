@@ -1,0 +1,47 @@
+{
+ "duration": 44.95,
+ "segments": [
+  {
+   "id": 0,
+   "start": 0.3,
+   "end": 3.27,
+   "text": " Today we look at Rabi oscillations."
+  },
+  {
+   "id": 1,
+   "start": 3.77,
+   "end": 10.22,
+   "text": " A two-level atom in a resonant field cycles between its ground and excited states."
+  },
+  {
+   "id": 2,
+   "start": 10.72,
+   "end": 16.94,
+   "text": " The rate of that cycling is the Rabi frequency, and it grows with the strength of the field."
+  },
+  {
+   "id": 3,
+   "start": 17.44,
+   "end": 24.43,
+   "text": " Detune the field, and the oscillation gets faster, but it never fully reaches the excited state."
+  },
+  {
+   "id": 4,
+   "start": 24.93,
+   "end": 31.13,
+   "text": " On the Bloch sphere, the state vector simply rotates about the axis set by the drive."
+  },
+  {
+   "id": 5,
+   "start": 31.63,
+   "end": 39.02,
+   "text": " A pulse of area pi takes the atom from the ground state all the way up, and that is how we flip a qubit."
+  },
+  {
+   "id": 6,
+   "start": 39.52,
+   "end": 44.15,
+   "text": " Next week, we add decay, and the oscillations damp out."
+  }
+ ]
+}

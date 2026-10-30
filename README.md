@@ -12,12 +12,16 @@ videos/<film>/  one film: README, script (beats/), audio/, footage/ and its reco
                 remotion/ (its compositions, a workspace that depends on the kit), out/ (renders, not in git)
 ```
 
-Films: [`videos/intro`](videos/intro/README.md), the 1:32 introductory film (English and Chinese) and its Bilibili covers.
+Films:
+
+- [`videos/intro`](videos/intro/README.md), the 1:32 introductory film (English and Chinese) and its Bilibili covers.
+- [`videos/notes`](videos/notes/README.md), the 1:11 notes film (Chinese and English, music only): Markdown, Obsidian and Notion,
+  Notability notes shared from an iPad, AI on handwriting, dictation and recordings, self-hosting.
 
 ## Setup
 
 - Node 24 (fnm), then `npm install` once at the repo root: npm workspaces link `kit/` into every film's `remotion/`.
-- `.venv` at the repo root: `python -m venv .venv && .venv\Scripts\pip install edge-tts numpy imageio-ffmpeg Pillow fonttools brotli resvg-py` (faster-whisper for the Chinese narration's word timings).
+- `.venv` at the repo root: `python -m venv .venv && .venv\Scripts\pip install edge-tts numpy imageio-ffmpeg Pillow fonttools brotli resvg-py` (faster-whisper for the Chinese narration's word timings; Hershey-Fonts for the notes film's handwriting).
 - IndexTTS (Chinese voice): the uv project `.tts/index-tts` at the repo root, `uv` and ffmpeg on PATH.
 - The recorders drive a build of Gamma from its repo, checked out beside this one (`../gamma`).
 

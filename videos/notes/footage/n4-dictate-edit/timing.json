@@ -1,0 +1,71 @@
+{
+  "fps": 30,
+  "width": 1440,
+  "height": 900,
+  "scale": 2,
+  "marks": {
+    "start": 0.195,
+    "select_start": 1.174,
+    "mic_click": 3.308,
+    "mic_stop": 7.235,
+    "allow": 11.338,
+    "selected": 2.385,
+    "recording": 3.55,
+    "transcript_in": 8.002,
+    "send": 8.002,
+    "approval": 10.308,
+    "edited": 11.53,
+    "reply": 12.233,
+    "end": 13.295
+  },
+  "framing": {
+    "paragraph": {
+      "x": 30,
+      "y": 183.8,
+      "width": 981.2,
+      "height": 123.6
+    },
+    "composer": {
+      "x": 1054.2,
+      "y": 850.4,
+      "width": 370.8,
+      "height": 35.6
+    },
+    "approval": {
+      "x": 1064.2,
+      "y": 644.6,
+      "width": 350.8,
+      "height": 77.3
+    },
+    "edited": {
+      "x": 30,
+      "y": 183.8,
+      "width": 981.2,
+      "height": 99.1
+    }
+  },
+  "verified": {
+    "pageId": "rwDzF_EZnGZU",
+    "model": "scripted-notes",
+    "dictationBytes": 54872,
+    "sttModel": "gpt-4o-transcribe",
+    "request": "Rewrite this paragraph as three short bullet points.",
+    "call": {
+      "name": "edit_block",
+      "args": {
+        "block_id": "Pxv-A_rgVhYf",
+        "mode": "selection",
+        "selection": "S1",
+        "content": "- On resonance the atom swings fully between $|g\\rangle$ and $|e\\rangle$ at the Rabi frequency $\\Omega$.\n- $\\Omega$ grows with the amplitude of the driving field.\n- A detuning $\\Delta$ makes the oscillation faster but shallower."
+      }
+    },
+    "block": "- On resonance the atom swings fully between $|g\\rangle$ and $|e\\rangle$ at the Rabi frequency $\\Omega$.\n- $\\Omega$ grows with the amplitude of the driving field.\n- A detuning $\\Delta$ makes the oscillation faster but shallower.",
+    "reload": true,
+    "frameSize": [
+      2880,
+      1800
+    ],
+    "frames": 605,
+    "layout": "desktop: the notes, Chat docked right, interface 115%"
+  }
+}

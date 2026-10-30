@@ -5,6 +5,9 @@ videos/*/footage/*/frames/
 videos/*/footage/*/shot.mp4
 videos/*/footage/*/pointer.json
 videos/*/footage/*/cache/
+# the AI takes' speech (tools/record/speech-audio.py makes it again)
+videos/*/footage/*/*.wav
+videos/*/footage/*/*.webm
 node_modules/
 videos/*/remotion/public/footage/
 videos/*/remotion/public/audio/

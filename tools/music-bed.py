@@ -10,7 +10,7 @@ an 80 ms crossfade centred on the jump (pick two beats that sound alike). `lufs`
 integrated loudness over the film's length.
 The tracks are not in git: put them in the film's audio/music/.
 """
-import json, os, re, shutil, subprocess
+import json, os, re, subprocess
 import imageio_ffmpeg
 
 ROOT = os.getcwd()  # the film's folder
@@ -41,12 +41,11 @@ for name, t in TRACKS.items():
     src = os.path.join(MUSIC, t["src"])
     if not os.path.exists(src):
         raise SystemExit(f"put the track in audio/music/: {t['src']} (it is not in git)")
+    full = os.path.join(DST, f"{name}.wav")
     if "repeat" not in t:
-        full = os.path.join(DST, f"{name}.mp3")
-        shutil.copy2(src, full)
+        run("-i", src, "-ar", "48000", "-c:a", "pcm_s16le", full)
     else:
         a, b = t["repeat"]
-        full = os.path.join(DST, f"{name}.wav")
         # to b (and half the crossfade past it), then from a (half the crossfade before it) on: the overlap centres on the beats
         graph = (f"[0:a]atrim=0:{b + XF / 2},asetpts=PTS-STARTPTS[x];[0:a]atrim={a - XF / 2},asetpts=PTS-STARTPTS[y];"
                  f"[x][y]acrossfade=d={XF}:c1=qsin:c2=qsin,aresample=48000[o]")

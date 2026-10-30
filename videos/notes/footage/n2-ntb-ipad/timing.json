@@ -1,0 +1,74 @@
+{
+  "fps": 30,
+  "width": 1194,
+  "height": 834,
+  "scale": 2,
+  "marks": {
+    "start": 0.199,
+    "share": 0.8,
+    "import_tap": 2.766,
+    "open_tap": 5.889,
+    "notebook_tap": 7.722,
+    "tools_tap": 9.724,
+    "eraser_tap": 10.777,
+    "eraser_start": 11.639,
+    "close_tap": 13.474,
+    "picture_tap": 14.073,
+    "rotate_start": 14.527,
+    "review": 1.635,
+    "summary": 4.4,
+    "note_shown": 6.225,
+    "erased": 12.591,
+    "picture_selected": 14.143,
+    "rotated": 16.031,
+    "end": 17.615
+  },
+  "framing": {
+    "dialog": {
+      "x": 37,
+      "y": 57.3,
+      "width": 1120,
+      "height": 719.5
+    },
+    "sheet": {
+      "x": 24,
+      "y": 74,
+      "width": 808,
+      "height": 1060.5
+    },
+    "strip": {
+      "x": 158.5,
+      "y": 58,
+      "width": 539,
+      "height": 39
+    },
+    "erased": {
+      "x": 50.5,
+      "y": 198.4,
+      "width": 348.3,
+      "height": 12.6
+    },
+    "picture": {
+      "x": 429.2,
+      "y": 253.7,
+      "width": 360.6,
+      "height": 248.5
+    }
+  },
+  "verified": {
+    "ntb": "NTB Note Apr 26, 2026.ntb",
+    "pageId": "XFJgmvm6yUXL",
+    "title": "TEST Note Apr 26, 2026",
+    "importedStrokes": 871,
+    "strokesAfterErase": 870,
+    "pictures": 8,
+    "turnedTo": -14,
+    "reload": true,
+    "frameSize": [
+      2388,
+      1668
+    ],
+    "frames": 820,
+    "layout": "iPad landscape: the library, the Notability review, then the note in its notebook view with Notes beside it"
+  }
+}

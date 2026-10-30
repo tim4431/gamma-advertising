@@ -1,0 +1,72 @@
+{
+  "fps": 30,
+  "width": 1440,
+  "height": 900,
+  "scale": 2,
+  "marks": {
+    "start": 0.246,
+    "tools_click": 1.254,
+    "lasso_click": 2.108,
+    "lasso_start": 2.897,
+    "more_click": 5.925,
+    "transcribe_click": 6.869,
+    "selected": 5.061,
+    "menu_open": 6.034,
+    "sent": 7.938,
+    "stream_start": 8.801,
+    "caption_done": 10.25,
+    "end": 12.011
+  },
+  "framing": {
+    "ink": {
+      "x": 176.8,
+      "y": 379.4,
+      "width": 658.7,
+      "height": 129.6
+    },
+    "sheet": {
+      "x": 62.2,
+      "y": 284.8,
+      "width": 886,
+      "height": 1253
+    },
+    "selection": {
+      "x": 176.3,
+      "y": 237.6,
+      "width": 308,
+      "height": 96.8
+    },
+    "menu": {
+      "x": 180.3,
+      "y": 707.2,
+      "width": 300,
+      "height": 41.4
+    },
+    "chat": {
+      "x": 1051.2,
+      "y": 281.9,
+      "width": 247.5,
+      "height": 23
+    },
+    "reply": {
+      "x": 1051.2,
+      "y": 241.2,
+      "width": 376.8,
+      "height": 63.7
+    }
+  },
+  "verified": {
+    "pageId": "gv_qfQ3NpcY4",
+    "model": "scripted-notes",
+    "request": "s; edit them by id when asked to change them):\n- [7-jGRA92mDDh] (handwriting on the page of paper above, 64 strokes; the text is its caption) (empty)\n  (a picture of this handwriting is attached to the message)\n\nUser question: Transcribe this handwriting into its caption.\n\nPictures attached to this message, in order:\n1. The attached handwriting block [7-jGRA92mDDh] on a page of paper, 1569×518 px.",
+    "picture": 1,
+    "reply": "Your handwriting, as LaTeX:\n\n$$P_e(t)=\\frac{\\Omega^2}{\\Omega^2+\\Delta^2}\\,\\sin^2\\!\\left(\\frac{\\sqrt{\\Omega^2+\\Delta^2}}{2}\\,t\\right)$$\n\n```latex\nP_e(t)=\\frac{\\Omega^2}{\\Omega^2+\\Delta^2}\\,\\sin^2\\!\\left(\\frac{\\sqrt{\\Omega^2+\\Delta^2}}{2}\\,t\\right)\n```",
+    "strokes": 64,
+    "frameSize": [
+      2880,
+      1800
+    ],
+    "frames": 413,
+    "layout": "desktop: the notes with a page of paper, Chat docked right, interface 115%"
+  }
+}

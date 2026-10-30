@@ -1,0 +1,42 @@
+{
+  "fps": 30,
+  "width": 1440,
+  "height": 900,
+  "scale": 2,
+  "marks": {
+    "start": 0.233,
+    "menu_click": 1.355,
+    "transcribe_click": 2.273,
+    "menu_open": 1.468,
+    "transcript_first": 3.394,
+    "transcript_done": 3.991,
+    "end": 5.788
+  },
+  "framing": {
+    "card": {
+      "x": 30,
+      "y": 262.9,
+      "width": 1388,
+      "height": 103.5
+    },
+    "transcript": {
+      "x": 56,
+      "y": 367.4,
+      "width": 1362,
+      "height": 189.4
+    }
+  },
+  "verified": {
+    "pageId": "a4dJsPCjl6Rg",
+    "recId": "AkI2nWGne2R4",
+    "model": "gpt-4o-transcribe",
+    "paragraphs": 2,
+    "words": 104,
+    "frameSize": [
+      2880,
+      1800
+    ],
+    "frames": 236,
+    "layout": "desktop: the notes page alone, Chat closed, interface 130%"
+  }
+}

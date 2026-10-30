@@ -1,0 +1,52 @@
+{
+  "fps": 30,
+  "width": 1440,
+  "height": 900,
+  "scale": 2,
+  "marks": {
+    "start": 0.247,
+    "type_start": 0.756,
+    "click_away": 12.623,
+    "math_done": 12.843,
+    "heading_done": 2.173,
+    "bold_done": 7.037,
+    "list_done": 9.424,
+    "display_done": 11.817,
+    "closed": 12.872,
+    "rendered": 12.872,
+    "end": 14.254
+  },
+  "framing": {
+    "typed": {
+      "x": 30,
+      "y": 144.6,
+      "width": 1388,
+      "height": 155.4
+    },
+    "notes": {
+      "x": 0,
+      "y": 48,
+      "width": 1440,
+      "height": 252
+    }
+  },
+  "verified": {
+    "pageId": "sXRVGL2aWtWA",
+    "title": "Quantum optics · Lecture 3",
+    "block": "## Rabi oscillations\nA **driven atom** swings between $|g\\rangle$ and $|e\\rangle$, see [[FDWzidLyB5bN]].\n- [x] Derive ==the Rabi formula==\n$$P_e(t) = \\sin^2(\\Omega t/2)$$",
+    "rendered": {
+      "h2": 1,
+      "strong": 1,
+      "mark": 1,
+      "katex": 3,
+      "checkbox": 1
+    },
+    "reload": true,
+    "frameSize": [
+      2880,
+      1800
+    ],
+    "frames": 513,
+    "layout": "desktop: the notes page alone, Chat closed, interface 130%"
+  }
+}
