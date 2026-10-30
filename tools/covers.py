@@ -18,6 +18,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 from fontTools.ttLib import TTFont
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from PIL import Image
@@ -39,6 +40,17 @@ INK = "#1e1e1c"
 AMBER = "#ca8200"
 
 
+AXES = {}
+
+
+def add_face(name, file, family, **axes):
+    """Register another font for text(face=name); `family` is the CSS fallback list the editable SVG names, `axes` fixes
+    a variable font's other axes (e.g. wdth=75 for its condensed cut)."""
+    FONT_FILES[name] = file
+    FAMILIES[name] = family
+    AXES[name] = axes
+
+
 @lru_cache(maxsize=None)
 def font(name):
     return TTFont(str(FONT_FILES[name]))
@@ -46,7 +58,16 @@ def font(name):
 
 @lru_cache(maxsize=32)
 def glyph_set(name, weight):
-    return font(name).getGlyphSet(location={"wght": weight})
+    """A static font as it is; a variable one at `weight` (clamped to its range) and its largest optical size."""
+    f = font(name)
+    if "fvar" not in f:
+        return f.getGlyphSet()
+    axes = {a.axisTag: a for a in f["fvar"].axes}
+    location = {"wght": min(max(weight, axes["wght"].minValue), axes["wght"].maxValue)} if "wght" in axes else {}
+    if "opsz" in axes:
+        location["opsz"] = axes["opsz"].maxValue
+    location.update(AXES.get(name, {}))
+    return f.getGlyphSet(location=location)
 
 
 def glyph_names(name, value):
@@ -57,19 +78,32 @@ def glyph_names(name, value):
     return [cmap[ord(char)] for char in value]
 
 
-def text_width(value, size, weight=500, face="sc", tracking=0):
-    """Advance width of a line in px; `tracking` is letter spacing in em, as text() takes it."""
+def cap_and_descender(face, weight=500):
+    """Height of a capital (H) and depth of a descender (p), in em: to set a block of lines by its visible ink."""
+    glyphs = glyph_set(face, weight)
+    upm = font(face)["head"].unitsPerEm
+    def bounds(char):
+        pen = BoundsPen(glyphs)
+        glyphs[glyph_names(face, char)[0]].draw(pen)
+        return pen.bounds
+    return bounds("H")[3] / upm, -bounds("p")[1] / upm
+
+
+def text_width(value, size, weight=500, face="sc", tracking=0, words=0):
+    """Advance width of a line in px; `tracking` (letter spacing) and `words` (extra word spacing) in em, as text() takes them."""
     glyphs = glyph_set(face, weight)
     scale = size / font(face)["head"].unitsPerEm
-    return sum(glyphs[n].width for n in glyph_names(face, value)) * scale + tracking * size * (len(value) - 1)
+    return (sum(glyphs[n].width for n in glyph_names(face, value)) * scale + tracking * size * (len(value) - 1)
+            + words * size * value.count(" "))
 
 
 def rect(x, y, w, h, fill, r=0, extra=""):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" {extra}/>'
 
 
-def text(x, y, value, size=32, fill=INK, weight=500, anchor="start", extra="", face="sc", tracking=0):
+def text(x, y, value, size=32, fill=INK, weight=500, anchor="start", extra="", face="sc", tracking=0, words=0):
     spacing = f'letter-spacing="{tracking * size:g}" ' if tracking else ""
+    spacing += f'word-spacing="{words * size:g}" ' if words else ""
     return (f'<text x="{x}" y="{y}" font-family="{FAMILIES[face]}" data-face="{face}" '
             f'font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}" '
             f'{spacing}{extra}>{escape(value)}</text>')
@@ -116,10 +150,12 @@ def outline(svg):
             size = float(element.attrib["font-size"])
             weight = float(element.attrib.get("font-weight", 500))
             spacing = float(element.attrib.get("letter-spacing", 0))
+            word_spacing = float(element.attrib.get("word-spacing", 0))
             glyphs = glyph_set(face, weight)
             scale = size / font(face)["head"].unitsPerEm
             names = glyph_names(face, content)
-            advance = sum(glyphs[name].width for name in names) * scale + spacing * (len(names) - 1)
+            advance = (sum(glyphs[name].width for name in names) * scale + spacing * (len(names) - 1)
+                       + word_spacing * content.count(" "))
             x = float(element.attrib["x"])
             y = float(element.attrib["y"])
             anchor = element.attrib.get("text-anchor", "start")
@@ -129,9 +165,9 @@ def outline(svg):
                 x -= advance
             pen = SVGPathPen(glyphs)
             cursor = x
-            for name in names:
+            for char, name in zip(content, names):
                 glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, cursor, y)))
-                cursor += glyphs[name].width * scale + spacing
+                cursor += glyphs[name].width * scale + spacing + (word_spacing if char == " " else 0)
             new = ET.Element(f"{{{NS}}}path", {
                 "d": pen.getCommands(), "fill": element.attrib.get("fill", INK),
                 "aria-label": content, "data-text": content,

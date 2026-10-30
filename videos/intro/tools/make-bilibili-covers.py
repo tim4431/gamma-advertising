@@ -4,7 +4,7 @@ Run (from this film's folder): ../../.venv/Scripts/python tools/make-bilibili-co
 The pieces (SVG primitives, outlined lettering, export) are the shared tools/covers.py.
 Main SVGs outline their lettering for portable display; .editable.svg keeps text.
 Retained layouts: Gamma at the center of a ring; a three-icon ring = Gamma.
-The extra ring variant asks the headline as a question and drops the name; it also comes in English (-en, set in Inter);
+The extra ring variant asks the headline as a question and drops the name; it also comes in English (-en, set in Archivo);
 every cover also comes as a 1440 x 1080 (4:3) version, each with a PNG.
 """
 
@@ -14,7 +14,7 @@ import sys
 
 FILM = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(FILM.parents[1] / "tools"))
-from covers import AMBER, INK, PAPER, circle, contact_sheet, document, export, group, logo, path, rect, text, text_width  # noqa: E402
+from covers import AMBER, INK, KIT, PAPER, add_face, cap_and_descender, circle, contact_sheet, document, export, group, logo, path, rect, text, text_width  # noqa: E402
 
 DEST = FILM / "design" / "bilibili"
 PREVIEW = FILM / "out" / "bilibili"
@@ -26,17 +26,21 @@ def ring_headline(question=False):
             text(108, 810, "笔记软件？" if question else "笔记软件", 181, INK, 850)]
 
 
-# English: the same three beats (the superlative in amber), set in Inter Black with tight tracking. The lines are
-# sized together so the widest clears the ring's tiles by the Chinese headline's margin (x 108-948), and the block centres on the ring.
+# English: the same three beats (the superlative in amber), set in Archivo Black at 80% width (OFL, the kit's
+# fonts): chosen over Inter, Bricolage Grotesque, Instrument Sans and others for how large and solid it stays at
+# thumbnail size. The lines are sized together so the widest clears the ring's tiles by the Chinese headline's margin
+# (x 108-948), and the block centres on the ring.
 EN_LINES = [("The best", AMBER), ("note app", INK), ("for papers?", INK)]
-EN_TRACKING = -0.035
+EN_WIDTH = 80
+add_face("archivo", KIT / "assets/fonts/Archivo.ttf", "Archivo, Arial Narrow, sans-serif", wdth=EN_WIDTH)
 
 
-def ring_headline_en(cy=542, measure=840):
-    size = round(min(196, measure / max(text_width(line, 1, 850, "inter", EN_TRACKING) for line, _ in EN_LINES)))
-    pitch = round(1.06 * size)
-    first = round(cy - pitch + 0.31 * size)  # cap top of the first line to the descenders of the last
-    return [text(108, first + i * pitch, line, size, fill, 850, face="inter", tracking=EN_TRACKING)
+def ring_headline_en(cy=542, measure=840, face="archivo", weight=900, tracking=-0.02, words=0.06, leading=1.0, largest=224):
+    size = round(min(largest, measure / max(text_width(line, 1, weight, face, tracking, words) for line, _ in EN_LINES)))
+    pitch = round(leading * size)
+    cap, desc = cap_and_descender(face, weight)
+    first = round(cy - pitch + (cap - desc) / 2 * size)  # cap top of the first line to the descenders of the last
+    return [text(108, first + i * pitch, line, size, fill, weight, face=face, tracking=tracking, words=words, extra=f'font-stretch="{EN_WIDTH}%"')
             for i, (line, fill) in enumerate(EN_LINES)]
 
 
