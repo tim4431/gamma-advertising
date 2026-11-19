@@ -6,8 +6,9 @@ words live, so the voice reads clearly over the music at one steady level (no du
 
 tracks.json: {"film": <film length, s>, "tracks": {<name>: {"src": <file in audio/music/>, "repeat": [a, b], "lufs": L}}}.
 `repeat` (optional) lengthens a track shorter than the film: it plays to b, jumps back to a and plays on to its end, with
-an 80 ms crossfade centred on the jump (pick two beats that sound alike). `lufs` (optional) brings the track to that
-integrated loudness over the film's length.
+an 80 ms crossfade centred on the jump (pick two beats that sound alike). `skip` (optional, [a, b] with a < b) shortens
+a track longer than the film and keeps its own ending: it plays to a, jumps ahead to b and plays on to its end, with the
+same crossfade. `lufs` (optional) brings the track to that integrated loudness over the film's length.
 The tracks are not in git: put them in the film's audio/music/.
 """
 import json, os, re, subprocess
@@ -42,12 +43,13 @@ for name, t in TRACKS.items():
     if not os.path.exists(src):
         raise SystemExit(f"put the track in audio/music/: {t['src']} (it is not in git)")
     full = os.path.join(DST, f"{name}.wav")
-    if "repeat" not in t:
+    if "repeat" not in t and "skip" not in t:
         run("-i", src, "-ar", "48000", "-c:a", "pcm_s16le", full)
     else:
-        a, b = t["repeat"]
-        # to b (and half the crossfade past it), then from a (half the crossfade before it) on: the overlap centres on the beats
-        graph = (f"[0:a]atrim=0:{b + XF / 2},asetpts=PTS-STARTPTS[x];[0:a]atrim={a - XF / 2},asetpts=PTS-STARTPTS[y];"
+        # play to `upto`, then on from `resume`: back for a repeat, ahead for a skip
+        resume, upto = t["repeat"] if "repeat" in t else t["skip"][::-1]
+        # to upto (and half the crossfade past it), then from resume (half the crossfade before it) on: the overlap centres on the beats
+        graph = (f"[0:a]atrim=0:{upto + XF / 2},asetpts=PTS-STARTPTS[x];[0:a]atrim={resume - XF / 2},asetpts=PTS-STARTPTS[y];"
                  f"[x][y]acrossfade=d={XF}:c1=qsin:c2=qsin,aresample=48000[o]")
         run("-i", src, "-filter_complex", graph, "-map", "[o]", "-c:a", "pcm_s16le", full)
     if "lufs" in t:

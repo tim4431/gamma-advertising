@@ -1,0 +1,11 @@
+{
+ "_note": "\"Kawai Kitsune\" by Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0/); 242.13 s, 115 bpm. The film plays its opening to 52.373 s and then its ending from 215.175 s (both on bar starts, 78 bars apart, so the grid runs on unbroken; their harmony alike on both sides of the jump, chroma 0.89/0.86 over two bars), 79.33 s in all, its last note at 77.2 s. Brought to -15.1 LUFS over the film, the other films' level; tools/master.py brings the cut to -14.",
+ "film": 78.4,
+ "tracks": {
+  "kitsune": {
+   "src": "kevin-macleod-kawai-kitsune.mp3",
+   "skip": [52.373, 215.175],
+   "lufs": -15.1
+  }
+ }
+}

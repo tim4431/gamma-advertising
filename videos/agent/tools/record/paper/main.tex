@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{siunitx}
+\usepackage[font=small,labelfont=bf]{caption}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+
+\title{Rydberg blockade between two atoms in optical tweezers}
+\author{Lin Zhou, Maya Okafor and Daniel Reyes\\[2pt]
+  \small Department of Physics, Example University}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We observe the Rydberg blockade between two $^{87}$Rb atoms held in optical
+tweezers \SI{4}{\micro\metre} apart. Driving both atoms to the $70S_{1/2}$
+state, we find that the probability of exciting both stays below 5\%, while
+the probability of exciting one oscillates $\sqrt{2}$ times faster than for a
+single atom: the signature of one excitation shared by the pair.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/outlook}
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\end{document}

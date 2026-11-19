@@ -17,11 +17,15 @@ Films:
 - [`videos/intro`](videos/intro/README.md), the 1:32 introductory film (English and Chinese) and its Bilibili covers.
 - [`videos/notes`](videos/notes/README.md), the 1:11 notes film (Chinese and English, music only): Markdown, Obsidian and Notion,
   Notability notes shared from an iPad, AI on handwriting, dictation and recordings, self-hosting.
+- [`videos/agent`](videos/agent/README.md), the 1:18 agent film (English and Chinese, music only): Meet Gamma PDF; why a
+  LaTeX project stays on your disk (its figures come from a simulation only your computer can run); comments on the
+  .tex, the PDF and a figure sent to Codex on your computer, its answers in the Inbox; an iPad on your own server sending
+  work to that computer; Overleaf beside Gamma.
 
 ## Setup
 
 - Node 24 (fnm), then `npm install` once at the repo root: npm workspaces link `kit/` into every film's `remotion/`.
-- `.venv` at the repo root: `python -m venv .venv && .venv\Scripts\pip install edge-tts numpy imageio-ffmpeg Pillow fonttools brotli resvg-py` (faster-whisper for the Chinese narration's word timings; Hershey-Fonts for the notes film's handwriting).
+- `.venv` at the repo root: `python -m venv .venv && .venv\Scripts\pip install edge-tts numpy imageio-ffmpeg Pillow fonttools brotli resvg-py` (faster-whisper for the Chinese narration's word timings; Hershey-Fonts for the notes film's handwriting; matplotlib for the agent film's paper, with TeX Live's latexmk on PATH).
 - IndexTTS (Chinese voice): the uv project `.tts/index-tts` at the repo root, `uv` and ffmpeg on PATH.
 - The recorders drive a build of Gamma from its repo, checked out beside this one (`../gamma`).
 

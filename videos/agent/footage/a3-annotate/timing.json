@@ -1,0 +1,145 @@
+{
+  "fps": 30,
+  "width": 1440,
+  "height": 900,
+  "scale": 2,
+  "marks": {
+    "start": 0.224,
+    "select_tex": 0.865,
+    "comment_tex": 2.72,
+    "type_tex": 3.537,
+    "typed_tex": 6.766,
+    "tick": 7.031,
+    "send_tex": 8.054,
+    "tex_read": 15.601,
+    "to_pdf": 15.601,
+    "select_pdf": 17.571,
+    "comment_pdf": 19.397,
+    "type_pdf": 20.246,
+    "typed_pdf": 22.496,
+    "sent_pdf": 22.845,
+    "pdf_closed": 24.337,
+    "pdf_read": 46.432,
+    "to_fig": 46.432,
+    "region": 48.122,
+    "comment_fig": 49.874,
+    "type_fig": 50.695,
+    "typed_fig": 54.376,
+    "sent_fig": 54.717,
+    "fig_read": 62.978,
+    "to_inbox": 85.31,
+    "tip_tex": 2.415,
+    "field_tex": 3.291,
+    "ticked": 7.689,
+    "working_tex": 8.7,
+    "tex_filled": 14.087,
+    "pdf_shown": 16.564,
+    "tip_pdf": 19.12,
+    "field_pdf": 20.003,
+    "pdf_fixed": 44.857,
+    "fig_shown": 47.228,
+    "tip_fig": 49.567,
+    "field_fig": 50.443,
+    "working_fig": 56.771,
+    "fig_new": 61.175,
+    "badge3": 84.402,
+    "inbox": 86.009,
+    "end": 88.397
+  },
+  "framing": {
+    "heading": {
+      "x": 35.3,
+      "y": 105.4,
+      "width": 148.9,
+      "height": 17.5
+    },
+    "code": {
+      "x": 0,
+      "y": 53.3,
+      "width": 1440,
+      "height": 846.8
+    },
+    "texCard": {
+      "x": 1153,
+      "y": 110.9,
+      "width": 262,
+      "height": 83.8
+    },
+    "texFilled": {
+      "x": 552.2,
+      "y": 147.3,
+      "width": 105.1,
+      "height": 17.5
+    },
+    "passage": {
+      "x": 365.3,
+      "y": 489.2,
+      "width": 428.8,
+      "height": 29.2
+    },
+    "pdfCard": {
+      "x": 423,
+      "y": 567.7,
+      "width": 362,
+      "height": 60.6
+    },
+    "passageAfter": {
+      "x": 373.8,
+      "y": 513.7,
+      "width": 445.9,
+      "height": 29.2
+    },
+    "figure": {
+      "x": 16,
+      "y": 69.3,
+      "width": 1408,
+      "height": 748
+    },
+    "region": {
+      "x": 748.1600000000001,
+      "y": 218.89999999999998,
+      "width": 605.4399999999998,
+      "height": 463.76
+    },
+    "figCard": {
+      "x": 1137,
+      "y": 190.1,
+      "width": 262,
+      "height": 104.6
+    },
+    "bell": {
+      "x": 1297.3,
+      "y": 6,
+      "width": 40.3,
+      "height": 40.3
+    },
+    "inbox": {
+      "x": 917.5,
+      "y": 52.3,
+      "width": 420,
+      "height": 453.7
+    }
+  },
+  "verified": {
+    "tabs": [
+      "main",
+      "rabi.png",
+      "outlook.tex"
+    ],
+    "threads": {
+      "tex": "KS_VLbMgzw0t",
+      "pdf": "hFBvhgi7DZtf",
+      "fig": "AWGlAV7LBYzi"
+    },
+    "turns": 3,
+    "outlook": true,
+    "cite": true,
+    "simulated": true,
+    "frameSize": [
+      2880,
+      1800
+    ],
+    "frames": 4288,
+    "layout": "desktop: three tabs, no docks, interface 115%"
+  }
+}

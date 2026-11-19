@@ -1,0 +1,79 @@
+{
+  "fps": 30,
+  "width": 1194,
+  "height": 834,
+  "scale": 2,
+  "marks": {
+    "start": 0.258,
+    "chip_tap": 0.969,
+    "card_close": 3.22,
+    "notes_close": 3.766,
+    "type_start": 5.026,
+    "typed": 7.864,
+    "send_tap": 8.227,
+    "built": 21.006,
+    "synced": 21.301,
+    "strip": 4.585,
+    "working": 9.849,
+    "edited": 9.998,
+    "pdf_new": 24.665,
+    "reply": 38.371,
+    "reply_done": 38.371,
+    "end": 40.565
+  },
+  "framing": {
+    "chip": {
+      "x": 1153,
+      "y": 95,
+      "width": 29,
+      "height": 29
+    },
+    "card": {
+      "x": 948.2,
+      "y": 130,
+      "width": 233.8,
+      "height": 134.8
+    },
+    "title": "Synced folder on LAB-PC\nConnected\nFolder: blockade-paper\nAssistants there: Codex, Claude Code",
+    "chat": {
+      "x": 861.1,
+      "y": 50,
+      "width": 332.9,
+      "height": 784
+    },
+    "strip": {
+      "x": 868.1,
+      "y": 86,
+      "width": 319.9,
+      "height": 27.5
+    },
+    "abstract": {
+      "x": 0,
+      "y": 50,
+      "width": 846,
+      "height": 1094.8
+    },
+    "reply": {
+      "x": 872.1,
+      "y": 203.5,
+      "width": 301.9,
+      "height": 179.7
+    }
+  },
+  "verified": {
+    "nasPage": "oO0GynFhAU33",
+    "computer": "LAB-PC",
+    "ranOn": "LAB-PC (the computer server)",
+    "pdf": [
+      "5682772cbd7ed8a5c6189c5f",
+      "9630eb5f7c60e7daa933814d"
+    ],
+    "source": "oscillates $1.40(3) \\approx \\sqrt{2}$ times faster",
+    "frameSize": [
+      2388,
+      1668
+    ],
+    "frames": 1599,
+    "layout": "iPad on the NAS, touch, interface 100%"
+  }
+}

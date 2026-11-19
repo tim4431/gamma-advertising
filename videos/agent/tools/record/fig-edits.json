@@ -1,0 +1,17 @@
+[
+ {
+  "path": "scripts/plot_rabi.py",
+  "old": "import matplotlib.pyplot as plt\n",
+  "new": "import matplotlib.pyplot as plt\nimport numpy as np\nfrom simulate import rabi_one, rabi_pair\n"
+ },
+ {
+  "path": "scripts/plot_rabi.py",
+  "old": "ax.errorbar(t, one, one_err, fmt=\"o\", ms=4, capsize=2, label=\"one atom\")\nax.errorbar(t, pair, pair_err, fmt=\"s\", ms=4, capsize=2, label=\"pair, one excitation\")\n",
+  "new": "ax.errorbar(t, one, one_err, fmt=\"o\", ms=4, capsize=2, color=\"#3b6fb6\", label=\"one atom\")\nax.errorbar(t, pair, pair_err, fmt=\"s\", ms=4, capsize=2, color=\"#e8a020\", label=\"pair, one excitation\")\nts = np.linspace(0, 2.0, 600)   # the simulation (scripts/simulate.py): the blockade at V/h = 210 MHz\nax.plot(ts, rabi_one(ts), \"-\", lw=1.4, color=\"#3b6fb6\", label=\"simulated\")\nax.plot(ts, rabi_pair(ts, V=210.0), \"-\", lw=1.4, color=\"#e8a020\", label=r\"simulated, $V/h$ = 210 MHz\")\n"
+ },
+ {
+  "path": "scripts/plot_rabi.py",
+  "old": "ax.legend(frameon=False, loc=\"upper right\")",
+  "new": "ax.legend(frameon=False, loc=\"lower center\", bbox_to_anchor=(0.5, 1.0), ncol=2)"
+ }
+]

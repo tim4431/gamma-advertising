@@ -1,0 +1,41 @@
+\section{Setup}
+
+Two $^{87}$Rb atoms are loaded from a magneto-optical trap into two optical
+tweezers at \SI{850}{\nano\metre}, separated by $R = \SI{4}{\micro\metre}$
+(Fig.~\ref{fig:setup}). A two-photon transition at \SI{420}{\nano\metre} and
+\SI{1013}{\nano\metre} couples the ground state $|g\rangle$ to the Rydberg
+state $|r\rangle = |70S_{1/2}\rangle$ with a Rabi frequency
+$\Omega/2\pi = \SI{1.2}{\mega\hertz}$.
+At this distance the interaction
+\begin{equation}
+  V = \frac{C_6}{R^6} \approx h \times \SI{210}{\mega\hertz}
+\end{equation}
+is far larger than $\hbar\Omega$, and the blockade radius
+$R_b = (C_6/\hbar\Omega)^{1/6} \approx \SI{9.5}{\micro\metre}$ holds both
+atoms.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[scale=0.9]
+    \fill[blue!8] (-0.5,-1.6) -- (0.5,-1.6) -- (0.11,0) -- (0.5,1.6) -- (-0.5,1.6) -- (-0.11,0) -- cycle;
+    \fill[blue!8] (2.1,-1.6) -- (3.1,-1.6) -- (2.71,0) -- (3.1,1.6) -- (2.1,1.6) -- (2.49,0) -- cycle;
+    \draw[dashed, red!70!black] (0,0) circle (3.4);
+    \shade[ball color=orange!80] (0,0) circle (0.22);
+    \shade[ball color=orange!80] (2.6,0) circle (0.22);
+    \draw[<->] (0,-0.45) -- node[below] {$R$} (2.6,-0.45);
+    \draw[->, red!70!black] (0,0) -- node[above right, pos=0.6] {$R_b$} (-2.4,2.4);
+    \begin{scope}[xshift=5.6cm, yshift=-1.4cm]
+      \draw[thick] (0,0) -- (1.2,0) node[right] {$|gg\rangle$};
+      \draw[thick] (0,1.4) -- (1.2,1.4) node[right] {$(|gr\rangle + |rg\rangle)/\sqrt{2}$};
+      \draw[thick, dashed] (0,2.8) -- (1.2,2.8) node[right] {$|rr\rangle$};
+      \draw[thick] (0,3.3) -- (1.2,3.3);
+      \draw[<->] (-0.3,2.8) -- node[left] {$V$} (-0.3,3.3);
+      \draw[->, thick, blue!70!black] (0.6,0) -- node[right] {$\sqrt{2}\,\Omega$} (0.6,1.4);
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Two atoms in optical tweezers inside one blockade radius $R_b$
+    (left), and the levels of the pair (right): the interaction $V$ shifts
+    $|rr\rangle$ out of resonance, and the drive couples $|gg\rangle$ to the
+    symmetric state at $\sqrt{2}\,\Omega$.}
+  \label{fig:setup}
+\end{figure}

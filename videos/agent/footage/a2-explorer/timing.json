@@ -1,0 +1,54 @@
+{
+  "fps": 30,
+  "width": 1440,
+  "height": 900,
+  "scale": 2,
+  "marks": {
+    "start": 0.248,
+    "tex_click": 0.702,
+    "py_click": 2.799,
+    "png_click": 4.695,
+    "tex_open": 1.644,
+    "py_open": 3.536,
+    "png_open": 5.523,
+    "end": 7.05
+  },
+  "framing": {
+    "files": {
+      "x": 1,
+      "y": 93.6,
+      "width": 372.1,
+      "height": 806.4
+    },
+    "tex": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900
+    },
+    "py": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900
+    },
+    "png": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "verified": {
+    "opened": [
+      "intro.tex",
+      "simulate.py",
+      "rabi.png"
+    ],
+    "frameSize": [
+      2880,
+      1800
+    ],
+    "frames": 254
+  }
+}
