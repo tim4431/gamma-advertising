@@ -8,8 +8,8 @@
 // on it.
 //
 // The camera follows the eye, not every event: one steady framing per take that holds the request and its result
-// together (the eye moves within it, the frame does not), at most one slow move (a push in to the change, or one pan
-// where the eye must go next), never back and forth; the footage's cuts land while the camera holds still.
+// together (the eye moves within it, the frame does not), at most one slow move (a push in to the change), never back
+// and forth; the footage's cuts land while the camera holds still.
 import { Box, Cam, clearCaption, focus, frameBox, mark, union } from '@gamma-film/kit';
 
 export type Edit = { dt: number; src: number; hold?: boolean; rate?: number };
@@ -142,33 +142,30 @@ export const takeInbox = (len: number): Take => {
   };
 };
 
-/** a5 (iPad, on the NAS), the screen's top right whole and still (the folder's chip, then the chat): the chip tapped,
- *  "Synced folder on LAB-PC", its card; the request sent to Codex on LAB-PC, Codex starting; Codex's reply ("the
- *  abstract now gives the measured ratio, 1.40(3) ≈ √2 … main.pdf is rebuilt"); then one pan to what it says, the
- *  abstract, the new number ringed. The screen's camera is in capture CSS px (1194 × 834). */
+/** a5 (iPad, on the NAS), one still framing for the whole take: the screen's upper right, where the folder's chip, the
+ *  chat and the abstract's ratio all are, so nothing moves but the screen itself. The chip tapped, "Synced folder on
+ *  LAB-PC", its card; the request sent to Codex on LAB-PC, Codex starting; Codex's reply ("the abstract now gives the
+ *  measured ratio, 1.40(3) ≈ √2 … main.pdf is rebuilt") as the abstract shows it, the number ringed. The screen's
+ *  camera is in capture CSS px (1194 × 834). */
 export const IPAD_SCREEN = { w: 1194, h: 834 };
 export const SCREEN_HOME: Cam = { x: IPAD_SCREEN.w / 2, y: IPAD_SCREEN.h / 2, z: 1 };
 export const takeIpad = (len: number): Take => {
   const s = 'a5-ipad-nas';
-  const from = m(s, 'chip_tap', 0.969) - 0.35, closed = m(s, 'card_close', 3.22) - 0.7;
-  const sending = m(s, 'send_tap', 8.227) - 0.3, started = m(s, 'working', 9.849) + 0.5;
+  const from = m(s, 'chip_tap', 0.969) - 0.35, closed = m(s, 'card_close', 3.22) - 0.2;
+  const sending = m(s, 'send_tap', 8.227) - 0.3, started = m(s, 'working', 9.849) + 1.0;
   const reply = m(s, 'reply', 38.371) - 0.05, last = m(s, 'end', 40.565) - 0.1;
   const t1 = closed - from; // the chip tapped: Synced folder on LAB-PC · Connected · Codex, Claude Code
   const t2 = t1 + (started - sending); // (the chat opened, the request typed: cut) sent; Starting Codex…
-  const pan = len - 2.4; // the camera arrives at the abstract
   return {
     shot: s,
     edit: [
       { dt: 0, src: from },
       { dt: t1, src: sending }, // the request leaves the composer for the top of the chat
-      { dt: t2, src: reply }, // (LAB-PC's edit and build cut) the reply
+      { dt: t2, src: reply }, // (LAB-PC's edit and build cut) the reply, and the abstract with the new number
       { dt: t2 + (last - reply), src: last, hold: true },
     ],
-    cam: [
-      { dt: 0, c: { x: 1027, y: 235, z: 2.2 } },
-      { dt: pan, move: 1.2, c: { x: 470, y: 390, z: 2.4 } },
-    ],
-    spots: [{ dt: pan + 0.15, box: { x: 429, y: 382, width: 80, height: 18 } }],
+    cam: [{ dt: 0, c: { x: 782, y: 290, z: 1.45 } }],
+    spots: [{ dt: t2 + 0.5, box: { x: 429, y: 382, width: 80, height: 18 } }],
     done: t2,
   };
 };
